@@ -1,0 +1,10 @@
+source,model,strategy,runs,targets_per_run,raw_pts_viol_%,raw_tgts_viol_avg,raw_worst_pp,raw_worst_t,pub_pts_viol_%,pub_tgts_viol_avg,pub_worst_pp,pub_worst_t
+authors,GFormer,Replace,10,24,36.7,7,2.78,1.9,29.2,3,2.31,1.6
+authors,GFormer,Remove,10,24,11.2,0,0.0,0.0,11.2,0,0.0,0.0
+authors,LightGCL,Replace,10,24,39.2,9,4.26,2.2,32.5,8,4.08,2.0
+authors,LightGCL,Remove,10,24,14.2,0,0.0,0.0,14.2,0,0.0,0.0
+authors,SIGformer,Replace,10,24,7.1,1,1.36,8.5,2.9,0,0.0,0.0
+authors,SIGformer,Remove,10,24,3.8,0,0.0,0.0,3.8,0,0.0,0.0
+authors,SiReN,Replace,10,24,7.5,1,2.21,4.8,2.1,0,0.0,0.0
+authors,SiReN,Remove,10,24,7.5,1,0.85,2.4,2.9,0,0.0,0.0
+rerun,LightGCL,Remove,10,24,14.2,0,0.0,0.0,14.2,0,0.0,0.0

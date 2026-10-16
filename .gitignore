@@ -1,0 +1,37 @@
+# Data and the original authors' repositories are downloaded by 01_data/ scripts, never committed
+data/
+external/
+
+# Large or regenerable stage artefacts
+02_replication_detoni2025/outputs/logs/
+*.npz
+*.parquet
+*.pickle
+
+# Papers (copyrighted PDFs): keep locally, link in docs/references.md
+docs/papers/
+
+# Python / environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

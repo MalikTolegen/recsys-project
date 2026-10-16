@@ -1,0 +1,2 @@
+model,strategy,runs,points,max_abs_diff_gamma,"max_abs_diff_H(S,X)",max_abs_diff_nDCG @ k,max_abs_diff_Recall @ k,max_abs_diff_|S|
+LightGCL,Remove,10,250,0.0,0.0,0.0,0.0,0.0

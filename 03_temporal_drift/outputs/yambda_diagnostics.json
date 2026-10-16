@@ -1,0 +1,71 @@
+{
+  "listens_by_organic": [
+    [
+      0,
+      226784313,
+      87571
+    ],
+    [
+      1,
+      239727790,
+      88484
+    ]
+  ],
+  "dislikes_by_organic": [
+    [
+      0,
+      533678,
+      32328
+    ],
+    [
+      1,
+      594435,
+      51471
+    ]
+  ],
+  "listens_of_disliked_pairs": 4777746,
+  "dislike_alignment": {
+    "dislikes": 1128113,
+    "exact_same_ts": 227731,
+    "prev_within_5min": 557437,
+    "prev_within_1h": 715300,
+    "prev_any_time": 875396,
+    "no_prev_but_later_listen": 15215,
+    "pair_never_listened": 237502
+  },
+  "gap_prev_quantiles_s_(excluding_0)": [
+    10.0,
+    20.0,
+    285.0,
+    3430.0,
+    86197.99999999988
+  ],
+  "prev_played_pct_when_gap_le_5min": [
+    2.0,
+    7.0,
+    28.0
+  ],
+  "dislikes_per_pair": [
+    [
+      1,
+      1060674
+    ],
+    [
+      2,
+      17456
+    ],
+    [
+      3,
+      3035
+    ],
+    [
+      4,
+      1014
+    ],
+    [
+      5,
+      494
+    ]
+  ],
+  "seconds": 68
+}
