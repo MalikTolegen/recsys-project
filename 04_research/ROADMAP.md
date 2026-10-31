@@ -15,12 +15,12 @@ and which recalibration method keeps it with the least loss in utility?
 |---|---|---|---|---|---|
 | R1 | Frame recency-weighted CRC as non-exchangeable CRC and use its bound | 1 | done (report text drafted) | | `04_research/r1_nonexchangeable_crc/` |
 | R2 | Why is CRC 26-40% below α? (conservativeness check) | 2 | done | | `04_research/r2_conservativeness/` |
-| R3 | Does the drift penalty track a measurable distribution distance? | 3 | planned | | `04_research/r3_drift_proxy/` |
+| R3 | Does the drift penalty track a measurable distribution distance? | 3 | done | | `04_research/r3_drift_proxy/` |
 | R4 | Per-group guarantees (one threshold per reporting group, take the max) | 4 | idea | | |
 | R5 | Per-user tail guarantees (quantile risk control) | 4 | idea | | |
 | R6 | High-probability baseline (RCPS / Learn-then-Test) for "share of windows above α" | 2 (raised after R2) | planned | | |
 | R7 | Data-driven window size instead of a fixed 4 weeks | 5 | idea | | |
-| R8 | Recalibrate on alarm (risk monitoring) instead of every week | 5 | idea | | |
+| R8 | Recalibrate on alarm (risk monitoring) instead of every week | 3 (raised after R3) | idea | | |
 
 Directions R1-R5 reuse the loss curves built by `03_temporal_drift/08_build_curves.py`. None of them needs
 new data or downloads.
@@ -64,6 +64,8 @@ new data or downloads.
   and use its accuracy as a stand-in for TV. Correlate it with the drift penalty from
   `03_temporal_drift/outputs/temporal_rows.csv`.
 - **Done when.** Scatter plot of penalty against proxy, with a correlation and CI.
+- **Result (2026-11-01).** Done: see `r3_drift_proxy/README.md`, F14-F15. Generic TV proxies fail; the
+  harm-rate shift works. Follow-up: a risk-targeted distance from lagged labels, which feeds R8.
 
 ## R4-R8 (later)
 

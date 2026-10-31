@@ -3,6 +3,17 @@
 Dated entries, newest first. One entry per meeting, decision, finished experiment or paper read: what
 happened, what we decided, what changed in [`ROADMAP.md`](ROADMAP.md) or [`FINDINGS.md`](FINDINGS.md).
 
+## 2026-11-01: R3 done (drift proxy)
+
+- Estimated TV lower bounds between every (calibration, served) window pair with a classifier on list
+  curves, label-free and with labels (`r3_drift_proxy/`).
+- On Yambda the classifier sees no drift at all, although the penalty grows with age; on KuaiRand it sees
+  large drift but there is no penalty (F14). The TV bound is right about the mechanism and useless as a
+  measurement.
+- The shift in unfiltered harm rate predicts the penalty beyond age on Yambda (F15).
+- **Decided** that the report presents the TV bound as an explanation, not a tool, and argues for
+  monitoring drift in the risk itself. Raised R8 (recalibrate on alarm) to priority 3.
+
 ## 2026-11-01: R2 done (conservativeness)
 
 - Split CRC's safety margin into four exact parts (`r2_conservativeness/01_decompose_gap.py`). On

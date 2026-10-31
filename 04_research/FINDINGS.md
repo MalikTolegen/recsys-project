@@ -91,3 +91,17 @@ against 0.676 (oracle 0.726) at 0.91α mean risk, but 16% of weeks above α (0% 
 below α in every weekly and exchangeable test (worst 0.96α). The 0% of weeks above α in F7 came from the
 wasted margin, so a per-week promise needs a high-probability method (R6).
 Evidence: `04_research/r2_conservativeness/outputs/mono_summary.csv`.
+
+## R3: drift proxy (`04_research/r3_drift_proxy/`)
+
+**F14. The TV drift bound explains the mechanism but cannot measure the penalty.** A classifier finds no
+distance between Yambda weeks (TV lower bound ≈ 0 up to 12 weeks apart), although the penalty grows with
+age. Harm is rare, so a 5% penalty needs only TV ≈ 0.0002, far below what weekly samples resolve. On
+KuaiRand the classifier finds large distances (0.04-0.13) but there is no penalty; the bound B · TV is
+37-108α.
+Evidence: `04_research/r3_drift_proxy/outputs/distance_rows.csv`, `correlation_summary.csv`, `fig_drift_proxy.png`.
+
+**F15. Drift in the harm rate itself predicts the penalty beyond age.** On Yambda, the shift in unfiltered
+harm rate between calibration and served week correlates with the penalty within the same age (Spearman
+0.32 on rec and 0.45 on organic at 50%; 0.51 / 0.66 at 25%). Generic distances do not (−0.09 to 0.15).
+Evidence: same files.
