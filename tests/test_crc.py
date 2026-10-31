@@ -102,3 +102,20 @@ def test_aggregate_monotonization_scans_from_the_top():
         assert g <= crc_index(L, alpha, monotone=True)[0]            # never above per-list
     M = monotonize(L)
     assert crc_index(M, 0.05, monotone="aggregate")[0] == crc_index(M, 0.05)[0]   # equal on monotone curves
+
+
+def test_ltt_controls_risk_with_high_probability():
+    """Rare, non-monotone losses: P(risk of the chosen threshold > alpha) <= delta."""
+    from tcrc.highprob import ltt_index
+
+    rng = np.random.default_rng(6)
+    G, n, alpha, delta = 15, 800, 0.03, 0.1
+    p = np.linspace(0.08, 0.0, G) + 0.01 * np.sin(np.arange(G))       # true risk, non-monotone
+    p = np.clip(p, 0, 1)
+    misses = 0
+    for rep in range(200):
+        L = (rng.random((n, G)) < p).astype(float)
+        g = ltt_index(L, alpha, delta, seed=rep)
+        misses += p[g] > alpha
+    assert misses / 200 <= delta + 0.05
+    assert ltt_index(np.zeros((n, G)), alpha, delta) == 0                # zero loss: no filtering

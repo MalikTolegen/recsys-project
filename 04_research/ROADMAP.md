@@ -18,7 +18,7 @@ and which recalibration method keeps it with the least loss in utility?
 | R3 | Does the drift penalty track a measurable distribution distance? | 3 | done | | `04_research/r3_drift_proxy/` |
 | R4 | Per-group guarantees (one threshold per reporting group, take the max) | 4 | idea | | |
 | R5 | Per-user tail guarantees (quantile risk control) | 4 | idea | | |
-| R6 | High-probability baseline (RCPS / Learn-then-Test) for "share of windows above α" | 2 (raised after R2) | planned | | |
+| R6 | High-probability baseline (RCPS / Learn-then-Test) for "share of windows above α" | 2 (raised after R2) | done | | `04_research/r6_high_probability/` |
 | R7 | Data-driven window size instead of a fixed 4 weeks | 5 | idea | | |
 | R8 | Recalibrate on alarm (risk monitoring) instead of every week | 3 (raised after R3) | idea | | |
 
@@ -73,6 +73,8 @@ new data or downloads.
   group and take the largest. Measure what a per-group promise costs in nDCG.
 - **R5.** Prop. 4 of the CRC paper: "at most β of users see harm above α". Run CRC on the indicator loss
   1{Lᵢ(λ) > α}.
+- **R6 (done 2026-11-01, `r6_high_probability/`, F16-F17).** Follow-up: a recency-weighted or online
+  high-probability method.
 - **R6.** CRC controls risk on average over calibration draws, not week by week. RCPS / Learn-then-Test
   give a per-deployment guarantee, the fair comparison for "share of windows above α".
 - **R7.** [Distribution-free inference under unknown temporal drift](https://arxiv.org/abs/2406.06516)

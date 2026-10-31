@@ -105,3 +105,18 @@ Evidence: `04_research/r3_drift_proxy/outputs/distance_rows.csv`, `correlation_s
 harm rate between calibration and served week correlates with the penalty within the same age (Spearman
 0.32 on rec and 0.45 on organic at 50%; 0.51 / 0.66 at 25%). Generic distances do not (−0.09 to 0.15).
 Evidence: same files.
+
+## R6: high-probability guarantees (`04_research/r6_high_probability/`)
+
+**F16. With enough lists, a per-week guarantee costs less than CRC's per-list monotonization.** On
+Yambda-rec at 50% reduction, Learn-then-Test on the raw loss (δ = 0.1) gives 0.74α mean risk, 0% of weeks
+above α and nDCG 0.695. That beats plain CRC (0.676) and our recency CRC (0.685), which promise only the
+mean. RCPS, which monotonizes, gets 0.639. The same holds at 25%, but not at 75%, where α is smaller.
+Evidence: `04_research/r6_high_probability/outputs/hp_summary.csv`, `fig_high_probability.png`.
+
+**F17. Rare harm sets a sample-size floor for per-week guarantees, and pooling under drift breaks them.**
+Certifying risk < α needs at least about log(1/δ)/α lists (about 520 on Yambda-rec, 1,800 on KuaiRand at
+50%). Near that floor (Yambda-organic, KuaiRand), LTT and RCPS remove almost everything (nDCG 0.11-0.21
+against 0.31-0.49 for CRC). Pooling 4 equal weeks restores utility but puts 16-20% of Yambda weeks above
+α at δ = 0.1.
+Evidence: same files.

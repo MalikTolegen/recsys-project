@@ -3,6 +3,16 @@
 Dated entries, newest first. One entry per meeting, decision, finished experiment or paper read: what
 happened, what we decided, what changed in [`ROADMAP.md`](ROADMAP.md) or [`FINDINGS.md`](FINDINGS.md).
 
+## 2026-11-01: R6 done (high-probability guarantees)
+
+- Added `src/tcrc/highprob.py`: fixed-sequence Learn-then-Test with the WSR betting test, valid for
+  non-monotone losses, with a unit test of its δ-level validity.
+- On Yambda-rec, LTT on the raw loss gives a per-week guarantee with more utility than plain or recency CRC
+  at 25-50% reduction (F16). With few lists or very rare harm it collapses to removing almost everything,
+  and pooling stale weeks breaks its promise (F17).
+- Every RCPS / LTT run stays within δ in the exchangeable check.
+- Open: a drift-aware (weighted or online) high-probability method, which links to R8.
+
 ## 2026-11-01: R3 done (drift proxy)
 
 - Estimated TV lower bounds between every (calibration, served) window pair with a classifier on list
