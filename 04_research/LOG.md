@@ -3,6 +3,19 @@
 Dated entries, newest first. One entry per meeting, decision, finished experiment or paper read: what
 happened, what we decided, what changed in [`ROADMAP.md`](ROADMAP.md) or [`FINDINGS.md`](FINDINGS.md).
 
+## 2026-11-01: R2 done (conservativeness)
+
+- Split CRC's safety margin into four exact parts (`r2_conservativeness/01_decompose_gap.py`). On
+  Yambda-rec, 0.27α of the 0.36α margin is per-list monotonization; elsewhere the finite-sample term
+  dominates (F12).
+- Added `crc_index(..., monotone="aggregate")` (CRC paper, App. A) with a unit test. It recovers most of the
+  lost utility on Yambda-rec and keeps mean risk below α in every test, but up to 36% of weeks go above α
+  (F13).
+- **Revised F9 again.** R1 computed the finite-sample term from the first window, which has more lists;
+  averaged over served windows it is 10% / 37% / 37% of α, not 5% / 21% / 43%.
+- **Decided** to raise R6 (high-probability guarantees) to priority 2: once the wasted margin is gone, CRC's
+  average-only promise shows in the share of weeks above α.
+
 ## 2026-10-31: R1 done (non-exchangeable CRC)
 
 - Read Farinhas et al., *Non-exchangeable CRC* (method, theorem, experiments). Our recency-weighted CRC

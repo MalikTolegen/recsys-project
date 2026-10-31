@@ -42,6 +42,16 @@ Farinhas, Zerva, Ulmer, Martins. [arXiv 2310.01262](https://arxiv.org/abs/2310.0
   standard CRC exceeds α under drift, theirs does not.
 - **For us:** F8, R1 (`r1_nonexchangeable_crc/README.md`).
 
+## CRC with non-monotone losses
+
+- **CRC paper, App. A:** monotonizing the mean risk instead of each sample. Asymptotic risk control
+  proven, finite-sample validity open; Prop. 1's counterexample does not apply. We use it in R2 (F13).
+- [Conformal risk control for non-monotonic losses](https://arxiv.org/abs/2602.20151) (Angelopoulos, 2026),
+  read status: **abstract only**. Guarantees from algorithmic stability; they loosen as stability drops.
+- [Conformal risk control under non-monotone losses](https://arxiv.org/abs/2604.01502) (Aldirawi, Li, Guo,
+  2026), read status: **abstract only**. Grid selection as model selection; excess risk about
+  √(log m / n), which is larger than our α.
+
 ## Further reading
 
 | Paper | Read status | Why it matters |

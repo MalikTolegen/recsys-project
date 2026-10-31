@@ -14,11 +14,11 @@ and which recalibration method keeps it with the least loss in utility?
 | ID | Direction | Priority | Status | Owner | Folder |
 |---|---|---|---|---|---|
 | R1 | Frame recency-weighted CRC as non-exchangeable CRC and use its bound | 1 | done (report text drafted) | | `04_research/r1_nonexchangeable_crc/` |
-| R2 | Why is CRC 26-40% below α? (conservativeness check) | 2 | planned | | `04_research/r2_conservativeness/` |
+| R2 | Why is CRC 26-40% below α? (conservativeness check) | 2 | done | | `04_research/r2_conservativeness/` |
 | R3 | Does the drift penalty track a measurable distribution distance? | 3 | planned | | `04_research/r3_drift_proxy/` |
 | R4 | Per-group guarantees (one threshold per reporting group, take the max) | 4 | idea | | |
 | R5 | Per-user tail guarantees (quantile risk control) | 4 | idea | | |
-| R6 | High-probability baseline (RCPS / Learn-then-Test) for "share of windows above α" | 5 | idea | | |
+| R6 | High-probability baseline (RCPS / Learn-then-Test) for "share of windows above α" | 2 (raised after R2) | planned | | |
 | R7 | Data-driven window size instead of a fixed 4 weeks | 5 | idea | | |
 | R8 | Recalibrate on alarm (risk monitoring) instead of every week | 5 | idea | | |
 
@@ -53,6 +53,8 @@ new data or downloads.
      not, it comes from the loss or the method.
   2. Repeat with a finer grid and without monotonization; plot the empirical risk curve near λ̂.
 - **Done when.** The gap is split into its causes, and any fix that recovers utility is tested on F7's setup.
+- **Result (2026-11-01).** Done: see `r2_conservativeness/README.md`, F12-F13. Follow-ups: a monotone-by-
+  construction serving rule (filter without backfill), and the two 2026 papers on non-monotone CRC.
 
 ## R3. Drift proxy
 

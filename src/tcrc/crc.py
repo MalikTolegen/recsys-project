@@ -134,14 +134,22 @@ def crc_index(loss, alpha, B=1.0, weight=1.0, sample_weights=None, monotone=True
 
     Split CRC: smallest lambda with  sum_i w_i L_i(lambda) / (W + 1) + B / (W + 1) <= alpha,
     W = sum_i w_i (w_i = 1: the usual n/(n+1) R_hat + B/(n+1)). `weight` multiplies the
-    empirical risk as in the TORS code (w in {1, 1.2, 2, 3}). With monotone=False the
-    first grid point satisfying the bound is taken, exactly as the released code does.
+    empirical risk as in the TORS code (w in {1, 1.2, 2, 3}).
+
+    monotone
+      True         monotonize every list's curve (CRC paper, Cor. 1): finite-sample guarantee
+      "aggregate"  monotonize the adjusted mean risk instead (CRC paper, App. A): the first
+                   threshold from which every larger one satisfies the bound; asymptotic
+                   guarantee only
+      False        first grid point satisfying the bound, exactly as the released code does
     Falls back to the largest threshold when no point satisfies the bound.
     """
-    L = monotonize(loss) if monotone else loss
+    L = monotonize(loss) if monotone is True else loss
     w = np.ones(len(L)) if sample_weights is None else np.asarray(sample_weights, float)
     W = w.sum()
     adjusted = weight * (w @ L) / (W + 1.0) + B / (W + 1.0)
+    if monotone == "aggregate":
+        adjusted = np.maximum.accumulate(adjusted[::-1])[::-1]
     alpha = np.atleast_1d(alpha)
     ok = adjusted[None, :] <= alpha[:, None]
     idx = np.where(ok.any(1), ok.argmax(1), len(adjusted) - 1)

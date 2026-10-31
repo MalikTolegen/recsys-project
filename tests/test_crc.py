@@ -87,3 +87,18 @@ def test_weighted_crc_matches_nonexchangeable_crc():
     keep = rng.random(len(L)) < 0.5
     for alpha in (0.02, 0.05):
         assert crc_index(L, alpha, sample_weights=keep.astype(float))[0] == crc_index(L[keep], alpha)[0]
+
+
+def test_aggregate_monotonization_scans_from_the_top():
+    """monotone="aggregate": the first threshold from which the adjusted mean risk stays <= alpha."""
+    rng = np.random.default_rng(5)
+    L = rng.random((100, 40)) * 0.1                                  # non-monotone curves
+    n = len(L)
+    adj = n / (n + 1) * L.mean(0) + 1 / (n + 1)
+    for alpha in np.quantile(adj, [0.2, 0.5, 0.8]):
+        g = crc_index(L, alpha, monotone="aggregate")[0]
+        assert (adj[g:] <= alpha).all() and (g == 0 or adj[g - 1] > alpha)
+        assert g >= crc_index(L, alpha, monotone=False)[0]           # never below the raw rule
+        assert g <= crc_index(L, alpha, monotone=True)[0]            # never above per-list
+    M = monotonize(L)
+    assert crc_index(M, 0.05, monotone="aggregate")[0] == crc_index(M, 0.05)[0]   # equal on monotone curves

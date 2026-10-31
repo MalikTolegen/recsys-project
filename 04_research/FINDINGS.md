@@ -56,12 +56,11 @@ Evidence: `03_temporal_drift/outputs/corrections_summary.csv`, `fig_corrections.
 **F8. Our recency-weighted CRC is a known method with a known guarantee.** It is a special case of
 non-exchangeable CRC (ICLR 2024), whose bound explains why recency helps. We must cite it.
 
-**F9. Finite samples explain part of our conservativeness, not all of it.** *(Revised 2026-10-31, see
-LOG.)* Harm is rare, so α is tiny against B = 1, and CRC's B/(n+1) term is about 5% of α on Yambda-rec,
-21% on Yambda-organic and 43% on KuaiRand for one window of lists (50% reduction). Under its conditions,
-Thm. 2 of the CRC paper allows realized risk down to about 0.90α on Yambda-rec. We see 0.64α, so most of
-that gap has another cause (R2). On KuaiRand the bound allows 0.15α, so its 0.57α is not anomalous.
-Evidence: `04_research/r1_nonexchangeable_crc/README.md`, section 2.
+**F9. Finite samples explain part of our conservativeness, not all of it.** *(Revised 2026-10-31 and
+2026-11-01, see LOG.)* Harm is rare, so α is tiny against B = 1, and CRC's B/(n+1) term is about 10% of α
+on Yambda-rec and 37% on Yambda-organic and KuaiRand for one window of lists (50% reduction, averaged over
+served windows). On Yambda-rec most of the remaining gap is per-list monotonization (F12).
+Evidence: `04_research/r2_conservativeness/outputs/gap_summary.csv`.
 
 ## R1: non-exchangeable CRC (`04_research/r1_nonexchangeable_crc/`)
 
@@ -76,3 +75,19 @@ weeks are less risky at the same threshold (0.90× at 7 weeks old), so flat weig
 16% of weeks above α at 75% reduction, against 0% with geometric weights. Yambda-organic misses α in 8% of
 weeks even with plain CRC (worst 1.29α at 50%), and up to 28% with flat pooling.
 Evidence: same files.
+
+## R2: conservativeness (`04_research/r2_conservativeness/`)
+
+**F12. On Yambda-rec, three quarters of CRC's margin is per-list monotonization.** Weekly redeployment, 50%
+reduction: the margin of 0.36α splits into 0.27α monotonization, 0.10α finite-sample term, 0.01α grid and
+−0.02α drift. Only 4.9% of lists have a non-monotone loss curve, but harm is rare, so they raise the
+monotonized mean risk by about half. On Yambda-organic and KuaiRand the finite-sample term dominates (0.37α).
+The threshold grid costs 1-2% of α.
+Evidence: `04_research/r2_conservativeness/outputs/gap_summary.csv`, `fig_conservativeness.png`.
+
+**F13. Aggregate monotonization recovers the utility, and shows CRC's promise is about the mean, not every
+week.** Monotonizing the mean risk (CRC paper, App. A; asymptotic guarantee only) gives Yambda-rec nDCG 0.718
+against 0.676 (oracle 0.726) at 0.91α mean risk, but 16% of weeks above α (0% before). Mean risk stays
+below α in every weekly and exchangeable test (worst 0.96α). The 0% of weeks above α in F7 came from the
+wasted margin, so a per-week promise needs a high-probability method (R6).
+Evidence: `04_research/r2_conservativeness/outputs/mono_summary.csv`.

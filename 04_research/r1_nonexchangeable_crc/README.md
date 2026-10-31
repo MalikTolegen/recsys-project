@@ -49,8 +49,8 @@ age, that gives geometric weights ρ^(age), which is our scheme.
 ## 2. Results (Remove strategy)
 
 **The finite-sample term is not small here.** Harm is rare, so α is tiny against B = 1. B/(n + 1) for one
-window of lists is about **5% of α on Yambda-rec, 21% on Yambda-organic and 43% on KuaiRand** (50%
-reduction). Pooling windows shrinks it, which is why it pays.
+window of lists is about **10% of α on Yambda-rec and 37% on Yambda-organic and KuaiRand** (50% reduction,
+averaged over served windows; see R2). Pooling windows shrinks it, which is why it pays.
 
 **Drift is visible on Yambda-rec.** At the served week's own CRC threshold, older weeks are less risky than
 the served week: 0.99× at 1 week old, 0.96× at 3 weeks, 0.90× at 7 weeks. Old data therefore makes the
@@ -86,7 +86,7 @@ used, ρ = weight per window of age.
 > by ρ^a, where a is its age in weeks (ρ = 0.5, last 4 weeks; fixed in advance). The method guarantees
 > E[L] ≤ α + B Σᵢ w̃ᵢ d_TV(Z, Zⁱ) for any data, so weight on stale weeks costs validity in proportion to
 > their distance from the served week, while pooling reduces the conservative B/(N_w + 1) term of CRC.
-> Because harm is rare, that term is 5-43% of α for one week of lists. Pooling therefore raises
+> Because harm is rare, that term is 10-37% of α for one week of lists. Pooling therefore raises
 > utility, and with geometric weights the gain comes with few or no extra violations. Flat weights over all past
 > weeks break the promise in up to 16% of weeks under drift (Yambda), as the bound predicts.
 
@@ -94,6 +94,7 @@ used, ρ = weight per window of age.
 
 - The bound is qualitative until the distances are estimated (R3).
 - On Yambda-rec the realized risk (0.64α) is still far below what the finite-sample term explains
-  (≥ 0.90α under the i.i.d., no-jumps conditions of Thm. 2 of the CRC paper). The rest of the gap is R2.
+  (≥ 0.81α under the i.i.d., no-jumps conditions of Thm. 2 of the CRC paper). R2 traces the rest to
+  per-list monotonization.
 - Tune ρ on the tuning windows (Yambda 14-17) instead of fixing it, to make a data-driven choice
   legitimate.
