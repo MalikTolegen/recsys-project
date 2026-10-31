@@ -25,6 +25,13 @@ PDFs of the three base papers can be kept in `docs/papers/` (git-ignored, so the
 - Conformal prediction beyond exchangeability (weighted / recency calibration): [Barber et al., Annals of Statistics 2023](https://doi.org/10.1214/23-AOS2276)
 - Adaptive conformal inference: [Gibbs & Candès, NeurIPS 2021](https://proceedings.neurips.cc/paper/2021/hash/0d441de75945e5acbc865406fc9a2559-Abstract.html)
 - Rolling Risk Control: [Feldman et al., TMLR 2023](https://arxiv.org/abs/2205.09095)
+- Non-exchangeable conformal risk control (recency weights for CRC): [ICLR 2024](https://arxiv.org/abs/2310.01262)
+- Conformal PID control for time series: [Angelopoulos et al., NeurIPS 2023](https://arxiv.org/abs/2307.16895)
+
+Reading list for the research directions (notes in `04_research/literature.md`):
+- Distribution-free inference under unknown temporal drift: [arXiv 2406.06516](https://arxiv.org/abs/2406.06516)
+- Continuous monitoring of risk violations under unknown shift: [arXiv 2506.16416](https://arxiv.org/abs/2506.16416)
+- Weighted conformal risk control under covariate shift: [arXiv 2501.11413](https://arxiv.org/abs/2501.11413)
 
 Possible extensions (not in the current scope):
 - Online conformal prediction with semi-bandit feedback: [Ge et al., ICML 2025](https://proceedings.mlr.press/v267/ge25a.html)

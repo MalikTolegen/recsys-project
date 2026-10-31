@@ -1,0 +1,80 @@
+# Research roadmap
+
+Where the project is going. Update the **Status** column whenever a direction moves; record what
+happened in [`LOG.md`](LOG.md) and any result worth keeping in [`FINDINGS.md`](FINDINGS.md).
+
+**Project question.** A risk-controlling recommender (De Toni et al.) promises that a filter's harm stays
+below α. That promise assumes calibration and serving data are exchangeable. Does it survive temporal drift,
+and which recalibration method keeps it with the least loss in utility?
+
+**Status values:** `idea` → `planned` → `in progress` → `done` (or `dropped`, with the reason).
+
+## Directions
+
+| ID | Direction | Priority | Status | Owner | Folder |
+|---|---|---|---|---|---|
+| R1 | Frame recency-weighted CRC as non-exchangeable CRC and use its bound | 1 | planned | | `04_research/r1_nonexchangeable_crc/` |
+| R2 | Why is CRC 26-40% below α? (conservativeness check) | 2 | planned | | `04_research/r2_conservativeness/` |
+| R3 | Does the drift penalty track a measurable distribution distance? | 3 | planned | | `04_research/r3_drift_proxy/` |
+| R4 | Per-group guarantees (one threshold per reporting group, take the max) | 4 | idea | | |
+| R5 | Per-user tail guarantees (quantile risk control) | 4 | idea | | |
+| R6 | High-probability baseline (RCPS / Learn-then-Test) for "share of windows above α" | 5 | idea | | |
+| R7 | Data-driven window size instead of a fixed 4 weeks | 5 | idea | | |
+| R8 | Recalibrate on alarm (risk monitoring) instead of every week | 5 | idea | | |
+
+Directions R1-R5 reuse the loss curves built by `03_temporal_drift/08_build_curves.py`. None of them needs
+new data or downloads.
+
+## R1. Non-exchangeable CRC
+
+- **Why.** Our best method, recency-weighted CRC on the last 4 weeks (finding F7), is a special case of
+  [Non-exchangeable CRC](https://arxiv.org/abs/2310.01262) (ICLR 2024). That paper bounds the expected risk
+  by α + B · Σ w̃ᵢ · TV(calibration week i, serving week). We should cite it and present our method through it.
+- **Steps.**
+  1. Read the paper; note the exact conditions. Weights must be fixed before seeing the data; our
+     "last 4 weeks" rule satisfies this.
+  2. Check that our `crc_index(..., sample_weights=...)` computes the same threshold as their algorithm.
+  3. Compare a few fixed weighting schemes (uniform over 4 weeks, geometric decay, last week only).
+- **Done when.** Methods text rewritten around the bound; weighting comparison table.
+
+## R2. Conservativeness check
+
+- **Why.** Thm. 2 of the [CRC paper](https://arxiv.org/abs/2208.02814) says that with i.i.d. data and a
+  loss without jumps, CRC is below α by at most 2B/(n+1). With n ≈ 2,500 lists that is about 0.08% of B.
+  We observe 26-40% below α, and the oracle reaches 0.98α with nDCG 0.726 against 0.676 for CRC (F7).
+- **Candidate causes.** Jumps in the loss (lists of 20 items), a coarse threshold grid, the monotonization
+  step, a change in base risk between calibration and serving week.
+- **Steps.**
+  1. On a same-week i.i.d. split, measure realized risk / α. If it is near 1, the gap comes from drift; if
+     not, it comes from the loss or the method.
+  2. Repeat with a finer grid and without monotonization; plot the empirical risk curve near λ̂.
+- **Done when.** The gap is split into its causes, and any fix that recovers utility is tested on F7's setup.
+
+## R3. Drift proxy
+
+- **Why.** Prop. 3 of the CRC paper bounds the risk by α + B · Σ TV(calibration, serving). If the distance
+  between weeks grows with the threshold's age, it explains the drift penalty (F5).
+- **Steps.** For each (calibration week, serving week) pair, train a small classifier to tell them apart
+  and use its accuracy as a stand-in for TV. Correlate it with the drift penalty from
+  `03_temporal_drift/outputs/temporal_rows.csv`.
+- **Done when.** Scatter plot of penalty against proxy, with a correlation and CI.
+
+## R4-R8 (later)
+
+- **R4.** Yambda already has 4 reporting groups. Prop. 5 of the CRC paper: calibrate one threshold per
+  group and take the largest. Measure what a per-group promise costs in nDCG.
+- **R5.** Prop. 4 of the CRC paper: "at most β of users see harm above α". Run CRC on the indicator loss
+  1{Lᵢ(λ) > α}.
+- **R6.** CRC controls risk on average over calibration draws, not week by week. RCPS / Learn-then-Test
+  give a per-deployment guarantee, the fair comparison for "share of windows above α".
+- **R7.** [Distribution-free inference under unknown temporal drift](https://arxiv.org/abs/2406.06516)
+  chooses the window size from the data.
+- **R8.** [Continuous monitoring of risk violations under unknown shift](https://arxiv.org/abs/2506.16416).
+  Method not read yet.
+
+## Dropped or out of scope
+
+| Direction | Why |
+|---|---|
+| Weighted CRC with estimated density-ratio weights (CRC paper, Prop. 2) | The guarantee needs known weights; estimated ones void it. The paper leaves estimation open. |
+| Adversarial and U-statistic risks (CRC paper, Props. 6-7) | Outside the temporal-drift scope. |
