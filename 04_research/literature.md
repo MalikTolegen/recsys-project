@@ -29,11 +29,18 @@ The method De Toni et al. use. Beyond the basic algorithm,
 
 ## Non-exchangeable conformal risk control (ICLR 2024)
 
-[arXiv 2310.01262](https://arxiv.org/abs/2310.01262) · read status: **abstract only**
+Farinhas, Zerva, Ulmer, Martins. [arXiv 2310.01262](https://arxiv.org/abs/2310.01262) · read status: **skimmed** (method, theorem, experiments)
 
-Weights calibration points by relevance and names time series (more weight on recent data) as a motivating
-case. Valid without exchangeability; the bound replaces the plain TV sum of Prop. 3 by a weighted one.
-Our recency-weighted CRC is a special case (F8, R1). To do: read in full, check the conditions on the weights.
+- **Rule:** λ̂ = inf{λ : (N_w/(N_w+1)) R̂_w(λ) + B/(N_w+1) ≤ α}, with weights wᵢ ∈ [0, 1], N_w = Σ wᵢ,
+  test point weight 1. Equal to our `crc_index(..., sample_weights=w)`.
+- **Bound:** for any data, E[L] ≤ α + (B − A) Σᵢ w̃ᵢ d_TV(Z, Zⁱ), with w̃ᵢ = wᵢ/(N_w+1) and Zⁱ the sequence with
+  point i swapped for the test point. Upper bound only. Needs fixed (data-independent) weights; data-dependent
+  weights are discussed only informally.
+- **Choosing weights:** minimize the gap plus an entropy penalty, giving w̃ᵢ ∝ exp(−β·TVᵢ). If TV grows
+  linearly with age, that is geometric decay ρ^(age), our scheme.
+- **Experiments:** synthetic changepoints and drift, ELEC2 electricity, open-domain QA. Decay 0.99 per point;
+  standard CRC exceeds α under drift, theirs does not.
+- **For us:** F8, R1 (`r1_nonexchangeable_crc/README.md`).
 
 ## Further reading
 

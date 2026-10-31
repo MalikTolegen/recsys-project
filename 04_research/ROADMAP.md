@@ -13,7 +13,7 @@ and which recalibration method keeps it with the least loss in utility?
 
 | ID | Direction | Priority | Status | Owner | Folder |
 |---|---|---|---|---|---|
-| R1 | Frame recency-weighted CRC as non-exchangeable CRC and use its bound | 1 | planned | | `04_research/r1_nonexchangeable_crc/` |
+| R1 | Frame recency-weighted CRC as non-exchangeable CRC and use its bound | 1 | done (report text drafted) | | `04_research/r1_nonexchangeable_crc/` |
 | R2 | Why is CRC 26-40% below α? (conservativeness check) | 2 | planned | | `04_research/r2_conservativeness/` |
 | R3 | Does the drift penalty track a measurable distribution distance? | 3 | planned | | `04_research/r3_drift_proxy/` |
 | R4 | Per-group guarantees (one threshold per reporting group, take the max) | 4 | idea | | |
@@ -36,14 +36,18 @@ new data or downloads.
   2. Check that our `crc_index(..., sample_weights=...)` computes the same threshold as their algorithm.
   3. Compare a few fixed weighting schemes (uniform over 4 weeks, geometric decay, last week only).
 - **Done when.** Methods text rewritten around the bound; weighting comparison table.
+- **Result (2026-10-31).** Steps 1-3 done: see `r1_nonexchangeable_crc/README.md` and F9-F11.
+  Follow-ups: tune ρ on the tuning windows; the bound stays qualitative until R3.
 
 ## R2. Conservativeness check
 
 - **Why.** Thm. 2 of the [CRC paper](https://arxiv.org/abs/2208.02814) says that with i.i.d. data and a
-  loss without jumps, CRC is below α by at most 2B/(n+1). With n ≈ 2,500 lists that is about 0.08% of B.
-  We observe 26-40% below α, and the oracle reaches 0.98α with nDCG 0.726 against 0.676 for CRC (F7).
-- **Candidate causes.** Jumps in the loss (lists of 20 items), a coarse threshold grid, the monotonization
-  step, a change in base risk between calibration and serving week.
+  loss without jumps, CRC is below α by at most 2B/(n+1). Because α is tiny, that is about 10% of α on
+  Yambda-rec, 43% on Yambda-organic and 85% on KuaiRand (F9). On Yambda-rec we observe 0.64α, and the
+  oracle reaches 0.98α with nDCG 0.726 against 0.676 for CRC (F7), so focus on Yambda-rec.
+- **Candidate causes.** The loose bound B = 1 (a list's loss rarely exceeds a few flagged items in 20), jumps
+  in the loss (lists of 20 items), a coarse threshold grid, the monotonization step, drift between
+  calibration and serving week.
 - **Steps.**
   1. On a same-week i.i.d. split, measure realized risk / α. If it is near 1, the gap comes from drift; if
      not, it comes from the loss or the method.
@@ -71,6 +75,12 @@ new data or downloads.
   chooses the window size from the data.
 - **R8.** [Continuous monitoring of risk violations under unknown shift](https://arxiv.org/abs/2506.16416).
   Method not read yet.
+
+## Open issues found along the way
+
+| Issue | Found | Notes |
+|---|---|---|
+| On Yambda, Replace cannot reach 50% and 75% reductions, even with the oracle threshold (realized risk 1.0-3.2α in `03_temporal_drift/outputs/corrections_summary.csv`). | 2026-10-31, R1 | Removing every candidate still leaves the replacement items' risk (about half the unfiltered risk). Cause not verified; not yet in the `03_temporal_drift` README. R1 reports Remove only. |
 
 ## Dropped or out of scope
 

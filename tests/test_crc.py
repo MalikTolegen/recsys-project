@@ -70,3 +70,20 @@ def test_crc_controls_expected_risk_on_exchangeable_data():
         risks.append(test.loss[:, g].mean())
     risks = np.array(risks)
     assert risks.mean() <= alpha + 3 * risks.std() / np.sqrt(len(risks))
+
+
+def test_weighted_crc_matches_nonexchangeable_crc():
+    """crc_index with sample weights is the rule of Farinhas et al. (ICLR 2024), written literally:
+    lambda_hat = inf{lambda : N_w / (N_w + 1) * R_w(lambda) + B / (N_w + 1) <= alpha},
+    R_w = sum_i w_i L_i / N_w. Zero weights must equal dropping those lists."""
+    rng = np.random.default_rng(4)
+    L = monotonize(rng.random((300, 30)) * np.linspace(0.2, 0, 30))
+    w = 0.5 ** rng.integers(0, 4, len(L))                             # recency weights in [0, 1]
+    Nw = w.sum()
+    for alpha in (0.01, 0.03, 0.08):
+        bound = Nw / (Nw + 1) * (w @ L / Nw) + 1 / (Nw + 1)
+        expected = int(np.nonzero(bound <= alpha)[0][0])
+        assert crc_index(L, alpha, sample_weights=w)[0] == expected
+    keep = rng.random(len(L)) < 0.5
+    for alpha in (0.02, 0.05):
+        assert crc_index(L, alpha, sample_weights=keep.astype(float))[0] == crc_index(L[keep], alpha)[0]

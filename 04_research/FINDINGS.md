@@ -42,7 +42,7 @@ risk / α, share of windows above α, nDCG@20):
 | Method | Yambda rec | KuaiRand |
 |---|---|---|
 | CRC on last week | 0.64 · 0% · 0.676 | 0.57 · 2% · 0.312 |
-| Recency-weighted CRC (last 4 weeks) | 0.68 · 0% · 0.685 | 0.70 · 2% · 0.361 |
+| Recency-weighted CRC (last 4 weeks, weights 0.5^age) | 0.68 · 0% · 0.685 | 0.70 · 2% · 0.361 |
 | Inflation w = 2 (papers' constant) | 0.33 · 0% · 0.550 | 0.29 · 0% · 0.201 |
 | Rolling Risk Control | 0.91 · 20% · 0.602 | 1.13 · 85% · 0.474 |
 | Oracle | 0.98 · 0% · 0.726 | 0.98 · 0% · 0.457 |
@@ -56,5 +56,23 @@ Evidence: `03_temporal_drift/outputs/corrections_summary.csv`, `fig_corrections.
 **F8. Our recency-weighted CRC is a known method with a known guarantee.** It is a special case of
 non-exchangeable CRC (ICLR 2024), whose bound explains why recency helps. We must cite it.
 
-**F9. Our conservativeness is not explained by finite samples.** The CRC paper's lower bound allows a
-shortfall of only about 0.08% of B at our n, against the 26-40% we see (F6).
+**F9. Finite samples explain part of our conservativeness, not all of it.** *(Revised 2026-10-31, see
+LOG.)* Harm is rare, so α is tiny against B = 1, and CRC's B/(n+1) term is about 5% of α on Yambda-rec,
+21% on Yambda-organic and 43% on KuaiRand for one window of lists (50% reduction). Under its conditions,
+Thm. 2 of the CRC paper allows realized risk down to about 0.90α on Yambda-rec. We see 0.64α, so most of
+that gap has another cause (R2). On KuaiRand the bound allows 0.15α, so its 0.57α is not anomalous.
+Evidence: `04_research/r1_nonexchangeable_crc/README.md`, section 2.
+
+## R1: non-exchangeable CRC (`04_research/r1_nonexchangeable_crc/`)
+
+**F10. Weighting decides how much safety margin is spent, not the trade-off.** Across 17 weighting schemes
+(1-30 past windows, decay 0.25-1), every scheme lies on one risk-utility curve. Wider and flatter weights
+raise realized risk and nDCG together (KuaiRand 50%: 0.57α / 0.312 → 0.80α / 0.391). The mean promise
+holds for all of them (≤ 0.82α).
+Evidence: `04_research/r1_nonexchangeable_crc/outputs/weighting_summary.csv`, `fig_weighting.png`.
+
+**F11. Stale data breaks week-level promises under drift, as the bound predicts.** On Yambda-rec, older
+weeks are less risky at the same threshold (0.90× at 7 weeks old), so flat weights over all past weeks put
+16% of weeks above α at 75% reduction, against 0% with geometric weights. Yambda-organic misses α in 8% of
+weeks even with plain CRC (worst 1.29α at 50%), and up to 28% with flat pooling.
+Evidence: same files.
