@@ -31,6 +31,33 @@ def wsr_reject(x, alpha, delta):
     return log_k.max(0) >= np.log(1 / delta)
 
 
+def exceed_alarm(x, tau, delta):
+    """Anytime-valid alarm for H: E[x] <= tau on a stream x_1, x_2, ... in [0, 1] (R8 monitoring).
+
+    Capital K_t = prod_{s<=t} (1 + nu_s (x_s - tau)) with nu_s in [0, 1/(2 tau)] chosen from
+    x_1..x_{s-1} only. Under H every factor has mean <= 1, so K is a nonnegative supermartingale
+    and P(max_t K_t >= 1/delta) <= delta (Ville): checking after every list, or after every week,
+    raises a false alarm with probability at most delta over the whole stream.
+    nu_s is the predictable plug-in bet of Waudby-Smith & Ramdas (2024); it does not depend on the
+    stream's length, so appending a new week continues the same test.
+
+    Returns (alarm: bool, index of the first list at which the alarm fires or -1, log max capital).
+    """
+    x = np.asarray(x, float)
+    n = len(x)
+    if n == 0:
+        return False, -1, 0.0
+    t = np.arange(1, n + 1)
+    muhat = (np.cumsum(x) + 0.5) / (1 + t)
+    s2 = (np.cumsum((x - muhat) ** 2) + 0.25) / (1 + t)
+    s2 = np.concatenate([[0.25], s2[:-1]])                                # predictable
+    nu = np.sqrt(2 * np.log(1 / delta) / (s2 * t * np.log1p(t)))
+    nu = np.minimum(nu, 0.5 / max(tau, 1e-12))
+    log_k = np.cumsum(np.log1p(nu * (x - tau)))
+    hit = np.nonzero(log_k >= np.log(1 / delta))[0]
+    return bool(len(hit)), int(hit[0]) if len(hit) else -1, float(log_k.max())
+
+
 def ltt_index(loss, alpha, delta=0.1, monotone=False, seed=0):
     """Grid index chosen by fixed-sequence Learn-then-Test (scalar alpha).
 

@@ -119,3 +119,21 @@ def test_ltt_controls_risk_with_high_probability():
         misses += p[g] > alpha
     assert misses / 200 <= delta + 0.05
     assert ltt_index(np.zeros((n, G)), alpha, delta) == 0                # zero loss: no filtering
+
+
+def test_exceed_alarm_false_alarm_rate_and_power():
+    """Rare-harm losses (k = 20 items, p per item): few false alarms at tau = mean, fast detection above."""
+    from tcrc.highprob import exceed_alarm
+
+    rng = np.random.default_rng(7)
+    p, delta = 0.004, 0.1
+    tau = p                                                         # E[loss] = p under H
+    false = [exceed_alarm(rng.binomial(K, p, 3000) / K, tau, delta)[0] for _ in range(200)]
+    assert np.mean(false) <= delta + 0.05
+    fired = [exceed_alarm(rng.binomial(K, 2 * p, 3000) / K, tau, delta)[0] for _ in range(50)]
+    assert np.mean(fired) >= 0.9
+    # appending data continues the same test: the first alarm index does not move
+    x = rng.binomial(K, 2 * p, 3000) / K
+    a1 = exceed_alarm(x, tau, delta)
+    a2 = exceed_alarm(np.concatenate([x, rng.binomial(K, p, 2000) / K]), tau, delta)
+    assert a1[0] and a2[1] == a1[1]

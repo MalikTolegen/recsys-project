@@ -3,6 +3,16 @@
 Dated entries, newest first. One entry per meeting, decision, finished experiment or paper read: what
 happened, what we decided, what changed in [`ROADMAP.md`](ROADMAP.md) or [`FINDINGS.md`](FINDINGS.md).
 
+## 2026-11-03: R8 started (recalibrate on alarm)
+
+- Wrote `r8_alarm/01_alarm_recalibration.py` and `02_figure.py`: the same recency CRC recalibration,
+  triggered every week, every 2 or 4 weeks, never, by a harm-rate alarm (F15), or by an anytime-valid
+  betting alarm on the served risk at the deployed threshold.
+- Added `tcrc.highprob.exceed_alarm` with a unit test (false-alarm rate, power, and that appending a week
+  continues the same test).
+- Smoke-tested end to end on synthetic drifting curves only; no real results yet. Next: run on
+  `data/processed/` and add findings.
+
 ## 2026-11-01: R6 done (high-probability guarantees)
 
 - Added `src/tcrc/highprob.py`: fixed-sequence Learn-then-Test with the WSR betting test, valid for
