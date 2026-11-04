@@ -119,3 +119,44 @@ def test_ltt_controls_risk_with_high_probability():
         misses += p[g] > alpha
     assert misses / 200 <= delta + 0.05
     assert ltt_index(np.zeros((n, G)), alpha, delta) == 0                # zero loss: no filtering
+
+
+def test_exceed_alarm_false_alarm_rate_and_power():
+    """Rare-harm losses (k = 20 items, p per item): few false alarms at tau = mean, fast detection above."""
+    from tcrc.highprob import exceed_alarm
+
+    rng = np.random.default_rng(7)
+    p, delta = 0.004, 0.1
+    tau = p                                                         # E[loss] = p under H
+    false = [exceed_alarm(rng.binomial(K, p, 3000) / K, tau, delta)[0] for _ in range(200)]
+    assert np.mean(false) <= delta + 0.05
+    fired = [exceed_alarm(rng.binomial(K, 2 * p, 3000) / K, tau, delta)[0] for _ in range(50)]
+    assert np.mean(fired) >= 0.9
+    # appending data continues the same test: the first alarm index does not move
+    x = rng.binomial(K, 2 * p, 3000) / K
+    a1 = exceed_alarm(x, tau, delta)
+    a2 = exceed_alarm(np.concatenate([x, rng.binomial(K, p, 2000) / K]), tau, delta)
+    assert a1[0] and a2[1] == a1[1]
+
+
+def test_risk_detector_false_alarms_and_late_change():
+    """Week-level e-detector: rare false alarms under H, and it catches a rise after many safe weeks."""
+    from tcrc.highprob import RiskDetector
+
+    rng = np.random.default_rng(11)
+    p, n, weeks, delta = 0.003, 2500, 25, 0.1
+    false = 0
+    for _ in range(100):
+        det = RiskDetector(p, horizon=weeks, delta=delta)
+        false += any(det.update(rng.binomial(K, p, n) / K) for _ in range(weeks))
+    assert false / 100 <= delta + 0.05
+    caught = []
+    for _ in range(30):                       # 18 safe weeks at 0.8 tau, then 1.3 tau
+        det = RiskDetector(p, horizon=weeks, delta=delta)
+        path = [0.8] * 18 + [1.3] * 7
+        hits = [det.update(rng.binomial(K, m * p, n) / K) for m in path]
+        caught.append(next((w for w, h in enumerate(hits) if h), None))
+    assert all(c is not None and 18 <= c <= 20 for c in caught)     # within 3 weeks of the change
+    for tau in (0.001, 0.005):                                          # works at any alpha scale
+        det = RiskDetector(tau, horizon=weeks, delta=delta)
+        assert not any(det.update(rng.binomial(K, tau, n) / K) for _ in range(weeks))

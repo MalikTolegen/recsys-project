@@ -3,6 +3,59 @@
 Dated entries, newest first. One entry per meeting, decision, finished experiment or paper read: what
 happened, what we decided, what changed in [`ROADMAP.md`](ROADMAP.md) or [`FINDINGS.md`](FINDINGS.md).
 
+## 2026-11-04: harm concentration confirmed (R8)
+
+- Ran `04_check_concentration.py` on the real curves (Lourenco's machine; `concentration.csv` committed
+  from the printed table, rounded to 4 decimals). Only 3.4-7.1% of lists contain any flag, the top 1% of
+  lists hold 52-64% of flags, dispersion 3.9-7.1. Confirms F20's explanation; F20 and the report draft
+  updated with these numbers.
+
+## 2026-11-04: R8 done, findings written
+
+- Committed the second run's outputs (from Lourenco's machine) and wrote F18-F20 and the report draft in
+  `r8_alarm/README.md`. Added `04_check_concentration.py` to confirm on the real lists that harm is
+  concentrated, which F20's explanation of the alarm delay relies on. Not run on real data yet.
+- **Decided** to stop tuning R8: a fixed 4-week schedule is the recommendation; alarms are a backstop.
+
+## 2026-11-04: R8 second run (e-detector), bet sizing checked
+
+- Second run on the real curves. Every schedule lies on the weekly risk-utility curve
+  (`ndcg_vs_ref` between -0.012 and +0.013): when to recalibrate does not change the trade-off.
+  Recalibrating every 4 weeks keeps the same validity as every week (Yambda-rec 0% of weeks above α at
+  50% and 75%) with 17-24% of the recalibrations. The harm alarm never fires on Yambda-rec at c >= 0.2.
+- The risk alarm fires once: Yambda-rec at 75%, k = 0.8, at the end of week 38, after frozen had been
+  above α for three weeks (36-38). Risk then drops to about 0.75α.
+- Tried sizing the bets from the calibration lists' dispersion E[x^2]/E[x] instead of assuming
+  independent flags. In simulations with harm concentrated in heavy users it changed the detection
+  delay by less than half a week, in either direction, so it was not kept. The delay grows with how
+  concentrated harm is (1.5 / 3 / 6 weeks to detect a 25% rise when 10 / 3 / 1% of users carry the
+  harm): a weekly sample carries little information about rare, concentrated harm (compare F17).
+- Added `r8_alarm/03_timeline.py` (weekly risk of frozen, alarm, every 4 weeks, every week).
+
+## 2026-11-04: R8 first real run, risk alarm rebuilt
+
+- First run on the real curves (Lourenco's machine). Baselines match F7 exactly on KuaiRand and closely on
+  Yambda (rec recency nDCG 0.687 vs 0.685; organic 0.668α / 0.541 vs 0.641α / 0.550), so the rebuilt
+  Yambda model differs slightly from the one behind F7. Compare R8 rows only with each other.
+- The risk alarm never fired: it pooled every list since the last recalibration, so late drift was
+  diluted (on Yambda-rec at 75% the pooled mean was 0.86α while the last weeks were 1.05-1.20α).
+  Replaced it with `tcrc.highprob.RiskDetector`, a week-level Shiryaev-Roberts e-detector. Simulated on
+  the frozen risk path it fires around week 37-38 on Yambda-rec at 75% (k = 0.8 / 0.9).
+- The harm alarm with c = 0.2 / 0.3 never fired on Yambda-rec, although the frozen threshold broke α in
+  32% of weeks at 75%: the raw harm rate stays flat while the model ages. To check on the second run.
+- Frozen had the best nDCG only by spending margin; added `ref_s*` points and `ndcg_vs_ref` to compare
+  at matched risk.
+
+## 2026-11-03: R8 started (recalibrate on alarm)
+
+- Wrote `r8_alarm/01_alarm_recalibration.py` and `02_figure.py`: the same recency CRC recalibration,
+  triggered every week, every 2 or 4 weeks, never, by a harm-rate alarm (F15), or by an anytime-valid
+  betting alarm on the served risk at the deployed threshold.
+- Added `tcrc.highprob.exceed_alarm` with a unit test (false-alarm rate, power, and that appending a week
+  continues the same test).
+- Smoke-tested end to end on synthetic drifting curves only; no real results yet. Next: run on
+  `data/processed/` and add findings.
+
 ## 2026-11-01: R6 done (high-probability guarantees)
 
 - Added `src/tcrc/highprob.py`: fixed-sequence Learn-then-Test with the WSR betting test, valid for

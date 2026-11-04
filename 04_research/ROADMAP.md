@@ -20,7 +20,7 @@ and which recalibration method keeps it with the least loss in utility?
 | R5 | Per-user tail guarantees (quantile risk control) | 4 | idea | | |
 | R6 | High-probability baseline (RCPS / Learn-then-Test) for "share of windows above α" | 2 (raised after R2) | done | | `04_research/r6_high_probability/` |
 | R7 | Data-driven window size instead of a fixed 4 weeks | 5 | idea | | |
-| R8 | Recalibrate on alarm (risk monitoring) instead of every week | 3 (raised after R3) | idea | | |
+| R8 | Recalibrate on alarm (risk monitoring) instead of every week | 3 (raised after R3) | done | Lourenco | `04_research/r8_alarm/` |
 
 Directions R1-R5 reuse the loss curves built by `03_temporal_drift/08_build_curves.py`. None of them needs
 new data or downloads.
@@ -81,6 +81,11 @@ new data or downloads.
   chooses the window size from the data.
 - **R8.** [Continuous monitoring of risk violations under unknown shift](https://arxiv.org/abs/2506.16416).
   Method not read yet.
+- **R8 (in progress 2026-11-03, `r8_alarm/`).** Recalibrate with recency CRC only when a harm-rate alarm
+  (F15) or an anytime-valid risk alarm fires; compared with weekly, fixed-schedule and frozen thresholds.
+  Smoke-tested on synthetic curves; waiting for a run on the real curves.
+- **R8 result (2026-11-04).** Done: see `r8_alarm/README.md`, F18-F20. A fixed 4-week schedule is enough;
+  alarms are too slow when harm is rare and concentrated (confirmed on the real lists, F20).
 
 ## Open issues found along the way
 
