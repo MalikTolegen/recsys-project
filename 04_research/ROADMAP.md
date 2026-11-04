@@ -85,8 +85,7 @@ new data or downloads.
   (F15) or an anytime-valid risk alarm fires; compared with weekly, fixed-schedule and frozen thresholds.
   Smoke-tested on synthetic curves; waiting for a run on the real curves.
 - **R8 result (2026-11-04).** Done: see `r8_alarm/README.md`, F18-F20. A fixed 4-week schedule is enough;
-  alarms are too slow when harm is rare. Open: confirm harm concentration on the real lists
-  (`04_check_concentration.py`).
+  alarms are too slow when harm is rare and concentrated (confirmed on the real lists, F20).
 
 ## Open issues found along the way
 

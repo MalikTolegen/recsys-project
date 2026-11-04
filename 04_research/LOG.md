@@ -3,6 +3,13 @@
 Dated entries, newest first. One entry per meeting, decision, finished experiment or paper read: what
 happened, what we decided, what changed in [`ROADMAP.md`](ROADMAP.md) or [`FINDINGS.md`](FINDINGS.md).
 
+## 2026-11-04: harm concentration confirmed (R8)
+
+- Ran `04_check_concentration.py` on the real curves (Lourenco's machine; `concentration.csv` committed
+  from the printed table, rounded to 4 decimals). Only 3.4-7.1% of lists contain any flag, the top 1% of
+  lists hold 52-64% of flags, dispersion 3.9-7.1. Confirms F20's explanation; F20 and the report draft
+  updated with these numbers.
+
 ## 2026-11-04: R8 done, findings written
 
 - Committed the second run's outputs (from Lourenco's machine) and wrote F18-F20 and the report draft in

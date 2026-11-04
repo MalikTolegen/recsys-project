@@ -4,7 +4,8 @@ For every dataset, over the served evaluation windows, on the unfiltered lists (
   harm_rate        mean list loss (share of flagged items)
   lists_with_harm  share of lists with at least one flagged item
   top1_share       share of all flagged items that sit in the 1% of lists with the most flags
-  top10_share      the same for the top 10% of lists
+  top10_share      the same for the top 10% of lists (equals 1 when fewer than 10% of lists have any
+                   harm, as on all our datasets; then it carries no information)
   dispersion       q * k with q = E[x^2] / E[x]. About 1 if every item were flagged independently with the
                    same probability; the larger, the more the harm sits in a few lists
   effective_lists  lists per window / dispersion: how many "independent" lists a week is worth for

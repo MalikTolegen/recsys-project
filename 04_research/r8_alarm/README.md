@@ -100,10 +100,12 @@ promise in only one setting, Yambda rec at 75% reduction, and only after 15 week
 
 **Alarms react too late.** The dislike rate alarm did not fire on Yambda rec even while the frozen filter
 broke the promise: the overall dislike rate stays stable while the harm model ages, so this signal misses
-the drift that matters. The risk alarm fired once, after three weeks above α. In simulations the delay
-grows with how concentrated harm is: when 1 to 10% of users carry most dislikes, detecting a 25% rise in
-risk takes 1.5 to 6 weeks, whatever the test's tuning. With rare and concentrated harm a single week holds
-too little information for an alarm to beat a fixed schedule. In practice we therefore recommend
+the drift that matters. The risk alarm fired once, after three weeks above α. The reason is how rare and
+concentrated harm is. Only 7% of Yambda rec lists contain any dislike, and the 1% most affected lists hold
+half of all dislikes, so a week of about 2,400 lists carries as much information as about 340 independent
+ones. In simulations with less concentrated harm than this, detecting a 25% rise in risk already took up
+to 6 weeks, whatever the test's tuning. A single week holds too little information for an alarm to beat a
+fixed schedule. In practice we therefore recommend
 recalibrating on a fixed schedule of about a month and using monitoring only as a backstop.
 
 **Figure X.** Weekly realized risk relative to the promised level α (red line) on Yambda rec at 75%

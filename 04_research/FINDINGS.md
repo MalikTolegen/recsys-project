@@ -148,6 +148,9 @@ while the model ages. The risk alarm, an e-detector on the served risk (false al
 fires once, on Yambda-rec at 75% with k = 0.8, after three weeks above α (weeks 36-38); risk then falls to
 about 0.75α. In simulation the delay grows with how concentrated harm is (1.5 / 3 / 6 weeks to detect a 25%
 rise when 10 / 3 / 1% of users carry the harm) and sizing the bets from the data does not shorten it.
-Rare, concentrated harm leaves little information per week (compare F17). Concentration on the real lists:
-to be confirmed with `04_check_concentration.py`.
-Evidence: `alarm_rows.csv`, `fig_alarm_timeline.png`, LOG 2026-11-04.
+Rare, concentrated harm leaves little information per week (compare F17). On the real unfiltered lists
+only 7.1% of Yambda-rec lists (3.4-3.7% on Yambda-organic and KuaiRand) contain any flagged item, and the
+1% most affected lists hold 52-64% of all flags. The dispersion E[N^2]/E[N] of flags per list is 7.1 on
+Yambda-rec (5.9 organic, 3.9 KuaiRand; 1 if flags were independent), so a week of about 2,400 lists is
+worth about 340 independent ones for detecting a change, more concentrated than any simulated case.
+Evidence: `alarm_rows.csv`, `fig_alarm_timeline.png`, `concentration.csv`, LOG 2026-11-04.

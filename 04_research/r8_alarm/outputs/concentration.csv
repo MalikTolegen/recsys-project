@@ -1,0 +1,4 @@
+dataset,lists_per_window,harm_rate,lists_with_harm,top1_share,top10_share,dispersion,effective_lists_per_window
+yambda-rec,2374.16,0.009,0.0713,0.5182,1.0,7.0576,336.3982
+yambda-organic,1200.64,0.004,0.0367,0.6367,1.0,5.868,204.6096
+kuairand (mean of runs),2460.2667,0.0026,0.0338,0.5398,1.0,3.871,638.5442
