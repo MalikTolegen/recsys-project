@@ -3,6 +3,20 @@
 Dated entries, newest first. One entry per meeting, decision, finished experiment or paper read: what
 happened, what we decided, what changed in [`ROADMAP.md`](ROADMAP.md) or [`FINDINGS.md`](FINDINGS.md).
 
+## 2026-11-04: R8 first real run, risk alarm rebuilt
+
+- First run on the real curves (Lourenco's machine). Baselines match F7 exactly on KuaiRand and closely on
+  Yambda (rec recency nDCG 0.687 vs 0.685; organic 0.668α / 0.541 vs 0.641α / 0.550), so the rebuilt
+  Yambda model differs slightly from the one behind F7. Compare R8 rows only with each other.
+- The risk alarm never fired: it pooled every list since the last recalibration, so late drift was
+  diluted (on Yambda-rec at 75% the pooled mean was 0.86α while the last weeks were 1.05-1.20α).
+  Replaced it with `tcrc.highprob.RiskDetector`, a week-level Shiryaev-Roberts e-detector. Simulated on
+  the frozen risk path it fires around week 37-38 on Yambda-rec at 75% (k = 0.8 / 0.9).
+- The harm alarm with c = 0.2 / 0.3 never fired on Yambda-rec, although the frozen threshold broke α in
+  32% of weeks at 75%: the raw harm rate stays flat while the model ages. To check on the second run.
+- Frozen had the best nDCG only by spending margin; added `ref_s*` points and `ndcg_vs_ref` to compare
+  at matched risk.
+
 ## 2026-11-03: R8 started (recalibrate on alarm)
 
 - Wrote `r8_alarm/01_alarm_recalibration.py` and `02_figure.py`: the same recency CRC recalibration,

@@ -11,7 +11,7 @@ is almost always 0 (rare harm).
 """
 import numpy as np
 
-from tcrc.crc import monotonize
+from tcrc.crc import K, monotonize
 
 
 def wsr_reject(x, alpha, delta):
@@ -70,3 +70,46 @@ def ltt_index(loss, alpha, delta=0.1, monotone=False, seed=0):
     bad = np.nonzero(~rej)[0]
     g = bad.max() + 1 if len(bad) else 0
     return int(min(g, L.shape[1] - 1))
+
+
+TARGET_RISES = (1.1, 1.25, 1.5, 2.0)
+
+
+class RiskDetector:
+    """Change detector for H: risk <= tau, updated once per served week (R8 risk alarm).
+
+    A Shiryaev-Roberts e-detector (Shin, Ramdas & Rinaldo, 2024) with one candidate start per week.
+    For a bet nu the week's factor is
+        E_w = prod_{lists i of week w} (1 + nu (x_i - tau)),
+    which has mean <= 1 under H, and the statistic follows R_w = (R_{w-1} + 1) E_w, R_0 = 0.
+    R_w sums the capital of bets started at the beginning of every week so far, so old safe weeks
+    do not dilute a recent rise: a bet started after the change grows on its own.
+
+    Bet size. A list's loss is (flagged items) / k, so E[x^2] ~ E[x] / k when harm is rare, and the
+    growth-optimal bet against a risk of m * tau is about nu = k (1 - 1/m). We average the statistic
+    over m in TARGET_RISES (a mixture, so no single rise has to be guessed); nu is capped at
+    0.5 / tau so every factor stays positive.
+
+    Guarantee: R_k + (n - k) is a nonnegative supermartingale under H, so by Ville's inequality
+    P(an alarm within n weeks) <= n / A. With A = horizon / delta, the chance of any false alarm
+    over a deployment of `horizon` weeks is at most delta. Losses must lie in [0, 1].
+    """
+
+    def __init__(self, tau, horizon, delta=0.1, rises=TARGET_RISES, k=K):
+        self.tau = float(tau)
+        m = np.asarray(rises, float)
+        self.nu = np.minimum(k * (1 - 1 / m), 0.5 / max(self.tau, 1e-12))
+        self.log_a = np.log(horizon / delta)
+        self.log_r = np.full(len(m), -np.inf)
+
+    def update(self, x):
+        """Add one week of losses; return True if the alarm fires."""
+        x = np.asarray(x, float)
+        log_e = np.log1p(self.nu[:, None] * (x[None, :] - self.tau)).sum(1)
+        self.log_r = np.logaddexp(self.log_r, 0.0) + log_e
+        return self.stat >= self.log_a
+
+    @property
+    def stat(self):
+        """log of the mixture statistic, compared with log(horizon / delta)."""
+        return float(np.logaddexp.reduce(self.log_r) - np.log(len(self.log_r)))

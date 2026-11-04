@@ -5,9 +5,8 @@ recalibrates every week. Can a drift alarm decide *when* to recalibrate, with fe
 no loss in validity or utility? This is the "adaptive method that corrects for measured drift" of the
 proposal. F15 says the harm-rate shift predicts the drift penalty, so it is the natural signal.
 
-**Status.** Code written and smoke-tested on synthetic curves with drift. **Not yet run on the real
-curves**: run the two scripts below on a machine with `data/processed/` (built by
-`03_temporal_drift/01-08`) and commit `outputs/`.
+**Status.** First real run on 2026-11-04 (see LOG): the first risk alarm never fired, so it was
+replaced by a week-level change detector and a matched-risk reference was added. **Second run pending.**
 
 ## Run
 
@@ -28,15 +27,19 @@ the last 4 windows with weights 0.5^age (R1), so the methods differ **only in th
 | `frozen` | never after the first deployment |
 | `every_m2`, `every_m4` | every 2 or 4 weeks (a fixed budget to compare alarms against) |
 | `alarm_harm_c{0.1,0.2,0.3}` | the unfiltered harm rate of the last week differs from the calibration windows' by more than c (relative, either direction) |
-| `alarm_risk_k{0.8,0.9,1}` | an anytime-valid betting test on the served lists' losses at the deployed threshold rejects "risk ≤ k · α" (δ_alarm = 0.1) |
+| `alarm_risk_k{0.8,0.9,1}` | a week-level change detector (Shiryaev-Roberts e-detector) on the served lists' losses at the deployed threshold rejects "risk ≤ k · α" (false alarm over the whole horizon ≤ 0.1) |
+| `ref_s*` | not a schedule: recency CRC every week at s · α, to draw the weekly risk-utility curve |
 
-The risk alarm is `tcrc.highprob.exceed_alarm` (unit test in `tests/test_crc.py`). Its false-alarm
-probability is at most 0.1 over a whole deployment, however often it is checked. With k < 1 it fires
-while some margin is left. c and k are fixed in advance and reported as a sensitivity analysis, not tuned
+The risk alarm is `tcrc.highprob.RiskDetector` (unit test in `tests/test_crc.py`). It starts a new bet
+every week and sums them, so a rise after many safe weeks is not diluted; its bets are sized for risk
+rises of 10% to 100% and mixed. The first version (`exceed_alarm`) pooled every week since the last
+recalibration and never fired on the real data. With k < 1 the alarm fires while some margin is left. c and k are fixed in advance and reported as a sensitivity analysis, not tuned
 on the evaluation weeks (as decided for ρ in R1).
 
-`alarm_summary.csv` adds two columns to the usual ones: `recal_rate` (share of served weeks preceded by a
-recalibration) and `mean_age` (weeks since the threshold in use was calibrated).
+`alarm_summary.csv` adds three columns to the usual ones: `recal_rate` (share of served weeks preceded by
+a recalibration), `mean_age` (weeks since the threshold in use was calibrated) and `ndcg_vs_ref` (nDCG
+minus the weekly curve's nDCG at the same mean risk; above 0 means better lists than weekly
+recalibration at equal risk, about 0 means the schedule only spent margin).
 
 ## What to look for
 
