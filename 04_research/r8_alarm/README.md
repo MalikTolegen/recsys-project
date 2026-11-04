@@ -6,13 +6,15 @@ no loss in validity or utility? This is the "adaptive method that corrects for m
 proposal. F15 says the harm-rate shift predicts the drift penalty, so it is the natural signal.
 
 **Status.** First real run on 2026-11-04 (see LOG): the first risk alarm never fired, so it was
-replaced by a week-level change detector and a matched-risk reference was added. **Second run pending.**
+replaced by a week-level change detector and a matched-risk reference was added. Second run done the
+same day; results in LOG, findings not written up yet.
 
 ## Run
 
 ```bash
 python 04_research/r8_alarm/01_alarm_recalibration.py   # ~1-2 min; outputs/alarm_{rows,summary}.csv
 python 04_research/r8_alarm/02_figure.py                # outputs/fig_alarm.png
+python 04_research/r8_alarm/03_timeline.py              # outputs/fig_alarm_timeline.png (when the alarm fires)
 ```
 
 ## Design

@@ -3,6 +3,21 @@
 Dated entries, newest first. One entry per meeting, decision, finished experiment or paper read: what
 happened, what we decided, what changed in [`ROADMAP.md`](ROADMAP.md) or [`FINDINGS.md`](FINDINGS.md).
 
+## 2026-11-04: R8 second run (e-detector), bet sizing checked
+
+- Second run on the real curves. Every schedule lies on the weekly risk-utility curve
+  (`ndcg_vs_ref` between -0.012 and +0.013): when to recalibrate does not change the trade-off.
+  Recalibrating every 4 weeks keeps the same validity as every week (Yambda-rec 0% of weeks above α at
+  50% and 75%) with 17-24% of the recalibrations. The harm alarm never fires on Yambda-rec at c >= 0.2.
+- The risk alarm fires once: Yambda-rec at 75%, k = 0.8, at the end of week 38, after frozen had been
+  above α for three weeks (36-38). Risk then drops to about 0.75α.
+- Tried sizing the bets from the calibration lists' dispersion E[x^2]/E[x] instead of assuming
+  independent flags. In simulations with harm concentrated in heavy users it changed the detection
+  delay by less than half a week, in either direction, so it was not kept. The delay grows with how
+  concentrated harm is (1.5 / 3 / 6 weeks to detect a 25% rise when 10 / 3 / 1% of users carry the
+  harm): a weekly sample carries little information about rare, concentrated harm (compare F17).
+- Added `r8_alarm/03_timeline.py` (weekly risk of frozen, alarm, every 4 weeks, every week).
+
 ## 2026-11-04: R8 first real run, risk alarm rebuilt
 
 - First run on the real curves (Lourenco's machine). Baselines match F7 exactly on KuaiRand and closely on
