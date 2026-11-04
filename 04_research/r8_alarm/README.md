@@ -109,7 +109,7 @@ fixed schedule. In practice we therefore recommend
 recalibrating on a fixed schedule of about a month and using monitoring only as a backstop.
 
 **Figure X.** Weekly realized risk relative to the promised level α (red line) on Yambda rec at 75%
-reduction. Never recalibrating (grey) crosses the line from week 36. The risk alarm (red) fires only after
-three weeks above it (triangle). Recalibrating every 4 weeks (green) or every week (blue) stays below the
+reduction. Never recalibrating (grey) crosses the line from week 36. The risk alarm (red) fires only at the
+end of week 38, after three weeks above it (triangle), and the reset threshold brings risk back down. Recalibrating every 4 weeks (green) or every week (blue) stays below the
 line throughout.
 

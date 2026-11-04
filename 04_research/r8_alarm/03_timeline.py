@@ -2,7 +2,8 @@
 
 Weekly realized risk / alpha on Yambda-rec at 75% reduction (the one setting where never recalibrating
 breaks the promise), for the frozen threshold, the risk alarm (k = 0.8), recalibration every 4 weeks
-and every week. Triangles mark the weeks served right after the alarm recalibrated.
+and every week. The alarm is checked at the end of each week; a triangle marks the last week before it
+fired (still served with the old threshold) and a dotted line the moment the threshold is reset.
 
 usage: python 04_research/r8_alarm/03_timeline.py   (after 01; reads outputs/alarm_rows.csv)
 Writes outputs/fig_alarm_timeline.png
@@ -35,13 +36,18 @@ def main(rows=OUT / "alarm_rows.csv", out=OUT / "fig_alarm_timeline.png"):
             m = m[m.window >= first - 1] if pd.notna(first) else m.iloc[:0]
         ax.plot(m.window, m.r, color=c, ls=ls, lw=2, label=label)
         if method == ALARM:
-            fired = m[m.recal]
-            ax.scatter(fired.window, fired.r, color=c, marker="v", s=90, zorder=4, label="alarm fired")
+            frozen = d[d.method == "frozen"].set_index("window").r
+            for k, w in enumerate(m.loc[m.recal, "window"]):           # recal=True on the first new week
+                ax.scatter(w - 1, frozen.get(w - 1), color=c, marker="v", s=90, zorder=4,
+                           label="alarm fires (end of this week)" if k == 0 else None)
+                ax.axvline(w - 0.5, color=c, ls=":", lw=1)
+                ax.text(w - 0.4, 0.42, "threshold reset", color=c,
+                        fontsize=8, rotation=90, va="bottom")
     ax.axhline(1, color="crimson", lw=1)
     ax.text(d.window.max(), 1.01, "promise (α) ", color="crimson", fontsize=8, va="bottom", ha="right")
     ax.set_xlabel("served week")
     ax.set_ylabel("realized risk / α")
-    ax.set_title("Yambda rec, 75% reduction: the alarm fires about three weeks after the promise breaks")
+    ax.set_title("Yambda rec, 75% reduction: the alarm fires after three weeks above the promise")
     ax.grid(alpha=0.3)
     ax.legend(fontsize=8, loc="lower left", ncol=2)
     fig.tight_layout()
