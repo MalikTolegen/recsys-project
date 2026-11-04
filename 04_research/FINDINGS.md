@@ -120,3 +120,34 @@ Certifying risk < α needs at least about log(1/δ)/α lists (about 520 on Yambd
 against 0.31-0.49 for CRC). Pooling 4 equal weeks restores utility but puts 16-20% of Yambda weeks above
 α at δ = 0.1.
 Evidence: same files.
+
+## R8: recalibrate on alarm (`04_research/r8_alarm/`)
+
+Setup: weekly redeployment as in F7, Remove only. Every recalibration uses recency CRC (R1); the methods
+differ only in *when* they recalibrate. Numbers come from a rebuilt Yambda model, which differs slightly
+from the one behind F7 (recency CRC on Yambda-rec at 50%: nDCG 0.687 here, 0.685 in F7; KuaiRand is
+identical). Compare R8 rows with each other.
+
+**F18. When you recalibrate does not change the risk-utility trade-off.** Every schedule (weekly,
+every 2 or 4 weeks, never, on alarm) lies on the curve traced by weekly recency CRC at scaled targets:
+nDCG at the same mean risk differs by −0.012 to +0.013. A schedule with higher nDCG has only spent more of
+CRC's safety margin, as never recalibrating does (Yambda-rec 50%: 0.75α and nDCG 0.701, against 0.68α and
+0.687 weekly).
+Evidence: `04_research/r8_alarm/outputs/alarm_summary.csv` (`ndcg_vs_ref`), `fig_alarm.png`.
+
+**F19. Recalibrating every 4 weeks is as safe as every week.** With 17-24% of the recalibrations it gives
+the same share of weeks above α as weekly recency CRC on every dataset and target (Yambda-rec 0% at 25, 50
+and 75%; Yambda-organic 4-8%; KuaiRand 2%), because CRC's margin (realized risk 0.65-0.75α) absorbs a
+month of drift. Never recalibrating breaks the promise only on Yambda-rec at 75%: above α in 32% of weeks,
+all from week 33 on, 15 weeks after calibration.
+Evidence: same files, `fig_alarm_timeline.png`.
+
+**F20. Drift alarms do not beat a fixed schedule.** The harm-rate alarm (F15's signal) never fires on
+Yambda-rec at c ≥ 0.2, not even while the frozen threshold breaks α: the unfiltered harm rate stays flat
+while the model ages. The risk alarm, an e-detector on the served risk (false alarm over the horizon ≤ 0.1),
+fires once, on Yambda-rec at 75% with k = 0.8, after three weeks above α (weeks 36-38); risk then falls to
+about 0.75α. In simulation the delay grows with how concentrated harm is (1.5 / 3 / 6 weeks to detect a 25%
+rise when 10 / 3 / 1% of users carry the harm) and sizing the bets from the data does not shorten it.
+Rare, concentrated harm leaves little information per week (compare F17). Concentration on the real lists:
+to be confirmed with `04_check_concentration.py`.
+Evidence: `alarm_rows.csv`, `fig_alarm_timeline.png`, LOG 2026-11-04.

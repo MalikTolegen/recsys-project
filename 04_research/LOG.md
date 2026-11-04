@@ -3,6 +3,13 @@
 Dated entries, newest first. One entry per meeting, decision, finished experiment or paper read: what
 happened, what we decided, what changed in [`ROADMAP.md`](ROADMAP.md) or [`FINDINGS.md`](FINDINGS.md).
 
+## 2026-11-04: R8 done, findings written
+
+- Committed the second run's outputs (from Lourenco's machine) and wrote F18-F20 and the report draft in
+  `r8_alarm/README.md`. Added `04_check_concentration.py` to confirm on the real lists that harm is
+  concentrated, which F20's explanation of the alarm delay relies on. Not run on real data yet.
+- **Decided** to stop tuning R8: a fixed 4-week schedule is the recommendation; alarms are a backstop.
+
 ## 2026-11-04: R8 second run (e-detector), bet sizing checked
 
 - Second run on the real curves. Every schedule lies on the weekly risk-utility curve

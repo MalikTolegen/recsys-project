@@ -7,7 +7,7 @@ proposal. F15 says the harm-rate shift predicts the drift penalty, so it is the 
 
 **Status.** First real run on 2026-11-04 (see LOG): the first risk alarm never fired, so it was
 replaced by a week-level change detector and a matched-risk reference was added. Second run done the
-same day; results in LOG, findings not written up yet.
+same day: F18-F20 in `FINDINGS.md`, report text below.
 
 ## Run
 
@@ -15,6 +15,7 @@ same day; results in LOG, findings not written up yet.
 python 04_research/r8_alarm/01_alarm_recalibration.py   # ~1-2 min; outputs/alarm_{rows,summary}.csv
 python 04_research/r8_alarm/02_figure.py                # outputs/fig_alarm.png
 python 04_research/r8_alarm/03_timeline.py              # outputs/fig_alarm_timeline.png (when the alarm fires)
+python 04_research/r8_alarm/04_check_concentration.py   # outputs/concentration.csv (is harm concentrated?)
 ```
 
 ## Design
@@ -59,3 +60,54 @@ recalibration at equal risk, about 0 means the schedule only spent margin).
 - Recalibrating only on alarm means fewer, older thresholds, so validity rests on the alarm. A formal
   per-deployment statement (alarm + CRC) is not worked out yet.
 - In a real deployment the risk alarm only sees flags on served items (censoring, see the proposal).
+
+## Results (`outputs/`, run of 2026-11-04)
+
+50% reduction; each cell is mean realized risk / α · weeks above α · nDCG@20 · weeks recalibrated.
+
+| Method | Yambda rec | Yambda organic | KuaiRand |
+|---|---|---|---|
+| recency CRC every week | 0.68 · 0% · 0.687 · 96% | 0.67 · 8% · 0.541 · 96% | 0.70 · 2% · 0.361 · 83% |
+| every 4 weeks | 0.70 · 0% · 0.690 · 24% | 0.67 · 8% · 0.547 · 24% | 0.68 · 2% · 0.351 · 17% |
+| harm alarm, c = 0.1 | 0.69 · 0% · 0.688 · 44% | 0.67 · 8% · 0.547 · 56% | 0.70 · 2% · 0.359 · 57% |
+| risk alarm, k = 0.8 | 0.75 · 0% · 0.701 · 0% | 0.65 · 4% · 0.547 · 0% | 0.63 · 0% · 0.335 · 0% |
+| never (frozen) | 0.75 · 0% · 0.701 · 0% | 0.65 · 4% · 0.547 · 0% | 0.63 · 0% · 0.335 · 0% |
+
+At 50% no schedule breaks the promise on Yambda rec, so the risk alarm correctly stays quiet. The one
+setting where waiting breaks it is Yambda rec at 75% (frozen above α in 32% of weeks; every 4 weeks 0%;
+risk alarm k = 0.8 16%, firing at the end of week 38). See `fig_alarm_timeline.png`.
+
+## Text for the report (draft)
+
+**When should the filter be recalibrated?** Weekly recalibration keeps the promise, but it changes the
+filter every week. We asked whether it is enough to recalibrate only when an alarm signals that something
+has changed. We compared recalibrating every week, every 2 or 4 weeks, never, and on two alarms: one that
+watches the unfiltered dislike rate and one that watches the harm the filter actually lets through. The
+second is an e-detector [Shin et al.], a sequential test that raises a false alarm with probability at
+most 0.1 over the whole evaluation period. Every recalibration uses the same recency weighted CRC, so the
+methods differ only in their timing.
+
+**Timing does not change the trade-off.** Plotted as list quality against realized risk, every schedule
+falls on the curve traced by weekly recalibration (nDCG within 0.013 of it at the same risk). A schedule
+that keeps better lists only does so by letting more harm through. Never recalibrating, for example,
+raises nDCG on Yambda rec from 0.687 to 0.701 at 50% reduction, but its risk climbs from 0.64α to 0.99α
+over 25 weeks.
+
+**A monthly schedule is enough.** Recalibrating every 4 weeks gave the same share of weeks above α as
+every week on both datasets and all three targets, with a quarter of the recalibrations. CRC's safety
+margin (realized risk at 0.65 to 0.75α) absorbs about a month of drift. Never recalibrating broke the
+promise in only one setting, Yambda rec at 75% reduction, and only after 15 weeks (Figure X).
+
+**Alarms react too late.** The dislike rate alarm did not fire on Yambda rec even while the frozen filter
+broke the promise: the overall dislike rate stays stable while the harm model ages, so this signal misses
+the drift that matters. The risk alarm fired once, after three weeks above α. In simulations the delay
+grows with how concentrated harm is: when 1 to 10% of users carry most dislikes, detecting a 25% rise in
+risk takes 1.5 to 6 weeks, whatever the test's tuning. With rare and concentrated harm a single week holds
+too little information for an alarm to beat a fixed schedule. In practice we therefore recommend
+recalibrating on a fixed schedule of about a month and using monitoring only as a backstop.
+
+**Figure X.** Weekly realized risk relative to the promised level α (red line) on Yambda rec at 75%
+reduction. Never recalibrating (grey) crosses the line from week 36. The risk alarm (red) fires only after
+three weeks above it (triangle). Recalibrating every 4 weeks (green) or every week (blue) stays below the
+line throughout.
+

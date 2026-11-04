@@ -31,6 +31,7 @@ PDFs of the three base papers can be kept in `docs/papers/` (git-ignored, so the
 Reading list for the research directions (notes in `04_research/literature.md`):
 - Distribution-free inference under unknown temporal drift: [arXiv 2406.06516](https://arxiv.org/abs/2406.06516)
 - Continuous monitoring of risk violations under unknown shift: [arXiv 2506.16416](https://arxiv.org/abs/2506.16416)
+- E-detectors, sequential change detection with a false-alarm guarantee (R8 risk alarm): [Shin, Ramdas & Rinaldo, arXiv 2203.03532](https://arxiv.org/abs/2203.03532)
 - Weighted conformal risk control under covariate shift: [arXiv 2501.11413](https://arxiv.org/abs/2501.11413)
 
 Possible extensions (not in the current scope):
