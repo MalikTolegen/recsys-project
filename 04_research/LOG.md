@@ -3,6 +3,17 @@
 Dated entries, newest first. One entry per meeting, decision, finished experiment or paper read: what
 happened, what we decided, what changed in [`ROADMAP.md`](ROADMAP.md) or [`FINDINGS.md`](FINDINGS.md).
 
+## 2026-11-05: R4 done (per-group guarantees)
+
+- Ran R4 on the real curves (Lourenco's machine) and committed the outputs. One threshold matches R8's
+  weekly recency exactly (0.68α, nDCG 0.687 on rec), as it should.
+- Heavy dislikers are above α in 68% of weeks with one threshold (F21). Own thresholds per group fix it
+  but cost 0.073 nDCG overall on rec, against 0.015 for the per-group oracle (F22). On organic CRC's margin
+  is 66-100% of α per group and per-group CRC empties most lists (F23; `03_margin.py`).
+- My expectation that light users would gain was wrong: one threshold already left their lists almost
+  untouched.
+- **Decided** to stop R4 here; two groups and a longer group window are optional follow-ups.
+
 ## 2026-11-05: R4 started (per-group guarantees)
 
 - The per-group risks already in `03_temporal_drift/outputs/corrections_rows.csv` show the problem: with

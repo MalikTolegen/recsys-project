@@ -154,3 +154,33 @@ only 7.1% of Yambda-rec lists (3.4-3.7% on Yambda-organic and KuaiRand) contain 
 Yambda-rec (5.9 organic, 3.9 KuaiRand; 1 if flags were independent), so a week of about 2,400 lists is
 worth about 340 independent ones for detecting a change, more concentrated than any simulated case.
 Evidence: `alarm_rows.csv`, `fig_alarm_timeline.png`, `concentration.csv`, LOG 2026-11-04.
+
+## R4: per-group guarantees (`04_research/r4_group_guarantees/`)
+
+Setup: weekly recency CRC as in F7, Yambda only (KuaiRand has no user groups), Remove. Users are grouped
+by their flag rate in weeks 0-12: never, rare (up to 0.3%), regular (0.3-1%), heavy (over 1%), 2,500
+sampled per group, so "all users" weights the groups about equally. Same α for every group.
+
+**F21. The average promise hides the users it fails.** With one threshold for all lists, Yambda-rec at 50%
+reduction gives 0.68α over all users and no week above α, but heavy dislikers get 1.23α and are above α in
+68% of weeks (regular 16%). Which group is let down depends on the target: at 25% heavy users are above α
+in every week, at 75% regular users in 60% (Yambda-organic at 50%: regular 56%).
+Evidence: `04_research/r4_group_guarantees/outputs/group_summary.csv`, `fig_groups.png`.
+
+**F22. Protecting every group is cheap in principle but CRC charges four to five times more.** A threshold
+per group (CRC paper, Prop. 5) keeps every group at 0.64α or below with no week above α on Yambda-rec at
+50%, but overall nDCG falls from 0.687 to 0.614 (regular 0.756 → 0.614, heavy 0.452 → 0.306; never and
+rare unchanged, as the single threshold barely filtered them). The per-group oracle, which meets α exactly
+in each group, keeps 0.672: the price of protecting every group is 0.015, and CRC's per-group caution adds
+0.058 (regular users at 0.60α and heavy at 0.64α where 0.84α and 0.96α would be safe). Giving everyone the
+strictest group threshold is worse still (0.557). Same pattern at 25% (0.731 / 0.700 oracle / 0.673 own) and
+75% (0.556 / 0.577 / 0.456).
+Evidence: same files.
+
+**F23. With small groups and rare harm, per-group CRC collapses.** CRC's finite-sample margin B/(W+1)
+must fit inside α. Splitting the lists into four groups divides W by four: on Yambda-rec at 50% the margin
+is 5% of α for all lists and 17-25% per group, on Yambda-organic (half the lists, half the α) 21% and
+66-100%. Per-group CRC on organic then empties most lists: overall nDCG 0.215 against 0.541 with one
+threshold, and never users fall from 0.688 to 0.139 although unfiltered they are already at 0.46α. At 75%
+the margin exceeds α in every group on organic and 99% of lists are emptied. Same root cause as F9 and F17.
+Evidence: `group_summary.csv` (`empty_lists`), `margin.csv`.
