@@ -160,3 +160,18 @@ def test_risk_detector_false_alarms_and_late_change():
     for tau in (0.001, 0.005):                                          # works at any alpha scale
         det = RiskDetector(tau, horizon=weeks, delta=delta)
         assert not any(det.update(rng.binomial(K, tau, n) / K) for _ in range(weeks))
+
+
+def test_crc_index_by_group_matches_per_group_crc():
+    from tcrc.crc import crc_index_by_group
+
+    rng = np.random.default_rng(13)
+    L = monotonize(rng.random((300, 20)) * np.linspace(0.3, 0, 20))
+    grp = rng.choice(np.array(["a", "b", "c"]), 300)
+    L[grp == "c"] *= 3                                   # one riskier group
+    w = rng.random(300)
+    out = crc_index_by_group(L, grp, 0.05, sample_weights=w)
+    for g in ("a", "b", "c"):
+        m = grp == g
+        assert out[g] == crc_index(L[m], 0.05, sample_weights=w[m])[0]
+    assert out["max"] == max(out["a"], out["b"], out["c"]) == out["c"]

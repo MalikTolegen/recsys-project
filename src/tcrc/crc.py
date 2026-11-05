@@ -160,3 +160,19 @@ def score_grid(scores, n=200):
     """Quantile grid on the score (plus -inf = no filtering and +inf = remove everything)."""
     q = np.unique(np.quantile(scores, np.linspace(0, 1, n)))
     return np.concatenate([[-np.inf], q, [np.inf]])
+
+
+def crc_index_by_group(loss, groups, alpha, sample_weights=None, **kw):
+    """One CRC threshold per group (CRC paper, Prop. 5): {group: grid index}, scalar alpha.
+
+    Each group's threshold controls the expected risk within that group; the largest of them
+    ("max") controls it in every group at once with a single threshold for everyone.
+    """
+    groups = np.asarray(groups)
+    w = np.ones(len(loss)) if sample_weights is None else np.asarray(sample_weights, float)
+    out = {}
+    for g in np.unique(groups):
+        m = groups == g
+        out[g] = int(crc_index(loss[m], alpha, sample_weights=w[m], **kw)[0])
+    out["max"] = max(out.values())
+    return out

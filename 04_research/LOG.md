@@ -3,6 +3,15 @@
 Dated entries, newest first. One entry per meeting, decision, finished experiment or paper read: what
 happened, what we decided, what changed in [`ROADMAP.md`](ROADMAP.md) or [`FINDINGS.md`](FINDINGS.md).
 
+## 2026-11-05: R4 started (per-group guarantees)
+
+- The per-group risks already in `03_temporal_drift/outputs/corrections_rows.csv` show the problem: with
+  recency CRC on Yambda rec at 50%, the heavy dislikers (>1 %) get 1.21α on average and are above α in 76%
+  of weeks, while the mean over all lists is 0.68α.
+- Wrote `r4_group_guarantees/01_group_crc.py` and `02_figure.py` (one threshold, own threshold per group,
+  strictest for all, per-group oracle) and `tcrc.crc.crc_index_by_group` with a unit test.
+- Smoke-tested on synthetic curves only. Next: run on the real curves.
+
 ## 2026-11-04: harm concentration confirmed (R8)
 
 - Ran `04_check_concentration.py` on the real curves (Lourenco's machine; `concentration.csv` committed
