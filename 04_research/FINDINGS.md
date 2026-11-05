@@ -154,3 +154,18 @@ only 7.1% of Yambda-rec lists (3.4-3.7% on Yambda-organic and KuaiRand) contain 
 Yambda-rec (5.9 organic, 3.9 KuaiRand; 1 if flags were independent), so a week of about 2,400 lists is
 worth about 340 independent ones for detecting a change, more concentrated than any simulated case.
 Evidence: `alarm_rows.csv`, `fig_alarm_timeline.png`, `concentration.csv`, LOG 2026-11-04.
+
+## R4: per-group guarantees (`04_research/r4_group_guarantees/`)
+
+**F21. One threshold keeps the promise on average but not for every group of users.** With recency CRC on
+Yambda rec at 50% reduction, heavy dislikers get 1.21α and are above α in 76% of weeks (1.73α and 100% at
+25%), while the mean over all lists is 0.68α with no week above α. Which group fails depends on the target
+and dataset (regular group at 75%: 1.10α, 60% of weeks; Yambda organic at 50%: 1.06α, 60%).
+Evidence: `04_research/r4_group_guarantees/outputs/group_summary.csv`, `fig_groups.png`.
+
+**F22. A threshold per group restores every group's promise if each group has enough lists.** On Yambda
+rec every group stays at 0-4% of weeks above α, and overall nDCG falls from 0.685 to 0.610 (per-group
+oracle 0.669), paid by the heavy and regular groups. The strictest threshold for everyone costs 0.14 nDCG.
+On Yambda organic (about 300 lists per group and week) CRC's finite-sample term is 63-96% of α, and the
+per-group filter removes almost everything, even for users who never dislike (nDCG 0.688 → 0.176).
+Evidence: same files.

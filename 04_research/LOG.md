@@ -3,6 +3,14 @@
 Dated entries, newest first. One entry per meeting, decision, finished experiment or paper read: what
 happened, what we decided, what changed in [`ROADMAP.md`](ROADMAP.md) or [`FINDINGS.md`](FINDINGS.md).
 
+## 2026-11-05: R4 run on the real curves
+
+- Ran `r4_group_guarantees/01_group_crc.py` and `02_figure.py` on the real Yambda curves (all 11 tests pass).
+- One threshold leaves the heavy group at 1.21α, above α in 76% of weeks (F21). A threshold per group fixes
+  it on Yambda rec for 0.075 nDCG; the strictest threshold for all costs 0.14 (F22).
+- On Yambda organic each group has ~300 lists per week, so CRC's finite-sample term is 63-96% of α and the
+  per-group filter removes almost everything (F22; same floor as F17).
+
 ## 2026-11-05: R4 started (per-group guarantees)
 
 - The per-group risks already in `03_temporal_drift/outputs/corrections_rows.csv` show the problem: with

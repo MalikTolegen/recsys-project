@@ -16,7 +16,7 @@ and which recalibration method keeps it with the least loss in utility?
 | R1 | Frame recency-weighted CRC as non-exchangeable CRC and use its bound | 1 | done (report text drafted) | | `04_research/r1_nonexchangeable_crc/` |
 | R2 | Why is CRC 26-40% below α? (conservativeness check) | 2 | done | | `04_research/r2_conservativeness/` |
 | R3 | Does the drift penalty track a measurable distribution distance? | 3 | done | | `04_research/r3_drift_proxy/` |
-| R4 | Per-group guarantees (one threshold per reporting group, take the max) | 4 | in progress (code ready, needs a run on real data) | Lourenco | `04_research/r4_group_guarantees/` |
+| R4 | Per-group guarantees (one threshold per reporting group, take the max) | 4 | done | Lourenco | `04_research/r4_group_guarantees/` |
 | R5 | Per-user tail guarantees (quantile risk control) | 4 | idea | | |
 | R6 | High-probability baseline (RCPS / Learn-then-Test) for "share of windows above α" | 2 (raised after R2) | done | | `04_research/r6_high_probability/` |
 | R7 | Data-driven window size instead of a fixed 4 weeks | 5 | idea | | |
@@ -74,6 +74,9 @@ new data or downloads.
 - **R4 (in progress 2026-11-05, `r4_group_guarantees/`).** Under recency CRC the heavy dislikers get 1.21α
   and are above α in 76% of weeks (Yambda rec, 50%). Compares one threshold, own threshold per group and
   the strictest for all. Smoke-tested on synthetic curves; waiting for a run on the real curves.
+- **R4 result (2026-11-05).** Done: see `r4_group_guarantees/README.md`, F21-F22. A threshold per group
+  fixes the heavy group on Yambda rec (cost 0.075 nDCG); with ~300 lists per group (Yambda organic) the
+  finite-sample term makes it filter almost everything.
 - **R5.** Prop. 4 of the CRC paper: "at most β of users see harm above α". Run CRC on the indicator loss
   1{Lᵢ(λ) > α}.
 - **R6 (done 2026-11-01, `r6_high_probability/`, F16-F17).** Follow-up: a recency-weighted or online
