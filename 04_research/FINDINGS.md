@@ -169,3 +169,11 @@ oracle 0.669), paid by the heavy and regular groups. The strictest threshold for
 On Yambda organic (about 300 lists per group and week) CRC's finite-sample term is 63-96% of α, and the
 per-group filter removes almost everything, even for users who never dislike (nDCG 0.688 → 0.176).
 Evidence: same files.
+
+## R8 addendum: schedules for LTT (`04_research/r8_alarm/05_ltt_schedules.py`)
+
+**F23. The per-week method needs weekly recalibration.** With Learn-then-Test (R6) on Yambda rec at 50%
+reduction, recalibrating every 4 weeks puts 12% of weeks above α (more than its δ = 0.1) against 4% weekly;
+never recalibrating puts 24% above. LTT keeps less margin than CRC, so F19's monthly schedule does not carry
+over. The risk alarm (k = 0.8) fires once and reaches 8%. Pooling past weeks puts 16-48% above.
+Evidence: `04_research/r8_alarm/outputs/ltt_schedule_summary.csv`.

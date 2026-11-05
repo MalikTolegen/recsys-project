@@ -92,6 +92,8 @@ new data or downloads.
   Smoke-tested on synthetic curves; waiting for a run on the real curves.
 - **R8 result (2026-11-04).** Done: see `r8_alarm/README.md`, F18-F20. A fixed 4-week schedule is enough;
   alarms are too slow when harm is rare and concentrated (confirmed on the real lists, F20).
+- **R8 addendum (2026-11-05).** For LTT (R6) a monthly schedule is not enough; recalibrate it weekly (F23,
+  `r8_alarm/05_ltt_schedules.py`).
 
 ## Open issues found along the way
 

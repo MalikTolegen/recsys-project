@@ -3,6 +3,15 @@
 Dated entries, newest first. One entry per meeting, decision, finished experiment or paper read: what
 happened, what we decided, what changed in [`ROADMAP.md`](ROADMAP.md) or [`FINDINGS.md`](FINDINGS.md).
 
+## 2026-11-05: R4 merged; R8 addendum for LTT
+
+- Merged Lourenco's `r4-groups` branch into main after running it on the real curves (F21-F22).
+- Added `r8_alarm/05_ltt_schedules.py`: R8's schedules with LTT instead of recency CRC. A monthly schedule
+  is not enough for LTT (12% of weeks above α at 50%, against 4% weekly), F23.
+- A separate, earlier R8 attempt (cumulative monitor, `tcrc.monitor`) was dropped: Lourenco's R8 covers it
+  with a better detector. Its one extra result (LTT on growing windows) is part of the addendum.
+- Noted in `03_temporal_drift/README.md` that the model (step 07) is not bit-identical across machines.
+
 ## 2026-11-05: R4 run on the real curves
 
 - Ran `r4_group_guarantees/01_group_crc.py` and `02_figure.py` on the real Yambda curves (all 11 tests pass).

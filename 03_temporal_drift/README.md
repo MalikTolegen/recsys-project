@@ -89,3 +89,8 @@ version did not fix the order of exposures sharing a 5-second timestamp (0.14% o
 differ only at the decimal level (e.g. +16.2% instead of +15.7% at 12 weeks, 75% reduction), with one
 exception: Rolling Risk Control's share of windows above α, which is sensitive to small data changes,
 moved from 28 / 28 / 48% to 16 / 20 / 44% on Yambda rec.
+
+**Across machines.** The data steps (01-06) give byte-identical outputs, but training the model (07) is
+not bit-identical across machines (CPU threads, library versions). A rebuild on another machine gives
+slightly different numbers, e.g. recency CRC on Yambda rec at 50%: nDCG 0.687 instead of 0.685
+(`04_research/r8_alarm/`). Compare results from the same build.

@@ -57,6 +57,6 @@ Farinhas, Zerva, Ulmer, Martins. [arXiv 2310.01262](https://arxiv.org/abs/2310.0
 | Paper | Read status | Why it matters |
 |---|---|---|
 | [Distribution-free inference under unknown temporal drift](https://arxiv.org/abs/2406.06516) | not read | Chooses the window size from the data instead of fixing 4 weeks. Strong extra baseline (R7). |
-| [Continuous monitoring of risk violations under unknown shift](https://arxiv.org/abs/2506.16416) | not read | Could trigger recalibration on an alarm instead of every week (R8). |
+| [Continuous monitoring of risk violations under unknown shift](https://arxiv.org/abs/2506.16416) (Timans, Verma et al., UAI 2025) | skimmed (method) | Betting monitor of H0: risk ≤ ε at every step (aGRAPA bets, anytime-valid false alarms ≤ δ); leaves what to do after an alarm open. R8 uses a week-level e-detector instead (Shin et al.). |
 | [Conformal PID Control for time series](https://proceedings.neurips.cc/paper_files/paper/2023/file/47f2fad8c1111d07f83c91be7870f8db-Paper-Conference.pdf) (NeurIPS 2023) | not read | The online family Rolling Risk Control belongs to. Background for why online methods only control the long-run average. |
 | [Weighted CRC under covariate shift](https://arxiv.org/abs/2501.11413) (2025) | title only | Generalization of weighted CRC. Check whether it covers estimated weights. |
