@@ -80,7 +80,7 @@ Served Yambda weeks 18-42; each cell is mean realized risk / α · weeks above �
 2. **An own threshold per group fixes it on Yambda rec, at a cost paid by the risky groups.** Every group
    stays at 0-4% of weeks above α. Overall nDCG falls from 0.685 to 0.610, mostly in the heavy (0.443 →
    0.301) and regular groups (0.755 → 0.606); the never and rare groups lose nothing. The per-group oracle
-   reaches 0.669, so a third of the cost is the price of the guarantee and the rest is CRC's margin (R2).
+   reaches 0.669, so about a fifth of the cost (0.016) is unavoidable and the rest is CRC's margin (R2).
 3. **The strictest threshold for everyone is never worth it.** It protects every group, but it costs all
    users 0.14 nDCG and gives the heavy group almost empty lists (nDCG 0.119).
 4. **Per-group guarantees need enough lists per group.** Each group has a quarter of the lists, so CRC's
