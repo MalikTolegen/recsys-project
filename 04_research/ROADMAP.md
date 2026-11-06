@@ -16,11 +16,11 @@ and which recalibration method keeps it with the least loss in utility?
 | R1 | Frame recency-weighted CRC as non-exchangeable CRC and use its bound | 1 | done (report text drafted) | | `04_research/r1_nonexchangeable_crc/` |
 | R2 | Why is CRC 26-40% below α? (conservativeness check) | 2 | done | | `04_research/r2_conservativeness/` |
 | R3 | Does the drift penalty track a measurable distribution distance? | 3 | done | | `04_research/r3_drift_proxy/` |
-| R4 | Per-group guarantees (one threshold per reporting group, take the max) | 4 | done | Lourenco | `04_research/r4_group_guarantees/` |
-| R5 | Per-user tail guarantees (quantile risk control) | 4 | done | Lourenco | `04_research/r5_tail_guarantees/` |
+| R4 | Per-group guarantees (one threshold per reporting group, take the max) | 4 | done |  | `04_research/r4_group_guarantees/` |
+| R5 | Per-user tail guarantees (quantile risk control) | 4 | done |  | `04_research/r5_tail_guarantees/` |
 | R6 | High-probability baseline (RCPS / Learn-then-Test) for "share of windows above α" | 2 (raised after R2) | done | | `04_research/r6_high_probability/` |
 | R7 | Data-driven window size instead of a fixed 4 weeks | 5 | idea | | |
-| R8 | Recalibrate on alarm (risk monitoring) instead of every week | 3 (raised after R3) | done | Lourenco | `04_research/r8_alarm/` |
+| R8 | Recalibrate on alarm (risk monitoring) instead of every week | 3 (raised after R3) | done |  | `04_research/r8_alarm/` |
 
 Directions R1-R5 reuse the loss curves built by `03_temporal_drift/08_build_curves.py`. None of them needs
 new data or downloads.
