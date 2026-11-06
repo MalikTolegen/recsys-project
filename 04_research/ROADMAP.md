@@ -17,7 +17,7 @@ and which recalibration method keeps it with the least loss in utility?
 | R2 | Why is CRC 26-40% below α? (conservativeness check) | 2 | done | | `04_research/r2_conservativeness/` |
 | R3 | Does the drift penalty track a measurable distribution distance? | 3 | done | | `04_research/r3_drift_proxy/` |
 | R4 | Per-group guarantees (one threshold per reporting group, take the max) | 4 | done | Lourenco | `04_research/r4_group_guarantees/` |
-| R5 | Per-user tail guarantees (quantile risk control) | 4 | idea | | |
+| R5 | Per-user tail guarantees (quantile risk control) | 4 | in progress (code ready, needs a run on real data) | Lourenco | `04_research/r5_tail_guarantees/` |
 | R6 | High-probability baseline (RCPS / Learn-then-Test) for "share of windows above α" | 2 (raised after R2) | done | | `04_research/r6_high_probability/` |
 | R7 | Data-driven window size instead of a fixed 4 weeks | 5 | idea | | |
 | R8 | Recalibrate on alarm (risk monitoring) instead of every week | 3 (raised after R3) | done | Lourenco | `04_research/r8_alarm/` |
@@ -80,6 +80,10 @@ new data or downloads.
   CRC's per-group margin.
 - **R5.** Prop. 4 of the CRC paper: "at most β of users see harm above α". Run CRC on the indicator loss
   1{Lᵢ(λ) > α}.
+- **R5 (in progress 2026-11-05, `r5_tail_guarantees/`).** "Above α" would mean "any flagged item" (α is far
+  below one item in 20), so a bad list is one with more than m of 20 flagged items, m ∈ {0, 1, 2}, and
+  β_m = (1 - ρ) × the unfiltered share of bad lists. Smoke-tested on synthetic curves; waiting for a run
+  on the real curves.
 - **R6 (done 2026-11-01, `r6_high_probability/`, F16-F17).** Follow-up: a recency-weighted or online
   high-probability method.
 - **R6.** CRC controls risk on average over calibration draws, not week by week. RCPS / Learn-then-Test

@@ -3,6 +3,13 @@
 Dated entries, newest first. One entry per meeting, decision, finished experiment or paper read: what
 happened, what we decided, what changed in [`ROADMAP.md`](ROADMAP.md) or [`FINDINGS.md`](FINDINGS.md).
 
+## 2026-11-05: R5 started (tail guarantees)
+
+- Defined a bad list as more than m of 20 flagged items (m ∈ {0, 1, 2}): a per-list threshold at α would
+  mean any flagged item at all. β_m = (1 - ρ) × the unfiltered share of bad lists in the first window.
+- Wrote `r5_tail_guarantees/01_tail_crc.py` and `02_figure.py` (mean promise, tail promise, both, tail
+  oracle) and `tcrc.crc.bad_list_loss` with a unit test. Smoke-tested on synthetic curves only.
+
 ## 2026-11-05: R4 done (per-group guarantees)
 
 - Ran R4 on the real curves (Lourenco's machine) and committed the outputs. One threshold matches R8's
