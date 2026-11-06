@@ -175,3 +175,21 @@ def test_crc_index_by_group_matches_per_group_crc():
         m = grp == g
         assert out[g] == crc_index(L[m], 0.05, sample_weights=w[m])[0]
     assert out["max"] == max(out["a"], out["b"], out["c"]) == out["c"]
+
+
+def test_bad_list_loss_counts_lists_above_m():
+    from tcrc.crc import bad_list_loss
+
+    L = np.array([[0, 1, 2, 3], [5, 0, 0, 1]]) / K                 # flagged items per list and threshold
+    assert (bad_list_loss(L, 0) == (L > 0)).all()
+    assert (bad_list_loss(L, 1) == np.array([[0, 0, 1, 1], [1, 0, 0, 0]])).all()
+    # CRC on the tail loss keeps the share of bad lists below beta on exchangeable draws
+    rng = np.random.default_rng(14)
+    grid_n = 12
+    shares = []
+    for _ in range(200):
+        cal = rng.binomial(K, np.linspace(0.06, 0.0, grid_n), (400, grid_n)) / K
+        new = rng.binomial(K, np.linspace(0.06, 0.0, grid_n), (400, grid_n)) / K
+        g = crc_index(bad_list_loss(cal, 1), 0.10)[0]
+        shares.append(bad_list_loss(new, 1)[:, g].mean())
+    assert np.mean(shares) <= 0.10

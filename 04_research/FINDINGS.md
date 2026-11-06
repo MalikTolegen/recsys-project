@@ -177,3 +177,35 @@ reduction, recalibrating every 4 weeks puts 12% of weeks above α (more than its
 never recalibrating puts 24% above. LTT keeps less margin than CRC, so F19's monthly schedule does not carry
 over. The risk alarm (k = 0.8) fires once and reaches 8%. Pooling past weeks puts 16-48% above.
 Evidence: `04_research/r8_alarm/outputs/ltt_schedule_summary.csv`.
+
+## R5: tail guarantees (`04_research/r5_tail_guarantees/`)
+
+Setup: weekly recency CRC as in F7, Remove, all three datasets. A list is "bad at m" when it has more than
+m flagged items of 20 (m = 0: any; 1: two or more; 2: three or more). The tail promise is share of bad
+lists ≤ β_m = (1 - ρ) × the unfiltered share in the first window, obtained with CRC on the 0/1 loss
+1{bad at m}. Numbers below at 50% reduction. R5 was run on Lourenco's machine, whose rebuilt Yambda model
+differs slightly from the one behind F1-F22 (mean promise on Yambda-rec at 50%: nDCG 0.687 here, 0.685 in
+F22; KuaiRand is identical).
+
+**F24. The mean promise does not halve the number of users who see any disliked item.** With the mean
+promise, the share of lists with at least one flagged item is 1.18β on Yambda-rec and above β in every week
+(Yambda-organic 0.86β and 32% of weeks, KuaiRand 0.84β and 12%). The tail promise at m = 0 brings it to
+0.73β with no week above β on Yambda-rec, at a cost of 0.087 nDCG (0.687 → 0.600; mean risk 0.41α).
+Evidence: `04_research/r5_tail_guarantees/outputs/tail_summary.csv`, `fig_tail_by_m.png`, `fig_tail_m0.png`.
+
+**F25. Against very bad lists the mean promise is stricter than needed, and the two promises do not imply
+each other.** With the mean promise, lists with two or more flagged items are at 0.50-0.67β and lists with
+three or more at 0.25-0.51β. A tail promise at m = 2 alone keeps much better lists (nDCG 0.723 / 0.596 /
+0.527 against 0.687 / 0.541 / 0.361 on Yambda-rec / organic / KuaiRand) but lets the mean risk rise to
+0.95α / 0.87α / 1.24α (above α in 36 / 32 / 70% of weeks). Keeping both promises costs what the stricter one
+costs. Reason: flags cluster in few lists (F20; heavy dislikers hold 51% of the Yambda-rec lists with two or
+more flags while making up 25% of users), so the mean falls mostly by cleaning the worst lists while lists
+with a single flag remain.
+Evidence: same files, `fig_tail_m2.png`.
+
+**F26. Tail promises avoid R4's data problem, but weekly counts are small.** β is about ten times α, so
+CRC's margin B/(W+1) is only 1.5 / 6.6 / 8.6% of β (m = 1) and few lists are emptied (1-7%), unlike per-group
+CRC (F22). The promise holds on average (0.69 / 0.76 / 0.80β at m = 1), but β corresponds to only about
+35 / 8 / 7 bad lists per week, so the weekly share is noisy and the tail promise is above β in 0 / 24 / 27% of
+weeks. CRC promises the average over weeks (compare F13, F17).
+Evidence: `tail_summary.csv` (`margin_over_beta_m1`, `empty_lists`), `tail_rows.csv`.

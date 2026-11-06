@@ -3,6 +3,20 @@
 Dated entries, newest first. One entry per meeting, decision, finished experiment or paper read: what
 happened, what we decided, what changed in [`ROADMAP.md`](ROADMAP.md) or [`FINDINGS.md`](FINDINGS.md).
 
+## 2026-11-06: R5 done (tail guarantees); merged main
+
+- Ran R5 (`r5_tail_guarantees/`) on Lourenco's machine and committed the outputs. Its rebuilt Yambda model
+  differs slightly from the one behind F1-F22 (see `03_temporal_drift/README.md`); KuaiRand is identical.
+- A bad list has more than m of 20 flagged items (m ∈ {0, 1, 2}): a per-list threshold at α would mean any
+  flagged item. β_m = (1 - ρ) × the unfiltered share of bad lists in the first window. Added
+  `tcrc.crc.bad_list_loss` with a unit test.
+- The mean promise leaves 1.18β of Yambda-rec lists with any flagged item, above β in every week (F24), but
+  only 0.25-0.51β of lists with three or more (F25): the two promises protect different things. Tail CRC's
+  margin is 1.5-8.6% of β, so no collapse as in F22, but β is only 7-8 bad lists a week on organic and
+  KuaiRand and the weekly share exceeds β in about a quarter of weeks (F26).
+- Merged main into `r5-tail`: kept Malik's R4 run and write-up (F21-F22) over the duplicate R4 run from
+  Lourenco's machine, which reached the same conclusions; R5 findings keep the numbers F24-F26.
+
 ## 2026-11-05: R4 merged; R8 addendum for LTT
 
 - Merged Lourenco's `r4-groups` branch into main after running it on the real curves (F21-F22).

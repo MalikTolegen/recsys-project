@@ -176,3 +176,12 @@ def crc_index_by_group(loss, groups, alpha, sample_weights=None, **kw):
         out[g] = int(crc_index(loss[m], alpha, sample_weights=w[m], **kw)[0])
     out["max"] = max(out.values())
     return out
+
+
+def bad_list_loss(loss, m, k=K):
+    """Tail loss for R5: 1 where a list serves more than m flagged items (loss = flags / k), else 0.
+
+    CRC on this loss controls the expected share of lists with more than m flagged items (CRC paper,
+    Prop. 4 style: a quantile of the per-list loss instead of its mean). Values are 0/1, so B = 1.
+    """
+    return (np.rint(np.asarray(loss) * k) > m).astype(float)
