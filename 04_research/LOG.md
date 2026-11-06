@@ -3,6 +3,17 @@
 Dated entries, newest first. One entry per meeting, decision, finished experiment or paper read: what
 happened, what we decided, what changed in [`ROADMAP.md`](ROADMAP.md) or [`FINDINGS.md`](FINDINGS.md).
 
+## 2026-11-06: R5 done (tail guarantees)
+
+- Ran R5 on the real curves (Lourenco's machine) and committed the outputs. The mean promise matches R8 and
+  R4 exactly on all three datasets.
+- The mean promise leaves 1.18β of Yambda-rec lists with any flagged item, above β in every week (F24), but
+  only 0.25-0.51β of lists with three or more (F25): the two promises protect different things. Tail CRC's
+  margin is 1.5-8.6% of β, so no R4-style collapse, but β is only 7-8 bad lists a week on organic and
+  KuaiRand and the weekly share exceeds β in about a quarter of weeks (F26).
+- My expectation that the mean promise leaves too many bad lists held only for m = 0.
+- Added `03_figure_by_m.py`, the report figure (all m side by side, one dataset).
+
 ## 2026-11-05: R5 started (tail guarantees)
 
 - Defined a bad list as more than m of 20 flagged items (m ∈ {0, 1, 2}): a per-list threshold at α would
