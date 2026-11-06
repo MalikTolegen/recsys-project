@@ -3,6 +3,14 @@
 Dated entries, newest first. One entry per meeting, decision, finished experiment or paper read: what
 happened, what we decided, what changed in [`ROADMAP.md`](ROADMAP.md) or [`FINDINGS.md`](FINDINGS.md).
 
+## 2026-11-06: progress report drafted
+
+- Wrote `docs/progress/progress.tex` (ICML style, due 11/8): task, why it is hard, related work, method,
+  setup, preliminary results (F1-F28) and future directions, with 7 figures in `docs/progress/figures/`.
+- Scope: temporal drift only; self-censored feedback is listed as a future direction.
+- Future directions until the final report: a drift-aware per-week method (recency-weighted LTT),
+  self-censoring, robustness across model seeds, and consolidating the findings into the 8-page paper.
+
 ## 2026-11-06: R7 done, Replace floor explained, proposal number fixed
 
 - **R7** (`r7_adaptive_window/`): adapted the adaptive rolling window of Han, Huang & Wang (2024) to CRC.

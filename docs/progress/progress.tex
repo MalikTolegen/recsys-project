@@ -1,0 +1,376 @@
+% Progress report, ICML style (no page limit). Due 2026-11-08.
+% Compile inside the ICML template (e.g. Overleaf's ICML 2026 template), i.e. with icml2026.sty,
+% icml2026.bst, fancyhdr.sty, algorithm.sty and algorithmic.sty in the same folder, and upload the
+% figures/ folder next to this file. If your template is from another year, change "icml2026" in the
+% TWO places marked below. The bibliography is written to progress.bib on the first compile.
+% Every number traces to a finding (F1-F28) in 04_research/FINDINGS.md of the repository.
+
+\begin{filecontents*}[overwrite]{progress.bib}
+@inproceedings{detoni2025flowers,
+  title     = {You Don't Bring Me Flowers: Mitigating Unwanted Recommendations Through Conformal Risk Control},
+  author    = {De Toni, Giovanni and Purificato, Erasmo and G{\'o}mez, Emilia and Passerini, Andrea and Lepri, Bruno and Consonni, Cristian},
+  booktitle = {Proceedings of the 19th ACM Conference on Recommender Systems (RecSys)},
+  pages     = {492--502},
+  year      = {2025}
+}
+@article{detoni2026tors,
+  title   = {Towards Mitigating Unwanted Recommendations with Risk-Controlling Recommender Systems},
+  author  = {De Toni, Giovanni and Purificato, Erasmo and G{\'o}mez, Emilia and Passerini, Andrea and Lepri, Bruno and Consonni, Cristian},
+  journal = {ACM Transactions on Recommender Systems},
+  year    = {2026}
+}
+@article{detoni2026collective,
+  title   = {With a Little Help From My Friends: Collective Manipulation in Risk-Controlling Recommender Systems},
+  author  = {De Toni, Giovanni and others},
+  journal = {arXiv preprint arXiv:2603.28476},
+  year    = {2026}
+}
+@inproceedings{angelopoulos2024crc,
+  title     = {Conformal Risk Control},
+  author    = {Angelopoulos, Anastasios N. and Bates, Stephen and Fisch, Adam and Lei, Lihua and Schuster, Tal},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2024}
+}
+@inproceedings{farinhas2024nonx,
+  title     = {Non-Exchangeable Conformal Risk Control},
+  author    = {Farinhas, Ant{\'o}nio and Zerva, Chrysoula and Ulmer, Dennis and Martins, Andr{\'e} F. T.},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2024}
+}
+@inproceedings{tibshirani2019covariate,
+  title     = {Conformal Prediction Under Covariate Shift},
+  author    = {Tibshirani, Ryan J. and Barber, Rina Foygel and Cand{\`e}s, Emmanuel and Ramdas, Aaditya},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  volume    = {32},
+  pages     = {2526--2536},
+  year      = {2019}
+}
+@article{barber2023beyond,
+  title   = {Conformal Prediction Beyond Exchangeability},
+  author  = {Barber, Rina Foygel and Cand{\`e}s, Emmanuel J. and Ramdas, Aaditya and Tibshirani, Ryan J.},
+  journal = {The Annals of Statistics},
+  volume  = {51},
+  number  = {2},
+  pages   = {816--845},
+  year    = {2023}
+}
+@article{bates2021rcps,
+  title   = {Distribution-Free, Risk-Controlling Prediction Sets},
+  author  = {Bates, Stephen and Angelopoulos, Anastasios and Lei, Lihua and Malik, Jitendra and Jordan, Michael},
+  journal = {Journal of the ACM},
+  volume  = {68},
+  number  = {6},
+  pages   = {1--34},
+  year    = {2021}
+}
+@article{angelopoulos2021ltt,
+  title   = {Learn then Test: Calibrating Predictive Algorithms to Achieve Risk Control},
+  author  = {Angelopoulos, Anastasios N. and Bates, Stephen and Cand{\`e}s, Emmanuel J. and Jordan, Michael I. and Lei, Lihua},
+  journal = {arXiv preprint arXiv:2110.01052},
+  year    = {2021}
+}
+@article{waudbysmith2024betting,
+  title   = {Estimating Means of Bounded Random Variables by Betting},
+  author  = {Waudby-Smith, Ian and Ramdas, Aaditya},
+  journal = {Journal of the Royal Statistical Society Series B},
+  volume  = {86},
+  number  = {1},
+  pages   = {1--27},
+  year    = {2024}
+}
+@inproceedings{gibbs2021aci,
+  title     = {Adaptive Conformal Inference Under Distribution Shift},
+  author    = {Gibbs, Isaac and Cand{\`e}s, Emmanuel},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  volume    = {34},
+  pages     = {1660--1672},
+  year      = {2021}
+}
+@inproceedings{angelopoulos2023pid,
+  title     = {Conformal {PID} Control for Time Series Prediction},
+  author    = {Angelopoulos, Anastasios N. and Cand{\`e}s, Emmanuel J. and Tibshirani, Ryan J.},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  volume    = {36},
+  pages     = {23047--23074},
+  year      = {2023}
+}
+@article{feldman2023rrc,
+  title   = {Achieving Risk Control in Online Learning Settings},
+  author  = {Feldman, Shai and Ringel, Liran and Bates, Stephen and Romano, Yaniv},
+  journal = {Transactions on Machine Learning Research},
+  year    = {2023}
+}
+@article{han2024drift,
+  title   = {Distribution-Free Predictive Inference under Unknown Temporal Drift},
+  author  = {Han, Elise and Huang, Chengpiao and Wang, Kaizheng},
+  journal = {arXiv preprint arXiv:2406.06516},
+  year    = {2024}
+}
+@inproceedings{timans2025monitoring,
+  title     = {On Continuous Monitoring of Risk Violations under Unknown Shift},
+  author    = {Timans, Alexander and Verma, Rajeev and Nalisnick, Eric and Naesseth, Christian A.},
+  booktitle = {Conference on Uncertainty in Artificial Intelligence (UAI)},
+  year      = {2025}
+}
+@article{shin2022edetectors,
+  title   = {E-detectors: A Nonparametric Framework for Sequential Change Detection},
+  author  = {Shin, Jaehyeok and Ramdas, Aaditya and Rinaldo, Alessandro},
+  journal = {arXiv preprint arXiv:2203.03532},
+  year    = {2022}
+}
+@inproceedings{ploshkin2025yambda,
+  title     = {{Yambda-5B} -- A Large-Scale Multi-Modal Dataset for Ranking and Retrieval},
+  author    = {Ploshkin, Alexander and Tytskiy, Vladislav and Pismenny, Alexey and Baikalov, Vladimir and Taychinov, Evgeny and Permiakov, Artem and Burlakov, Daniil and Krofto, Eugene},
+  booktitle = {Proceedings of the 19th ACM Conference on Recommender Systems (RecSys)},
+  pages     = {894--901},
+  year      = {2025}
+}
+@inproceedings{gao2022kuairand,
+  title     = {{KuaiRand}: An Unbiased Sequential Recommendation Dataset with Randomly Exposed Videos},
+  author    = {Gao, Chongming and Li, Shijun and Zhang, Yuan and Chen, Jiawei and Li, Biao and Lei, Wenqiang and Jiang, Peng and He, Xiangnan},
+  booktitle = {Proceedings of the 31st ACM International Conference on Information and Knowledge Management (CIKM)},
+  pages     = {3953--3957},
+  year      = {2022}
+}
+@inproceedings{he2017ncf,
+  title     = {Neural Collaborative Filtering},
+  author    = {He, Xiangnan and Liao, Lizi and Zhang, Hanwang and Nie, Liqiang and Hu, Xia and Chua, Tat-Seng},
+  booktitle = {Proceedings of the 26th International Conference on World Wide Web (WWW)},
+  pages     = {173--182},
+  year      = {2017}
+}
+\end{filecontents*}
+
+\documentclass{article}
+
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+
+\usepackage[accepted]{icml2026}   % <-- template year (1 of 2)
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[capitalize,noabbrev]{cleveref}
+
+\icmltitlerunning{Conformal Risk Control under Temporal Drift: Progress Report}
+
+\begin{document}
+
+\twocolumn[
+\icmltitle{Does ``Provably Safe'' Recommendation Survive Time?\\
+Conformal Risk Control under Temporal Drift (Progress Report)}
+
+\begin{icmlauthorlist}
+\icmlauthor{Malik Tolegen}{kaist}
+\icmlauthor{Lourenco Zigue}{kaist}
+\icmlauthor{Metin Mert Tutas}{kaist}
+\icmlauthor{Hsing Yi Teng}{kaist}
+\icmlauthor{Clara Arroyo Estevez}{kaist}
+\end{icmlauthorlist}
+
+\icmlaffiliation{kaist}{KAIST, Daejeon, Republic of Korea}
+
+\icmlkeywords{Recommender Systems, Conformal Risk Control, Distribution Shift, Temporal Evaluation}
+
+\vskip 0.3in
+]
+
+\csname icml@noticeprintedtrue\endcsname
+{\let\thefootnote\relax\footnotetext{\textsuperscript{1}KAIST, Daejeon, Republic of Korea. Progress report, DS.50035 Recommender System and Graph Machine Learning, Fall 2026.}}
+
+\begin{abstract}
+Risk-controlling recommenders use conformal risk control (CRC) to promise that at most a fraction $\alpha$ of a user's top-20 list consists of items the user would flag as unwanted. The promise rests on calibration and serving data being exchangeable, which a deployed system breaks: it calibrates on past weeks and serves future ones. We replay 30 weeks of Yandex Music (Yambda) and a month of Kuaishou (KuaiRand) logs in time order to test the promise under drift. So far we find that (i) the reproduced reference method's reported shift is mostly a calibration--deployment mismatch in the released pipeline; (ii) a threshold's validity erodes with its age, by up to 16\% of $\alpha$ after 12 weeks, but CRC's large safety margin hides this on average; (iii) recency-weighted CRC, an instance of non-exchangeable CRC, is the best weekly recalibration that keeps the mean promise, and monthly recalibration is as safe; (iv) because harm is rare and concentrated, the drift that matters is far below what weekly samples can detect, so drift alarms, distribution distances and data-driven windows all fail to beat a fixed schedule; and (v) the mean promise does not hold for every group of users or for the users who see any unwanted item, and per-week guarantees need many lists. Code: \url{https://github.com/MalikTolegen/recsys-project}.
+\end{abstract}
+
+\section{Task}
+\label{sec:task}
+
+Recommendation platforms let users flag items they do not want (``not interested'', dislike). A platform may then promise that, on average over users, at most a fraction $\alpha$ of a top-$k$ list consists of items the user would flag, for instance half of today's rate, at minimal cost in recommendation quality. CRC~\citep{angelopoulos2024crc} supports such a promise: a harm model scores candidates, items riskier than a threshold $\lambda$ are removed, and $\lambda$ is calibrated on held-out lists so that the expected flagged share stays below $\alpha$~\citep{detoni2025flowers,detoni2026tors}. In operation, $\lambda$ is calibrated on past weeks and applied to future ones. Our task is to test whether a threshold $\hat\lambda_t$ calibrated on data up to week $t$ still satisfies
+\begin{equation}
+  \mathbb{E}\big[L_{t+h}(\hat\lambda_t)\big] \le \alpha \qquad \text{for } h \ge 1,
+  \label{eq:promise}
+\end{equation}
+where $L_{t+h}(\lambda)$ is the share of a user's top-$k$ items in week $t+h$ that the filter keeps and the user flags, and to find the recalibration method that keeps~\eqref{eq:promise} at the least cost in utility (nDCG@20), with the recommender fixed.
+
+\section{Why is it hard?}
+\label{sec:hard}
+
+\textbf{Time breaks exchangeability.} CRC's finite-sample guarantee assumes the calibration lists and the served list are exchangeable. Tastes, the catalog and reporting habits change, and harm models age: our harm model, trained on Yambda's first 13 weeks, falls from 0.898 to 0.816 AUC over the next 30 weeks.
+
+\textbf{Harm is rare and concentrated.} About 0.25--0.9\% of shown items are flagged, only 7\% of Yambda lists contain any flagged item, and the 1\% worst lists hold half of all flags. So $\alpha$ is tiny next to the loss bound $B = 1$, and CRC's finite-sample term $B/(n+1)$ is 10--37\% of $\alpha$ for one week of lists. Shorter windows inflate this term; longer ones bring the drift back.
+
+\textbf{The loss of validity is gradual and easy to miss.} The drift we observe changes the risk by a few percent of $\alpha$ per week. CRC's conservativeness hides it on average, and separating it from sampling noise needs a same-time reference of equal size.
+
+\textbf{Existing remedies are blunt.} The reference papers evaluate on random splits, where exchangeability holds by construction, and handle shift with hand-set inflation constants that cost 0.11--0.13 nDCG@20 (\cref{sec:results}). Online methods such as Rolling Risk Control control only the long-run average and exceed $\alpha$ in 16--100\% of individual weeks.
+
+\section{Related work}
+\label{sec:related}
+
+\textbf{Risk-controlling recommenders.} \citet{detoni2025flowers,detoni2026tors} filter recommendation lists with CRC to bound the expected share of unwanted items, and a follow-up~\citep{detoni2026collective} studies collective manipulation of the calibration data. All three evaluate on random interaction splits and treat time as orthogonal to the framework. We reproduce their pipeline exactly and evaluate it in time order, which they do not.
+
+\textbf{Conformal risk control and non-exchangeable data.} CRC~\citep{angelopoulos2024crc} controls the expected value of any bounded, monotone loss and bounds the excess under shift by a total-variation (TV) term. Weighted conformal methods handle covariate shift with known likelihood ratios~\citep{tibshirani2019covariate} or arbitrary drift with fixed weights~\citep{barber2023beyond}; non-exchangeable CRC~\citep{farinhas2024nonx} carries the latter to risk control. Our recency-weighted CRC is an instance of it; we study how the choice of weights behaves on real drift with rare harm, where these papers' experiments are synthetic or dense.
+
+\textbf{Per-deployment guarantees.} RCPS~\citep{bates2021rcps} and Learn-then-Test~\citep{angelopoulos2021ltt} control risk with high probability over the calibration draw, the latter for non-monotone losses; betting confidence sequences~\citep{waudbysmith2024betting} make such tests adapt to low variance. We use them as the per-week counterpart of CRC's average promise.
+
+\textbf{Online and adaptive methods.} Adaptive conformal inference~\citep{gibbs2021aci}, conformal PID control~\citep{angelopoulos2023pid} and Rolling Risk Control~\citep{feldman2023rrc} update the threshold after every observation and control the long-run average. \citet{han2024drift} choose the calibration window from the data under unknown drift. \citet{timans2025monitoring} monitor a deployed risk with an anytime-valid betting test, and e-detectors~\citep{shin2022edetectors} detect changes with a false-alarm guarantee. None of these is evaluated on recommendation harm, and the monitoring papers leave open what to do after an alarm, which we test.
+
+\section{Method}
+\label{sec:method}
+
+\textbf{Filter and loss.} For user $u$ in week $t$, a harm model gives each candidate a safety score; the filter keeps candidates with score $\ge \lambda$ and serves the ranker's top 20 of those (``Remove''). The loss of a list is $L_u(\lambda) = (\text{flagged items served})/20 \in [0,1]$. Removing an item lets a lower-ranked one in, so $L_u$ need not be monotone in $\lambda$; CRC uses the per-list monotonized loss $\tilde L_u(\lambda) = \max_{\lambda'\ge\lambda} L_u(\lambda')$~\citep{angelopoulos2024crc}.
+
+\textbf{CRC and recency-weighted CRC.} At the end of week $t$, with calibration lists $i$ of weight $w_i \in [0,1]$ and $N_w = \sum_i w_i$, we serve week $t+1$ with
+\begin{equation}
+  \hat\lambda_t = \inf\Big\{\lambda : \tfrac{1}{N_w+1}\textstyle\sum_i w_i \tilde L_i(\lambda) + \tfrac{B}{N_w+1} \le \alpha\Big\}.
+  \label{eq:crc}
+\end{equation}
+Plain CRC uses $w_i = 1$ on week $t$ only. Recency-weighted CRC uses $w_i = 0.5^{a_i}$ for lists of age $a_i < 4$ weeks, fixed in advance. This is non-exchangeable CRC~\citep{farinhas2024nonx}, which guarantees $\mathbb{E}[L] \le \alpha + B\sum_i \tilde w_i\, d_{\mathrm{TV}}(Z, Z^i)$ for any data, with $\tilde w_i = w_i/(N_w+1)$ and $Z^i$ the data with list $i$ swapped for the test list: weight on stale weeks costs validity in proportion to their distance from the served week, while pooling shrinks the conservative $B/(N_w+1)$ term.
+
+\textbf{Aggregate monotonization.} As an alternative to per-list monotonization we take the running maximum of the weighted mean risk instead of each list's curve~\citep[App.~A]{angelopoulos2024crc}; its guarantee is asymptotic only.
+
+\textbf{Per-week guarantees.} CRC promises the average over calibration draws. For a promise on each week, $P\big(L_{t+1}(\hat\lambda_t) > \alpha\big) \le \delta$, we use fixed-sequence Learn-then-Test~\citep{angelopoulos2021ltt}: from the strictest threshold down, test $H_\lambda: R(\lambda) \ge \alpha$ with a betting test~\citep{waudbysmith2024betting} at level $\delta = 0.1$ and stop at the first non-rejection. It is valid for non-monotone losses, so it uses the raw loss.
+
+\textbf{Promises for groups and for bad lists.} For user groups $g$ (fixed from training-period flag rates), we calibrate one threshold per group, or the strictest one for everyone~\citep[Prop.~5]{angelopoulos2024crc}. For a tail promise (``at most a share $\beta$ of lists contain more than $m$ flagged items''), we run CRC on the 0/1 loss $\mathbf{1}\{\text{list has} > m \text{ flags}\}$.
+
+\textbf{When to recalibrate.} We compare fixed schedules (every 1, 2 or 4 weeks, never) with alarms that trigger recalibration: a harm-rate alarm, and an e-detector~\citep{shin2022edetectors} on the served lists' losses that rejects ``risk $\le k\alpha$'' with false-alarm probability $\le 0.1$ over the horizon. We also choose the calibration window from the data, adapting \citet{han2024drift} to CRC: among windows of the last $k \in \{1,2,4,8,16,\text{all}\}$ weeks, pick the one minimizing an estimated drift bias (the threshold's risk on shorter windows versus the whole window, beyond noise) plus a Bernstein noise term.
+
+\section{Experimental setup}
+\label{sec:setup}
+
+\textbf{Data.} \emph{Yambda-500m}~\citep{ploshkin2025yambda} (Yandex Music): 466.5M listens and 1.13M dislikes over 43 weeks. We attach each dislike to the latest preceding listen of the same track and keep one row per (user, track) with its first exposure. We draw 10k users stratified by their training-period flag rate (2,500 each in 0\%, (0, 0.3]\%, (0.3, 1]\%, $>$1\%). The main testbed is recommendation-driven exposures; organic exposures are a check. \emph{KuaiRand-Harm}~\citep{gao2022kuairand,detoni2025flowers} (Kuaishou): 3.47M (user, video) pairs from 5,657 users over one month, cut into eight 4-day windows, 10 runs. Flags are dislikes (Yambda) and \texttt{is\_hate} (KuaiRand).
+
+\textbf{Recommender.} On Yambda we train an NCF~\citep{he2017ncf} harm model (score $1 - P(\text{flag})$) and an NCF ranker (played share) on weeks 0--12 and freeze them; weeks 13--42 are weekly windows of about 2,400 recommendation-driven lists of 20 first exposures (about 1,200 organic). On KuaiRand we use the authors' precomputed LightGCL scores and NCF ranker, trained on a random split, so its model is ``always fresh''.
+
+\textbf{Targets and protocol.} The promise is fixed over time: $\alpha = (1-\rho)\times$ the unfiltered risk of the first window, for reductions $\rho \in \{25, 50, 75\%\}$. \emph{Weekly redeployment:} calibrate at the end of week $t$, serve week $t+1$; served weeks 18--42 on Yambda (14--17 tune online baselines) and windows 2--7 on KuaiRand. \emph{Calibration age:} calibrate on week $t$, serve $t+h$ for $h = 1..12$, against a same-time reference that calibrates on a random half of week $t+h$ and tests on the other half; the paired difference is the drift penalty. Calibration lists are built exactly like served lists (\cref{sec:audit}).
+
+\textbf{Baselines.} Plain CRC on the last week; the reference papers' inflation of the empirical risk by $w \in \{1.2, 2, 3\}$; a learned inflation from past deployments; Rolling Risk Control~\citep{feldman2023rrc}; and an oracle that picks the loosest threshold meeting $\alpha$ on the served week's own labels.
+
+\textbf{Metrics.} Mean realized risk$/\alpha$ over served weeks (the mean promise), share of weeks above $\alpha$ (the per-week view), and nDCG@20 with played share as gain. All results use the Remove strategy; we explain in \cref{sec:replace} why the papers' Replace strategy is infeasible on Yambda at 50\% and 75\%.
+
+\section{Preliminary results}
+\label{sec:results}
+
+\subsection{Reproduction and audit of the reference method}
+\label{sec:audit}
+
+Rerunning the authors' code reproduces their released LightGCL-Remove results exactly (250 of 250 points), and our CRC implementation matches theirs to $10^{-16}$ in risk. Three findings: their published risk plots min-max rescale the measured risk (on raw risk, LightGCL-Replace exceeds $\alpha$ at 9 of 24 targets); their nDCG pairs filtered predictions with unfiltered ratings (off by $-0.06$ to $+0.17$); and the shift they report between calibration and test is mostly a pipeline mismatch. Calibration lists are ranked by the harm model while served lists are ranked by the ranker, so calibration sees 0.89$\times$ the real risk; built like deployment, violations drop from 9 to 1 of 24 targets on their own random splits.
+
+\subsection{A threshold's validity erodes with its age}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_temporal.png}
+  \caption{Drift penalty of a threshold calibrated $h$ windows earlier: realized risk above a same-time, equal-size exchangeable reference, in \% of $\alpha$ (95\% bootstrap CIs over calibration windows).}
+  \label{fig:temporal}
+\end{figure*}
+
+On Yambda, a one-week-old threshold behaves like an exchangeable one (+0.4 to +0.9\% of $\alpha$, not significant); a 12-week-old one is +7.9 / +10.5 / +15.7\% above the reference at 25 / 50 / 75\% reduction, all significant (\cref{fig:temporal}). KuaiRand, whose model is always fresh, shows no penalty. The mean promise still holds, because realized risk stays 26--40\% below $\alpha$: the drift eats into CRC's safety margin rather than breaking the promise on average.
+
+\subsection{Weekly recalibration: recency weighting is best}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_corrections.png}
+  \caption{Recalibration methods under weekly redeployment: mean realized risk$/\alpha$ against nDCG@20. Shaded: the mean promise is broken.}
+  \label{fig:corrections}
+\end{figure*}
+
+\begin{table}[t]
+  \centering
+  \caption{Weekly redeployment at 50\% reduction: mean risk$/\alpha$ $\cdot$ weeks above $\alpha$ $\cdot$ nDCG@20.}
+  \label{tab:corrections}
+  \small
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Method & Yambda (rec.) & KuaiRand \\
+    \midrule
+    Plain CRC, last week & 0.64 $\cdot$ 0\% $\cdot$ 0.676 & 0.57 $\cdot$ 2\% $\cdot$ 0.312 \\
+    Recency-weighted CRC & 0.68 $\cdot$ 0\% $\cdot$ \textbf{0.685} & 0.70 $\cdot$ 2\% $\cdot$ \textbf{0.361} \\
+    Inflation $w = 2$ & 0.33 $\cdot$ 0\% $\cdot$ 0.550 & 0.29 $\cdot$ 0\% $\cdot$ 0.201 \\
+    Rolling Risk Control & 0.91 $\cdot$ 20\% $\cdot$ 0.602 & 1.13 $\cdot$ 85\% $\cdot$ 0.474 \\
+    Oracle & 0.98 $\cdot$ 0\% $\cdot$ 0.726 & 0.98 $\cdot$ 0\% $\cdot$ 0.457 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Once calibration matches deployment, weekly recalibration needs no inflation: a learned inflation stays at $w \approx 1.03$--$1.10$, and the papers' $w = 2$ only costs 0.11--0.13 nDCG (\cref{tab:corrections}, \cref{fig:corrections}). Recency-weighted CRC keeps the mean promise with the best utility of the valid methods. Rolling Risk Control controls only the long-run average and exceeds $\alpha$ in 16--100\% of weeks across datasets and targets. Sweeping 17 weighting schemes (1--30 past weeks, decay 0.25--1) shows that weighting does not improve the risk--utility trade-off: every scheme lies on one curve, and wider, flatter weights only spend more of CRC's margin. Flat weights over all past weeks break week-level promises under drift (16\% of Yambda weeks above $\alpha$ at 75\%), as the non-exchangeable bound predicts.
+
+\subsection{Where CRC's safety margin goes}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_conservativeness.png}
+  \caption{Left: CRC's margin ($1 - $ realized risk$/\alpha$) split into its exact parts. Right: aggregate monotonization moves risk towards $\alpha$ and recovers utility; labels give the share of weeks above $\alpha$.}
+  \label{fig:margin}
+\end{figure*}
+
+We split $\alpha - $ realized risk exactly into grid, finite-sample, monotonization and calibration-versus-served parts (\cref{fig:margin}). On Yambda (rec.) at 50\%, the 0.36$\alpha$ margin is 0.27$\alpha$ per-list monotonization, 0.10$\alpha$ finite-sample term, 0.01$\alpha$ grid and $-0.02\alpha$ drift. Only 4.9\% of lists have a non-monotone loss, but harm is so rare that they raise the monotonized mean risk by half. On Yambda (organic) and KuaiRand the finite-sample term dominates (0.37$\alpha$). Aggregate monotonization recovers most of the utility on Yambda (nDCG 0.718 against 0.676; oracle 0.726) and keeps the mean below $\alpha$ in every test, but 16\% of weeks then exceed $\alpha$, against 0\%: the per-week safety of plain CRC was a side effect of its wasted margin, not part of its promise.
+
+\subsection{Per-week guarantees}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_high_probability.png}
+  \caption{Per-week promises at 50\% reduction: nDCG@20 against the share of weeks above $\alpha$. LTT on the raw loss beats CRC on Yambda (rec.) but needs more lists than Yambda (organic) or KuaiRand have.}
+  \label{fig:hp}
+\end{figure*}
+
+Learn-then-Test on the raw loss ($\delta = 0.1$) gives a per-week guarantee \emph{and} more utility than CRC on Yambda (rec.) at 50\%: 0.74$\alpha$, 0\% of weeks above $\alpha$, nDCG 0.695 against 0.685 for recency CRC (\cref{fig:hp}); it avoids per-list monotonization. RCPS, which monotonizes, reaches only 0.639. Rare harm sets a sample-size floor: certifying risk $<\alpha$ needs at least $\log(1/\delta)/\alpha$ lists (about 520 on Yambda, 1,800 on KuaiRand), so near that floor LTT removes almost everything (nDCG 0.11--0.21 against 0.31--0.49 for CRC). In an exchangeable check every LTT run stays within $\delta$.
+
+\subsection{When to recalibrate: the drift that matters is below the noise}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig_alarm_timeline.png}
+  \caption{Yambda (rec.), 75\% reduction: weekly risk under four schedules. The risk alarm fires only after three weeks above $\alpha$.}
+  \label{fig:alarm}
+\end{figure}
+
+Every recalibration schedule lies on the same risk--utility curve (nDCG within $\pm 0.013$ at equal risk), and recalibrating recency CRC every 4 weeks is as safe as every week with a quarter of the recalibrations: CRC's margin absorbs about a month of drift. Never recalibrating breaks the promise only on Yambda (rec.) at 75\%, after 15 weeks (\cref{fig:alarm}). For LTT, which keeps little margin, monthly recalibration is not enough (12\% of weeks above $\alpha$ against 4\% weekly).
+
+Data-driven ways to decide when or how much to recalibrate all fail for the same reason. The harm-rate alarm never fires on Yambda (rec.) even while a frozen threshold breaks $\alpha$, and the risk e-detector fires once, three weeks late. A classifier finds no distribution distance between Yambda weeks up to 12 weeks apart, although the penalty grows with age, and on KuaiRand it finds large distances with no penalty. The adaptive window detects drift in at most 8\% of weeks, so it pools every past week and inherits pooling's misses (12\% / 28\% of weeks above $\alpha$ on Yambda rec. / organic at 75\%). Flags are rare and concentrated (dispersion of flags per list 7.1 on Yambda), so a week of about 2,400 lists carries the information of about 340 independent ones, while the drift that matters moves the risk by a few percent of $\alpha$. Only the shift in the unfiltered harm rate itself correlates with the penalty beyond age (Spearman 0.32--0.66 on Yambda).
+
+\subsection{The promise for every group and for the worst lists}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_groups.png}
+  \caption{Per-group risk (labels: weeks above $\alpha$) and nDCG@20 at 50\% reduction under one threshold, a threshold per group, and the strictest threshold for everyone.}
+  \label{fig:groups}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_tail_by_m.png}
+  \caption{Yambda (rec.), 50\% reduction: share of bad lists relative to the tail promise $\beta$ (a list is bad if it has more than $m$ flagged items), mean risk$/\alpha$ and nDCG@20, under the mean promise and the tail promise.}
+  \label{fig:tail}
+\end{figure*}
+
+One threshold keeps the mean promise but not every group's: on Yambda (rec.) at 50\%, heavy dislikers see 1.21$\alpha$ and exceed it in 76\% of weeks (\cref{fig:groups}). A threshold per group restores every group (0--4\% of weeks above $\alpha$) for 0.075 nDCG, paid by the heavy and regular groups; the strictest threshold for everyone costs 0.14. With about 300 lists per group and week (Yambda organic), the finite-sample term is 63--96\% of $\alpha$ and the per-group filter removes almost everything.
+
+The mean promise also misses the users who see any unwanted item: the share of lists with at least one flag stays 18\% above its halved target in every Yambda week (\cref{fig:tail}). Promising that share directly costs 0.087 nDCG. Against very bad lists (three or more flags) the mean promise is stricter than needed; a tail promise alone keeps better lists but lets the mean risk exceed $\alpha$ in 32--70\% of weeks. The two promises protect different users and neither implies the other.
+
+\subsection{The papers' Replace strategy is infeasible on Yambda}
+\label{sec:replace}
+
+Replace fills each freed slot with a ``safe'' item the user consumed before without flagging it. On Yambda such re-shown tracks are flagged too (0.45\% against 0.89\% for new candidates), so a list of only safe items keeps half the unfiltered risk: Replace can reach at most a 50\% reduction on recommendation-driven and 27\% on organic traffic, whatever the threshold. This is a property of the data, not of calibration.
+
+\section{Future directions until the final report}
+\label{sec:future}
+
+\textbf{A drift-aware per-week method.} Our results leave one gap: LTT gives a per-week promise and the best utility where data suffice, but it cannot pool past weeks without breaking under drift, and CRC can pool but promises only the mean. We will develop a recency-weighted betting test for LTT and compare it with recency CRC on the per-week metric.
+
+\textbf{Self-censored feedback.} A deployed filter only sees flags on items it shows, so each recalibration sees only what the previous threshold let through. We will add this censoring to the replay and test which of our methods survive it.
+
+\textbf{Robustness.} Repeat the Yambda pipeline with several model seeds (model training is not bit-identical across machines; e.g., nDCG 0.685 against 0.687 for the same method), add a second harm model, and report confidence intervals for the weekly shares.
+
+\textbf{From findings to a paper.} Consolidate the 28 findings into one argument for the 8-page final paper: the reference method's reported shift is a pipeline artifact; drift erodes validity slowly; rare, concentrated harm makes it undetectable week by week; so a fixed recency-weighted schedule beats adaptive alternatives, and the choice of promise (mean, per week, per group, tail) matters more than the choice of recalibration method.
+
+\clearpage
+\bibliography{progress}
+\bibliographystyle{icml2026}   % <-- template year (2 of 2)
+
+\end{document}
