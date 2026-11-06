@@ -3,34 +3,36 @@
 Dated entries, newest first. One entry per meeting, decision, finished experiment or paper read: what
 happened, what we decided, what changed in [`ROADMAP.md`](ROADMAP.md) or [`FINDINGS.md`](FINDINGS.md).
 
-## 2026-11-06: R5 done (tail guarantees)
+## 2026-11-06: R5 done (tail guarantees); merged main
 
-- Ran R5 on the real curves (Lourenco's machine) and committed the outputs. The mean promise matches R8 and
-  R4 exactly on all three datasets.
+- Ran R5 (`r5_tail_guarantees/`) on Lourenco's machine and committed the outputs. Its rebuilt Yambda model
+  differs slightly from the one behind F1-F22 (see `03_temporal_drift/README.md`); KuaiRand is identical.
+- A bad list has more than m of 20 flagged items (m ∈ {0, 1, 2}): a per-list threshold at α would mean any
+  flagged item. β_m = (1 - ρ) × the unfiltered share of bad lists in the first window. Added
+  `tcrc.crc.bad_list_loss` with a unit test.
 - The mean promise leaves 1.18β of Yambda-rec lists with any flagged item, above β in every week (F24), but
   only 0.25-0.51β of lists with three or more (F25): the two promises protect different things. Tail CRC's
-  margin is 1.5-8.6% of β, so no R4-style collapse, but β is only 7-8 bad lists a week on organic and
+  margin is 1.5-8.6% of β, so no collapse as in F22, but β is only 7-8 bad lists a week on organic and
   KuaiRand and the weekly share exceeds β in about a quarter of weeks (F26).
-- My expectation that the mean promise leaves too many bad lists held only for m = 0.
-- Added `03_figure_by_m.py`, the report figure (all m side by side, one dataset).
+- Merged main into `r5-tail`: kept Malik's R4 run and write-up (F21-F22) over the duplicate R4 run from
+  Lourenco's machine, which reached the same conclusions; R5 findings keep the numbers F24-F26.
 
-## 2026-11-05: R5 started (tail guarantees)
+## 2026-11-05: R4 merged; R8 addendum for LTT
 
-- Defined a bad list as more than m of 20 flagged items (m ∈ {0, 1, 2}): a per-list threshold at α would
-  mean any flagged item at all. β_m = (1 - ρ) × the unfiltered share of bad lists in the first window.
-- Wrote `r5_tail_guarantees/01_tail_crc.py` and `02_figure.py` (mean promise, tail promise, both, tail
-  oracle) and `tcrc.crc.bad_list_loss` with a unit test. Smoke-tested on synthetic curves only.
+- Merged Lourenco's `r4-groups` branch into main after running it on the real curves (F21-F22).
+- Added `r8_alarm/05_ltt_schedules.py`: R8's schedules with LTT instead of recency CRC. A monthly schedule
+  is not enough for LTT (12% of weeks above α at 50%, against 4% weekly), F23.
+- A separate, earlier R8 attempt (cumulative monitor, `tcrc.monitor`) was dropped: Lourenco's R8 covers it
+  with a better detector. Its one extra result (LTT on growing windows) is part of the addendum.
+- Noted in `03_temporal_drift/README.md` that the model (step 07) is not bit-identical across machines.
 
-## 2026-11-05: R4 done (per-group guarantees)
+## 2026-11-05: R4 run on the real curves
 
-- Ran R4 on the real curves (Lourenco's machine) and committed the outputs. One threshold matches R8's
-  weekly recency exactly (0.68α, nDCG 0.687 on rec), as it should.
-- Heavy dislikers are above α in 68% of weeks with one threshold (F21). Own thresholds per group fix it
-  but cost 0.073 nDCG overall on rec, against 0.015 for the per-group oracle (F22). On organic CRC's margin
-  is 66-100% of α per group and per-group CRC empties most lists (F23; `03_margin.py`).
-- My expectation that light users would gain was wrong: one threshold already left their lists almost
-  untouched.
-- **Decided** to stop R4 here; two groups and a longer group window are optional follow-ups.
+- Ran `r4_group_guarantees/01_group_crc.py` and `02_figure.py` on the real Yambda curves (all 11 tests pass).
+- One threshold leaves the heavy group at 1.21α, above α in 76% of weeks (F21). A threshold per group fixes
+  it on Yambda rec for 0.075 nDCG; the strictest threshold for all costs 0.14 (F22).
+- On Yambda organic each group has ~300 lists per week, so CRC's finite-sample term is 63-96% of α and the
+  per-group filter removes almost everything (F22; same floor as F17).
 
 ## 2026-11-05: R4 started (per-group guarantees)
 

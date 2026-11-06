@@ -113,3 +113,32 @@ reduction. Never recalibrating (grey) crosses the line from week 36. The risk al
 three weeks above it (triangle). Recalibrating every 4 weeks (green) or every week (blue) stays below the
 line throughout.
 
+
+## Addendum: schedules for the per-week method (LTT)
+
+`05_ltt_schedules.py` (`outputs/ltt_schedule_{rows,summary}.csv`, ~3 min) repeats the schedule comparison
+with Learn-then-Test on the raw loss (R6, δ = 0.1) instead of recency CRC. Yambda rec only: on Yambda
+organic and KuaiRand LTT needs more lists than a week has (F17). Each cell is mean realized risk / α ·
+weeks above α · nDCG@20 · weeks recalibrated.
+
+| Schedule | 25% | 50% | 75% |
+|---|---|---|---|
+| every week | 0.79 · 4% · 0.740 · 96% | 0.74 · 4% · 0.695 · 96% | 0.52 · 0% · 0.496 · 96% |
+| every 2 weeks | 0.79 · 4% · 0.740 · 48% | 0.77 · 8% · 0.698 · 48% | 0.53 · 0% · 0.495 · 48% |
+| every 4 weeks | 0.80 · 4% · 0.740 · 24% | 0.78 · **12%** · 0.699 · 24% | 0.53 · 0% · 0.491 · 24% |
+| never (frozen) | 0.81 · 0% · 0.743 · 0% | 0.93 · **24%** · 0.721 · 0% | 0.73 · **16%** · 0.572 · 0% |
+| risk alarm, k = 0.8 | = frozen (no alarm) | 0.82 · 8% · 0.702 · 4% | = frozen (no alarm) |
+| risk alarm, k = 1 | = frozen | = frozen | = frozen |
+| every week, last 4 weeks pooled | 0.90 · 16% · 0.748 · 96% | 0.93 · 24% · 0.720 · 96% | 0.89 · 32% · 0.609 · 96% |
+| every week, all past weeks | 0.96 · 32% · 0.751 · 96% | 1.01 · 44% · 0.728 · 96% | 1.05 · 48% · 0.644 · 96% |
+
+1. **A monthly schedule is not enough for LTT.** At 50% reduction it puts 12% of weeks above α, more than
+   LTT's own δ = 0.1, against 4% when recalibrated weekly. LTT keeps less margin than CRC, so it has less
+   to absorb drift with (compare F19).
+2. **The risk alarm helps a little where it fires.** With k = 0.8 at 50% it fires once and gives 8% of
+   weeks above α with one recalibration, between monthly and weekly. Elsewhere it never fires (F20).
+3. **Pooling past weeks breaks the per-week promise** (16-48% of weeks above α), as in R6 (F17).
+4. LTT's bets depend on the order of the lists, so weekly numbers differ slightly from R6 (another random
+   order): 4% of weeks above α at 50% here, 0% in R6.
+
+**Recommendation.** Recalibrate CRC monthly (F19), but recalibrate LTT weekly.

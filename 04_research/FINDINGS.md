@@ -157,40 +157,35 @@ Evidence: `alarm_rows.csv`, `fig_alarm_timeline.png`, `concentration.csv`, LOG 2
 
 ## R4: per-group guarantees (`04_research/r4_group_guarantees/`)
 
-Setup: weekly recency CRC as in F7, Yambda only (KuaiRand has no user groups), Remove. Users are grouped
-by their flag rate in weeks 0-12: never, rare (up to 0.3%), regular (0.3-1%), heavy (over 1%), 2,500
-sampled per group, so "all users" weights the groups about equally. Same α for every group.
-
-**F21. The average promise hides the users it fails.** With one threshold for all lists, Yambda-rec at 50%
-reduction gives 0.68α over all users and no week above α, but heavy dislikers get 1.23α and are above α in
-68% of weeks (regular 16%). Which group is let down depends on the target: at 25% heavy users are above α
-in every week, at 75% regular users in 60% (Yambda-organic at 50%: regular 56%).
+**F21. One threshold keeps the promise on average but not for every group of users.** With recency CRC on
+Yambda rec at 50% reduction, heavy dislikers get 1.21α and are above α in 76% of weeks (1.73α and 100% at
+25%), while the mean over all lists is 0.68α with no week above α. Which group fails depends on the target
+and dataset (regular group at 75%: 1.10α, 60% of weeks; Yambda organic at 50%: 1.06α, 60%).
 Evidence: `04_research/r4_group_guarantees/outputs/group_summary.csv`, `fig_groups.png`.
 
-**F22. Protecting every group is cheap in principle but CRC charges four to five times more.** A threshold
-per group (CRC paper, Prop. 5) keeps every group at 0.64α or below with no week above α on Yambda-rec at
-50%, but overall nDCG falls from 0.687 to 0.614 (regular 0.756 → 0.614, heavy 0.452 → 0.306; never and
-rare unchanged, as the single threshold barely filtered them). The per-group oracle, which meets α exactly
-in each group, keeps 0.672: the price of protecting every group is 0.015, and CRC's per-group caution adds
-0.058 (regular users at 0.60α and heavy at 0.64α where 0.84α and 0.96α would be safe). Giving everyone the
-strictest group threshold is worse still (0.557). Same pattern at 25% (0.731 / 0.700 oracle / 0.673 own) and
-75% (0.556 / 0.577 / 0.456).
+**F22. A threshold per group restores every group's promise if each group has enough lists.** On Yambda
+rec every group stays at 0-4% of weeks above α, and overall nDCG falls from 0.685 to 0.610 (per-group
+oracle 0.669), paid by the heavy and regular groups. The strictest threshold for everyone costs 0.14 nDCG.
+On Yambda organic (about 300 lists per group and week) CRC's finite-sample term is 63-96% of α, and the
+per-group filter removes almost everything, even for users who never dislike (nDCG 0.688 → 0.176).
 Evidence: same files.
 
-**F23. With small groups and rare harm, per-group CRC collapses.** CRC's finite-sample margin B/(W+1)
-must fit inside α. Splitting the lists into four groups divides W by four: on Yambda-rec at 50% the margin
-is 5% of α for all lists and 17-25% per group, on Yambda-organic (half the lists, half the α) 21% and
-66-100%. Per-group CRC on organic then empties most lists: overall nDCG 0.215 against 0.541 with one
-threshold, and never users fall from 0.688 to 0.139 although unfiltered they are already at 0.46α. At 75%
-the margin exceeds α in every group on organic and 99% of lists are emptied. Same root cause as F9 and F17.
-Evidence: `group_summary.csv` (`empty_lists`), `margin.csv`.
+## R8 addendum: schedules for LTT (`04_research/r8_alarm/05_ltt_schedules.py`)
+
+**F23. The per-week method needs weekly recalibration.** With Learn-then-Test (R6) on Yambda rec at 50%
+reduction, recalibrating every 4 weeks puts 12% of weeks above α (more than its δ = 0.1) against 4% weekly;
+never recalibrating puts 24% above. LTT keeps less margin than CRC, so F19's monthly schedule does not carry
+over. The risk alarm (k = 0.8) fires once and reaches 8%. Pooling past weeks puts 16-48% above.
+Evidence: `04_research/r8_alarm/outputs/ltt_schedule_summary.csv`.
 
 ## R5: tail guarantees (`04_research/r5_tail_guarantees/`)
 
 Setup: weekly recency CRC as in F7, Remove, all three datasets. A list is "bad at m" when it has more than
 m flagged items of 20 (m = 0: any; 1: two or more; 2: three or more). The tail promise is share of bad
 lists ≤ β_m = (1 - ρ) × the unfiltered share in the first window, obtained with CRC on the 0/1 loss
-1{bad at m}. Numbers below at 50% reduction.
+1{bad at m}. Numbers below at 50% reduction. R5 was run on Lourenco's machine, whose rebuilt Yambda model
+differs slightly from the one behind F1-F22 (mean promise on Yambda-rec at 50%: nDCG 0.687 here, 0.685 in
+F22; KuaiRand is identical).
 
 **F24. The mean promise does not halve the number of users who see any disliked item.** With the mean
 promise, the share of lists with at least one flagged item is 1.18β on Yambda-rec and above β in every week
@@ -210,7 +205,7 @@ Evidence: same files, `fig_tail_m2.png`.
 
 **F26. Tail promises avoid R4's data problem, but weekly counts are small.** β is about ten times α, so
 CRC's margin B/(W+1) is only 1.5 / 6.6 / 8.6% of β (m = 1) and few lists are emptied (1-7%), unlike per-group
-CRC (F23). The promise holds on average (0.69 / 0.76 / 0.80β at m = 1), but β corresponds to only about
+CRC (F22). The promise holds on average (0.69 / 0.76 / 0.80β at m = 1), but β corresponds to only about
 35 / 8 / 7 bad lists per week, so the weekly share is noisy and the tail promise is above β in 0 / 24 / 27% of
 weeks. CRC promises the average over weeks (compare F13, F17).
 Evidence: `tail_summary.csv` (`margin_over_beta_m1`, `empty_lists`), `tail_rows.csv`.

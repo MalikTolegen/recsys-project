@@ -6,6 +6,8 @@ about 9 of 20 items (`r8_alarm/outputs/concentration.csv`). Does the mean promis
 bad lists down, and what does it cost to promise that directly?
 
 **Status.** Done (run of 2026-11-06 on the real curves): F24-F26 in `FINDINGS.md`, report text below.
+Run on Lourenco's machine: its rebuilt Yambda model differs slightly from the one behind F1-F22, so the
+mean promise reads nDCG 0.687 here against 0.685 in R4 (KuaiRand is identical).
 
 ## Run
 
@@ -25,7 +27,7 @@ python 04_research/r5_tail_guarantees/03_figure_by_m.py kuairand   # same for an
   first window, ρ ∈ {25, 50, 75%} (the same reductions as for α).
 - **Method:** CRC on the 0/1 loss 1{list bad at m} (`tcrc.crc.bad_list_loss`, unit test in `tests/`)
   controls the expected share of bad lists (CRC paper, Prop. 4 style). Its margin B/(W+1) is compared
-  with β, which is about ten times larger than α, so the data problem of R4 (F23) should not appear.
+  with β, which is about ten times larger than α, so the data problem of R4 (F22) should not appear.
 - **Deployment:** recency CRC on windows t-3..t, served on t+1, as in F7. Remove. Yambda served weeks
   18-42, KuaiRand windows 2-7 (runs 0-9).
 

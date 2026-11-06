@@ -74,19 +74,17 @@ new data or downloads.
 - **R4 (in progress 2026-11-05, `r4_group_guarantees/`).** Under recency CRC the heavy dislikers get 1.21α
   and are above α in 76% of weeks (Yambda rec, 50%). Compares one threshold, own threshold per group and
   the strictest for all. Smoke-tested on synthetic curves; waiting for a run on the real curves.
-- **R4 result (2026-11-05).** Done: see `r4_group_guarantees/README.md`, F21-F23. Per-group protection
-  costs 0.015 nDCG in principle but 0.073 with CRC on Yambda-rec, and per-group CRC collapses on organic.
-  Follow-ups not run: two groups (heavy vs rest) and a longer calibration window for groups, to reduce
-  CRC's per-group margin.
+- **R4 result (2026-11-05).** Done: see `r4_group_guarantees/README.md`, F21-F22. A threshold per group
+  fixes the heavy group on Yambda rec (cost 0.075 nDCG); with ~300 lists per group (Yambda organic) the
+  finite-sample term makes it filter almost everything.
 - **R5.** Prop. 4 of the CRC paper: "at most β of users see harm above α". Run CRC on the indicator loss
   1{Lᵢ(λ) > α}.
-- **R5 (in progress 2026-11-05, `r5_tail_guarantees/`).** "Above α" would mean "any flagged item" (α is far
-  below one item in 20), so a bad list is one with more than m of 20 flagged items, m ∈ {0, 1, 2}, and
-  β_m = (1 - ρ) × the unfiltered share of bad lists. Smoke-tested on synthetic curves; waiting for a run
-  on the real curves.
+- **R5 (2026-11-05/06, `r5_tail_guarantees/`).** "Above α" would mean "any flagged item" (α is far below one
+  item in 20), so a bad list is one with more than m of 20 flagged items, m ∈ {0, 1, 2}, and
+  β_m = (1 - ρ) × the unfiltered share of bad lists.
 - **R5 result (2026-11-06).** Done: see `r5_tail_guarantees/README.md`, F24-F26. The mean promise misses
   lists with any flagged item but is stricter than needed for very bad lists; tail CRC avoids R4's data
-  problem but weekly counts are small on organic and KuaiRand.
+  problem (F22) but weekly counts are small on organic and KuaiRand.
 - **R6 (done 2026-11-01, `r6_high_probability/`, F16-F17).** Follow-up: a recency-weighted or online
   high-probability method.
 - **R6.** CRC controls risk on average over calibration draws, not week by week. RCPS / Learn-then-Test
@@ -100,6 +98,8 @@ new data or downloads.
   Smoke-tested on synthetic curves; waiting for a run on the real curves.
 - **R8 result (2026-11-04).** Done: see `r8_alarm/README.md`, F18-F20. A fixed 4-week schedule is enough;
   alarms are too slow when harm is rare and concentrated (confirmed on the real lists, F20).
+- **R8 addendum (2026-11-05).** For LTT (R6) a monthly schedule is not enough; recalibrate it weekly (F23,
+  `r8_alarm/05_ltt_schedules.py`).
 
 ## Open issues found along the way
 
