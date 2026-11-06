@@ -19,7 +19,7 @@ and which recalibration method keeps it with the least loss in utility?
 | R4 | Per-group guarantees (one threshold per reporting group, take the max) | 4 | done |  | `04_research/r4_group_guarantees/` |
 | R5 | Per-user tail guarantees (quantile risk control) | 4 | done |  | `04_research/r5_tail_guarantees/` |
 | R6 | High-probability baseline (RCPS / Learn-then-Test) for "share of windows above α" | 2 (raised after R2) | done | | `04_research/r6_high_probability/` |
-| R7 | Data-driven window size instead of a fixed 4 weeks | 5 | idea | | |
+| R7 | Data-driven window size instead of a fixed 4 weeks | 5 | done | | `04_research/r7_adaptive_window/` |
 | R8 | Recalibrate on alarm (risk monitoring) instead of every week | 3 (raised after R3) | done |  | `04_research/r8_alarm/` |
 
 Directions R1-R5 reuse the loss curves built by `03_temporal_drift/08_build_curves.py`. None of them needs
@@ -89,6 +89,8 @@ new data or downloads.
   high-probability method.
 - **R6.** CRC controls risk on average over calibration draws, not week by week. RCPS / Learn-then-Test
   give a per-deployment guarantee, the fair comparison for "share of windows above α".
+- **R7 (done 2026-11-06, `r7_adaptive_window/`, F28).** The adaptive window almost never detects drift and
+  pools everything; keep R1's fixed recency weights.
 - **R7.** [Distribution-free inference under unknown temporal drift](https://arxiv.org/abs/2406.06516)
   chooses the window size from the data.
 - **R8.** [Continuous monitoring of risk violations under unknown shift](https://arxiv.org/abs/2506.16416).
@@ -105,7 +107,7 @@ new data or downloads.
 
 | Issue | Found | Notes |
 |---|---|---|
-| On Yambda, Replace cannot reach 50% and 75% reductions, even with the oracle threshold (realized risk 1.0-3.2α in `03_temporal_drift/outputs/corrections_summary.csv`). | 2026-10-31, R1 | Removing every candidate still leaves the replacement items' risk (about half the unfiltered risk). Cause not verified; not yet in the `03_temporal_drift` README. R1 reports Remove only. |
+| On Yambda, Replace cannot reach 50% and 75% reductions, even with the oracle threshold. | 2026-10-31, R1 | **Resolved 2026-11-06** (`replace_floor/`, F27): re-shown "safe" tracks are disliked too (0.45% vs 0.89% on Yambda rec), so the reduction is capped at 50% (rec) and 27% (organic). Not a calibration problem. |
 
 ## Dropped or out of scope
 

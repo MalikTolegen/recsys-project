@@ -209,3 +209,23 @@ CRC (F22). The promise holds on average (0.69 / 0.76 / 0.80β at m = 1), but β 
 35 / 8 / 7 bad lists per week, so the weekly share is noisy and the tail promise is above β in 0 / 24 / 27% of
 weeks. CRC promises the average over weeks (compare F13, F17).
 Evidence: `tail_summary.csv` (`margin_over_beta_m1`, `empty_lists`), `tail_rows.csv`.
+
+## Open issue: the Replace floor (`04_research/replace_floor/`)
+
+**F27. On Yambda, Replace's "safe" items are not safe, which caps its reduction.** Re-shown safe tracks are
+disliked at 0.45% against 0.89% for new candidates on Yambda rec (0.36% against 0.40% on organic). A list
+made only of safe items keeps half the unfiltered risk, so Replace can reach at most a 50% reduction on
+Yambda rec and 27% on organic, with any threshold, the oracle included. On KuaiRand safe items are
+almost never flagged (99% reachable). Replace results on Yambda at 50% and 75% are infeasible by
+construction, not calibration failures.
+Evidence: `04_research/replace_floor/outputs/replace_floor.csv`.
+
+## R7: adaptive window (`04_research/r7_adaptive_window/`)
+
+**F28. A data-driven window does not beat a fixed one, because it cannot see the drift.** An adaptive
+rolling window (adapted from Han, Huang & Wang, 2024) finds drift bias in at most 8% of weeks and picks the
+longest window in 88-100% of weeks, so it behaves like pooling every past week: highest nDCG (Yambda rec
+50%: 0.698 against 0.685 for recency CRC) but more weeks above α where drift matters (75% reduction: 12% on
+Yambda rec and 28% on Yambda organic, against 0% and 4% for recency CRC). Same cause as F14 and F18: the
+drift that matters is far below the noise of a week's risk estimate.
+Evidence: `04_research/r7_adaptive_window/outputs/window_summary.csv`.

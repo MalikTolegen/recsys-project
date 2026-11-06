@@ -84,6 +84,11 @@ is mean realized risk / α · share of windows above α · nDCG@20:
 - **Recency-weighted CRC** keeps the promise with the best utility of the valid methods.
 - **Rolling Risk Control** controls only the long-run average: across datasets and targets it is above α in 16-100% of windows.
 
+**Replace on Yambda is capped** (`04_research/replace_floor/`, F27). Re-shown "safe" tracks are disliked
+too, so Replace cannot go below about half the unfiltered risk on Yambda rec (a 27% reduction on organic),
+whatever the threshold. Its Yambda results at 50% and 75% are infeasible by construction; the tables above
+use Remove.
+
 **Reproducibility note.** These numbers come from the deterministic pipeline in this repository. An earlier
 version did not fix the order of exposures sharing a 5-second timestamp (0.14% of training rows). Its numbers
 differ only at the decimal level (e.g. +16.2% instead of +15.7% at 12 weeks, 75% reduction), with one

@@ -56,7 +56,7 @@ Farinhas, Zerva, Ulmer, Martins. [arXiv 2310.01262](https://arxiv.org/abs/2310.0
 
 | Paper | Read status | Why it matters |
 |---|---|---|
-| [Distribution-free inference under unknown temporal drift](https://arxiv.org/abs/2406.06516) | not read | Chooses the window size from the data instead of fixing 4 weeks. Strong extra baseline (R7). |
+| [Distribution-free inference under unknown temporal drift](https://arxiv.org/abs/2406.06516) (Han, Huang & Wang, 2024) | skimmed (method, theorems, experiments) | Adaptive rolling window for a conformal quantile: estimate each window's drift bias by comparing it with shorter windows (Goldenshluger-Lepski style), pick argmin bias + noise; oracle inequality up to logs. On real data it is comparable to, not better than, the best fixed window. Adapted to CRC in R7 (F28). |
 | [Continuous monitoring of risk violations under unknown shift](https://arxiv.org/abs/2506.16416) (Timans, Verma et al., UAI 2025) | skimmed (method) | Betting monitor of H0: risk ≤ ε at every step (aGRAPA bets, anytime-valid false alarms ≤ δ); leaves what to do after an alarm open. R8 uses a week-level e-detector instead (Shin et al.). |
 | [Conformal PID Control for time series](https://proceedings.neurips.cc/paper_files/paper/2023/file/47f2fad8c1111d07f83c91be7870f8db-Paper-Conference.pdf) (NeurIPS 2023) | not read | The online family Rolling Risk Control belongs to. Background for why online methods only control the long-run average. |
 | [Weighted CRC under covariate shift](https://arxiv.org/abs/2501.11413) (2025) | title only | Generalization of weighted CRC. Check whether it covers estimated weights. |

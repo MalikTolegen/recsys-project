@@ -3,6 +3,17 @@
 Dated entries, newest first. One entry per meeting, decision, finished experiment or paper read: what
 happened, what we decided, what changed in [`ROADMAP.md`](ROADMAP.md) or [`FINDINGS.md`](FINDINGS.md).
 
+## 2026-11-06: R7 done, Replace floor explained, proposal number fixed
+
+- **R7** (`r7_adaptive_window/`): adapted the adaptive rolling window of Han, Huang & Wang (2024) to CRC.
+  It detects drift in at most 8% of weeks, so it pools everything and inherits pooling's week-level
+  misses (F28). Decided: keep R1's fixed recency weights.
+- **Replace floor** (`replace_floor/`): re-shown safe tracks are disliked too (0.45% vs 0.89% on Yambda
+  rec), capping Replace at a 50% reduction on Yambda rec and 27% on organic (F27). Open issue closed.
+- **Proposal:** Rolling Risk Control's share of windows above α corrected from 20-100% to 16-100% in
+  `docs/proposal/proposal.tex`. The slides never stated it; slide 5 still quotes the pre-fix drift
+  numbers (+0.5-1.3% of α at one week; now +0.4-0.9%).
+
 ## 2026-11-06: R5 done (tail guarantees); merged main
 
 - Ran R5 (`r5_tail_guarantees/`) on Lourenco's machine and committed the outputs. Its rebuilt Yambda model
