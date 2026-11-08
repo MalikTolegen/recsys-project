@@ -1,0 +1,42 @@
+\section{Method}
+\label{sec:method}
+
+\paragraph{Filter and loss.}
+For user $u$ in a window, the harm model gives each candidate a safety score. The filter keeps candidates with score $\ge \lambda$ and serves the recommender's top $k = 20$ among them (Remove). The loss of the served list is
+\begin{equation}
+  L_u(\lambda) = \frac{\#\{\text{flagged items among the } k \text{ served}\}}{k} \in [0, 1],
+  \label{eq:loss}
+\end{equation}
+so $B = 1$. Thresholds come from a grid $\Lambda$ of 200 quantiles of the training-period safety score plus $\pm\infty$; for every list we precompute its loss, nDCG@20 and size at every $\lambda \in \Lambda$, and every method below reads these curves. Removing an item lets a lower-ranked one into the top $k$, so $L_u$ need not be monotone in $\lambda$. CRC therefore uses the monotonized loss $\tilde L_u(\lambda) = \max_{\lambda' \ge \lambda} L_u(\lambda')$~\citep{angelopoulos2024crc}.
+
+\paragraph{CRC and recency-weighted CRC.}
+At the end of window $t$, each calibration list $i$ gets a weight $w_i \in [0,1]$ fixed in advance, with $N_w = \sum_i w_i$, and window $t+1$ is served with
+\begin{equation}
+  \hat\lambda_t = \inf\Big\{\lambda \in \Lambda : \tfrac{1}{N_w+1}\textstyle\sum_i w_i \tilde L_i(\lambda) + \tfrac{B}{N_w+1} \le \alpha\Big\}.
+  \label{eq:crc}
+\end{equation}
+\emph{Plain CRC} uses $w_i = 1$ on window $t$ only. \emph{Recency-weighted CRC} uses the last four windows with $w_i = 0.5^{a_i}$ for a list of age $a_i$ windows. This is non-exchangeable CRC~\citep{farinhas2024nonx}, which guarantees, for any data,
+\begin{equation}
+  \mathbb{E}\big[L(\hat\lambda_t)\big] \le \alpha + B \textstyle\sum_i \tilde w_i \, d_{\mathrm{TV}}(Z, Z^i), \qquad \tilde w_i = \tfrac{w_i}{N_w + 1},
+  \label{eq:nexbound}
+\end{equation}
+where $Z^i$ is the data with list $i$ swapped for the served list. Weight on stale windows costs validity in proportion to their distance from the served window, while pooling shrinks the conservative term $B/(N_w+1)$. The weights are fixed in advance, as~\eqref{eq:nexbound} requires.
+
+\paragraph{Baselines.}
+\emph{Inflated CRC}~\citep{detoni2026tors} multiplies the weighted empirical risk in~\eqref{eq:crc} by a constant $w \in \{1.2, 2, 3\}$. \emph{Learned inflation} estimates $w$ as the ratio of realized to calibration risk over the last four labelled deployments. \emph{Rolling Risk Control}~\citep{feldman2023rrc} moves the threshold after every served list by $\eta (L - \alpha)/\alpha$ grid steps, with $\eta$ tuned on the tuning windows. The \emph{oracle} picks the loosest threshold meeting $\alpha$ on the served window's own labels; it is not deployable and marks the best achievable utility.
+
+\paragraph{Measuring drift.}
+To separate drift from sampling noise, we compare a threshold calibrated on window $t$ and served on window $t+h$ with a same-time reference: over 20 random halvings, calibrate on half A of window $t$ or on half A of window $t+h$, and test both on half B of window $t+h$. The drift penalty is the paired difference of realized risk,
+\begin{equation}
+  \Delta(h) = \mathbb{E}\big[R_{t+h}(\hat\lambda_t) - R_{t+h}(\hat\lambda^{\mathrm{ref}}_{t+h})\big] / \alpha,
+  \label{eq:penalty}
+\end{equation}
+with equal calibration size on both sides; $\Delta(h) > 0$ means the old threshold lets through more harm than a fresh one.
+
+\paragraph{Decomposing CRC's margin.}
+For plain CRC choosing grid index $g$ on $n$ lists, the gap between $\alpha$ and the served risk splits exactly into four parts:
+\begin{equation}
+  1 - \frac{R_{\mathrm{srv}}(g)}{\alpha} = \underbrace{\frac{\alpha - \mathrm{adj}(g)}{\alpha}}_{\text{grid}} + \underbrace{\frac{B - \bar M(g)}{(n+1)\alpha}}_{\text{finite sample}} + \underbrace{\frac{\bar M(g) - \bar R(g)}{\alpha}}_{\text{monotonization}} + \underbrace{\frac{\bar R(g) - R_{\mathrm{srv}}(g)}{\alpha}}_{\text{shift}},
+  \label{eq:margin}
+\end{equation}
+where $\mathrm{adj}(g)$ is the left side of~\eqref{eq:crc}, and $\bar M$ and $\bar R$ are the mean monotonized and raw calibration losses.
