@@ -36,7 +36,13 @@ with equal calibration size on both sides; $\Delta(h) > 0$ means the old thresho
 \paragraph{Decomposing CRC's margin.}
 For plain CRC choosing grid index $g$ on $n$ lists, the gap between $\alpha$ and the served risk splits exactly into four parts:
 \begin{equation}
-  1 - \frac{R_{\mathrm{srv}}(g)}{\alpha} = \underbrace{\frac{\alpha - \mathrm{adj}(g)}{\alpha}}_{\text{grid}} + \underbrace{\frac{B - \bar M(g)}{(n+1)\alpha}}_{\text{finite sample}} + \underbrace{\frac{\bar M(g) - \bar R(g)}{\alpha}}_{\text{monotonization}} + \underbrace{\frac{\bar R(g) - R_{\mathrm{srv}}(g)}{\alpha}}_{\text{shift}},
+  \begin{aligned}
+    1 - \frac{R_{\mathrm{srv}}(g)}{\alpha}
+      &= \underbrace{\frac{\alpha - \mathrm{adj}(g)}{\alpha}}_{\text{grid}}
+       + \underbrace{\frac{B - \bar M(g)}{(n+1)\,\alpha}}_{\text{finite sample}} \\
+      &\quad + \underbrace{\frac{\bar M(g) - \bar R(g)}{\alpha}}_{\text{monotonization}}
+       + \underbrace{\frac{\bar R(g) - R_{\mathrm{srv}}(g)}{\alpha}}_{\text{shift}},
+  \end{aligned}
   \label{eq:margin}
 \end{equation}
 where $\mathrm{adj}(g)$ is the left side of~\eqref{eq:crc}, and $\bar M$ and $\bar R$ are the mean monotonized and raw calibration losses.
