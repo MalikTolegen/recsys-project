@@ -3,6 +3,12 @@
 Dated entries, newest first. One entry per meeting, decision, finished experiment or paper read: what
 happened, what we decided, what changed in [`ROADMAP.md`](ROADMAP.md) or [`FINDINGS.md`](FINDINGS.md).
 
+## 2026-11-08: progress report finalized
+
+- The submitted progress report is `docs/progress/overleaf/` (trimmed scope: reproduction, calibration
+  age, weekly recalibration, CRC margin). The earlier long draft (`docs/progress/progress.tex` and its
+  `figures/`) was removed; it stays in git history.
+
 ## 2026-11-06: progress report drafted
 
 - Wrote `docs/progress/progress.tex` (ICML style, due 11/8): task, why it is hard, related work, method,
