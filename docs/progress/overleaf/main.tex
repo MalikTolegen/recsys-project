@@ -1,0 +1,58 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+
+\input{Preamble} % Loads in the preamble
+\input{Settings} % Loads in user defined settings
+% Needed by the chapters (add to Preamble.tex if it does not load them already):
+%   amsmath, amssymb, booktabs, natbib, hyperref, url
+
+\title{Does ``Provably Safe'' Recommendation Survive Time?}
+\author{Lourenco Zigue, Metin Mert Tuta\c{s}, Clara Arroyo Estevez, Malik Tolegen, Hsing Yi Teng}
+\date{Progress report, DS.50035, November 2026}
+
+\begin{document}
+\twocolumn[
+  \hrule height 1pt
+  \vskip 0.25in
+  \begin{center}
+    {\Large\bfseries Does ``Provably Safe'' Recommendation Survive Time?\\
+     Conformal Risk Control under Temporal Drift\par}
+    \vskip 0.08in
+    {\normalsize Progress report, DS.50035 Recommender Systems and Graph Machine Learning, KAIST, Fall 2026\par}
+  \end{center}
+  \vskip 0.1in
+  \hrule height 1pt
+  \vskip 0.25in
+  \begin{center}\bfseries
+    \mbox{Lourenco Zigue}\quad
+    \mbox{Metin Mert Tuta\c{s}}\quad
+    \mbox{Clara Arroyo Estevez}\quad
+    \mbox{Malik Tolegen}\quad
+    \mbox{Hsing Yi Teng}
+  \end{center}
+  \vskip 0.2in
+]
+
+\pagenumbering{arabic}
+
+\input{Chapters/1. Introduction}
+
+\input{Chapters/2. Related work}
+
+\input{Chapters/3. Method}
+
+\input{Chapters/4. Experiment}
+
+\input{Chapters/5. Conclusion}
+
+\input{Chapters/6. Members contrubution}
+
+% Creates references using the Biblatex
+\appendix % Any section after this command will have a letter as an index
+
+% Adds an appendix entry
+\input{Chapters/A. Appendix A}
+\bibliographystyle{plainnat}
+\bibliography{bib}
+
+\end{document}

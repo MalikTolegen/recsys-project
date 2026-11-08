@@ -1,0 +1,21 @@
+\section{Summary and future directions until the final report}
+\label{sec:future}
+
+\paragraph{Where we stand.}
+The reference method reproduces exactly, but most of the calibration--test shift it reports is a pipeline artifact. In real time order, a threshold's validity erodes slowly as the harm model ages, by up to 16\% of $\alpha$ after 12 weeks. CRC's large safety margin hides this on average, so weekly recalibration keeps the mean promise without any inflation, and recency-weighted CRC does so with the best utility. That margin, however, is mostly waste caused by rare harm: per-list monotonization and the finite-sample term. Under weekly recalibration, plain CRC's zero violations come from this waste, not from a guarantee about individual weeks.
+
+\paragraph{Planned experiments.}
+The following analyses are prototyped on the same curves and will be completed and reported in the final paper.
+\begin{enumerate}
+  \item \textbf{Recovering CRC's margin.} Can the utility lost to monotonization be recovered without breaking the promise? We will compare per-list monotonization with monotonizing the mean risk~\citep{angelopoulos2024crc} and with a serving rule that is monotone by construction (filtering inside the fixed top 20 without refilling).
+  \item \textbf{Per-week guarantees.} CRC promises the mean over calibration draws. We will test high-probability methods, RCPS~\citep{bates2021rcps} and Learn-then-Test~\citep{angelopoulos2021ltt}, which bound the risk in each deployment with probability $1 - \delta$, and measure the sample size they need when harm is rare.
+  \item \textbf{When to recalibrate.} Is weekly recalibration necessary? We will compare fixed schedules (every 1, 2, 4 weeks, never), drift alarms built on anytime-valid risk monitoring~\citep{timans2025monitoring}, and a data-driven choice of the calibration window~\citep{han2024drift}, and ask whether drift that matters is detectable from a week of data.
+  \item \textbf{Promises for every user.} The mean promise may hide users. We will test per-group promises (users grouped by their past flag rate) and tail promises (``at most a share $\beta$ of lists contain more than $m$ flagged items''), and their cost in utility.
+  \item \textbf{The Replace strategy over time.} We will analyse why Replace cannot reach strict targets on Yambda (its ``safe'' items are themselves flagged) and where it does help (KuaiRand).
+\end{enumerate}
+
+\paragraph{Robustness.}
+We will retrain the Yambda models with several seeds, add confidence intervals to the share of windows above $\alpha$, and, if time allows, run a second harm model.
+
+\paragraph{Limitations.}
+Our evaluation is an offline replay: users do not react to the filter, and we assume every flag is known at recalibration, whereas a deployed filter only sees flags on items it shows. Yambda results come from one trained model on a 10{,}000-user stratified sample, and with 25 evaluated weeks one week is 4 percentage points of the share above $\alpha$.
