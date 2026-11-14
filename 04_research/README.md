@@ -9,6 +9,7 @@ and `03_temporal_drift/`, e.g. the adaptive recalibration method of the proposal
 | File | What it holds | When to update it |
 |---|---|---|
 | [`ROADMAP.md`](ROADMAP.md) | The research question, every direction (R1, R2, ...) with priority, status and owner | When a direction is added, starts, finishes or is dropped |
+| [`FINAL_PLAN.md`](FINAL_PLAN.md) | The plan for 15-28 November: directions R9-R13 with motivation and steps, the schedule, and what is deferred to future work (D1-D5) | When the plan or the schedule changes |
 | [`FINDINGS.md`](FINDINGS.md) | Established results (F1, F2, ...) with the outputs that back them | When an experiment gives a result worth citing |
 | [`LOG.md`](LOG.md) | Dated diary: meetings, decisions, experiments, papers read | After every work session that changes something |
 | [`literature.md`](literature.md) | Notes per paper: what it says, what it means for us, read status | After reading a paper |

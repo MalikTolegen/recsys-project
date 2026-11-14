@@ -21,6 +21,16 @@ and which recalibration method keeps it with the least loss in utility?
 | R6 | High-probability baseline (RCPS / Learn-then-Test) for "share of windows above α" | 2 (raised after R2) | done | | `04_research/r6_high_probability/` |
 | R7 | Data-driven window size instead of a fixed 4 weeks | 5 | done | | `04_research/r7_adaptive_window/` |
 | R8 | Recalibrate on alarm (risk monitoring) instead of every week | 3 (raised after R3) | done |  | `04_research/r8_alarm/` |
+| R9 | Is the ageing harm model the cause of the drift penalty? (never-ageing and refreshed models on Yambda) | 1 | planned | | `04_research/r9_model_ageing/` |
+| R10 | Filter without refill (monotone by construction) and one recommended recipe | 1 | planned | | `04_research/r10_no_refill/` |
+| R11 | Model seeds, one canonical rebuild, intervals on every table | 1 | planned | | `04_research/r11_seeds/` |
+| R12 | Pipeline mismatch (F4) on Yambda | 2 | planned | | `04_research/r12_mismatch_yambda/` |
+| R13 | Results against sample size (subsampled lists) | 3 | planned | | `04_research/r13_sample_size/` |
+
+**Final phase (15-28 November).** R1-R8 are done. R9-R13 deepen the existing results before the final
+report; no new methods are added. Motivation, design, steps, schedule (experiment freeze on 23 November)
+and the deferred items D1-D5 are in [`FINAL_PLAN.md`](FINAL_PLAN.md). Put your name in the Owner column
+when you take a direction.
 
 Directions R1-R5 reuse the loss curves built by `03_temporal_drift/08_build_curves.py`. None of them needs
 new data or downloads.
@@ -115,3 +125,8 @@ new data or downloads.
 |---|---|
 | Weighted CRC with estimated density-ratio weights (CRC paper, Prop. 2) | The guarantee needs known weights; estimated ones void it. The paper leaves estimation open. |
 | Adversarial and U-statistic risks (CRC paper, Props. 6-7) | Outside the temporal-drift scope. |
+| D1: LightGCL as a second harm model on Yambda | Needs a GPU; we decided on 2026-11-15 not to use one. Future work, see [`FINAL_PLAN.md`](FINAL_PLAN.md). |
+| D2: run on all 98,824 users | Does not fit a 16 GB laptop. R13 extrapolates from subsamples instead. |
+| D3: self-censored feedback | Second storyline; scope narrowed to temporal drift on 2026-10-17. Stated as a limitation. |
+| D4: rerun of the authors' other 7 configurations | About 10 h of CPU and no change in conclusions; optional after the freeze items. |
+| D5: a third dataset | No other public log with timestamps, explicit negative feedback and months of data found. |

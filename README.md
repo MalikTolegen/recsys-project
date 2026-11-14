@@ -12,6 +12,10 @@ standard CRC with adaptive recalibration under temporal drift. See the proposal 
 
 **Team:** Malik Tolegen, Lourenco Zigue, Metin Mert Tutas, Hsing Yi Teng, Clara Arroyo Estevez.
 
+> **Current phase (15-28 November 2026): final report.** Open tasks R9-R13, their owners, the schedule
+> (experiment freeze on 23 November, deadline 28 November) and what is left as future work are in
+> [`04_research/FINAL_PLAN.md`](04_research/FINAL_PLAN.md). Read it before starting new work.
+
 ## Repository map
 
 ```

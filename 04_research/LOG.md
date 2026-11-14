@@ -3,6 +3,18 @@
 Dated entries, newest first. One entry per meeting, decision, finished experiment or paper read: what
 happened, what we decided, what changed in [`ROADMAP.md`](ROADMAP.md) or [`FINDINGS.md`](FINDINGS.md).
 
+## 2026-11-15: project review, final-phase plan
+
+- Reviewed the proposal, F1-F28 and the roadmap against the final deadline (28 November).
+- **Decided** to stop adding methods and to deepen the existing results: R9 (is the ageing model the
+  cause?), R10 (filter without refill, one recommended recipe), R11 (seeds, one canonical rebuild,
+  intervals), R12 (pipeline mismatch on Yambda), R13 (results against sample size). Details in
+  [`FINAL_PLAN.md`](FINAL_PLAN.md).
+- **Decided** not to use a GPU. LightGCL on Yambda (D1) and a run on all users (D2) become future work;
+  self-censored feedback (D3) stays a stated limitation.
+- **Decided** an experiment freeze on 23 November; 24-27 November for writing and number checks.
+- Open: owners for R9-R13 (roadmap table); which machine produces the final numbers (R11).
+
 ## 2026-11-08: progress report finalized
 
 - The submitted progress report is `docs/progress/overleaf/` (trimmed scope: reproduction, calibration
