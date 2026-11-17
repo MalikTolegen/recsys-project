@@ -3,6 +3,17 @@
 Dated entries, newest first. One entry per meeting, decision, finished experiment or paper read: what
 happened, what we decided, what changed in [`ROADMAP.md`](ROADMAP.md) or [`FINDINGS.md`](FINDINGS.md).
 
+## 2026-11-17: R10 done (no refill)
+
+- Added `refill=False` to `tcrc.crc.list_curves` / `build_curves` with a unit test (13 tests pass).
+- No refill reproduces the earlier private-workspace result (0.90α, nDCG 0.721 on Yambda rec at 50%)
+  and gives plain CRC an exact guarantee at the utility of aggregate monotonization (F31).
+- **Hypothesis rejected:** no refill does not keep weeks below α better than aggregate monotonization;
+  it is above α in 24% of Yambda rec weeks (F32).
+- **Decided** (rule fixed in `02_compare.py` before evaluation): the recommended recipe stays refill +
+  recency CRC, plus retraining every 4 weeks (F30); no refill + plain CRC is the option for a
+  mean-only promise.
+
 ## 2026-11-17: R9 done (model ageing)
 
 - Trained two new harm-model arms on Yambda (`r9_model_ageing/`): B never ages (cross-fitted on a random

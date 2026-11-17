@@ -1,0 +1,11 @@
+Tuning windows (Yambda 14-17, KuaiRand 1), mean over datasets and targets:
+                  any_above    ndcg
+rule     method                    
+norefill crc           0.50  0.5341
+         ltt           0.25  0.3873
+         recency       0.50  0.5435
+refill   crc           0.00  0.4826
+         ltt           0.25  0.3762
+         recency       0.00  0.4909
+
+Recommended recipe: rule=refill, method=recency

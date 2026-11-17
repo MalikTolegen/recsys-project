@@ -48,12 +48,23 @@ class Curves:
                         ("users", "loss", "size", "ndcg", "recall", "n_safe")), grid)
 
 
-def list_curves(rank, score, flag, rel, grid, k=K, safe_rank=None, safe_flag=None, safe_rel=None):
-    """Curves for one user. Candidate arrays are 1-D; safe arrays may be None (remove)."""
+def list_curves(rank, score, flag, rel, grid, k=K, safe_rank=None, safe_flag=None, safe_rel=None,
+                refill=True):
+    """Curves for one user. Candidate arrays are 1-D; safe arrays may be None (remove).
+
+    refill=False ("no refill", R10): take the ranker's top k first, then drop the items below the
+    threshold without moving lower-ranked candidates up. A stricter threshold can only drop items,
+    so the loss is non-increasing in the threshold by construction (no monotonization needed);
+    the price is shorter lists. nDCG keeps the same ideal (best k of all candidates).
+    """
     order = np.argsort(-rank, kind="stable")
     rank, score, flag, rel = rank[order], score[order], flag[order], rel[order]
     kept = score[:, None] >= grid[None, :]                       # (n, G)
     n_cand = len(rank)
+    if not refill:
+        if safe_rank is not None and len(safe_rank):
+            raise ValueError("refill=False is defined for the remove strategy only")
+        kept = kept & (np.arange(n_cand) < k)[:, None]           # only the unfiltered top k can be served
     if safe_rank is not None and len(safe_rank):
         # Slot filling: m_g removed candidates -> the m_g highest-ranked safe items are available.
         s_order = np.argsort(-safe_rank, kind="stable")
@@ -90,11 +101,11 @@ def list_curves(rank, score, flag, rel, grid, k=K, safe_rank=None, safe_flag=Non
 
 
 def build_curves(df, grid, k=K, user="u", rank="rank", score="score", flag="flag", rel="rel",
-                 safe=None, min_items=K):
+                 safe=None, min_items=K, refill=True):
     """Curves for every user in `df` with at least `min_items` candidates.
 
     `safe`: optional DataFrame of replacement items with fixed columns [user, "rank", "flag",
-    "rel"] (switches the strategy to replace).
+    "rel"] (switches the strategy to replace). `refill=False`: see `list_curves`.
     """
     df = df.sort_values(user, kind="stable")
     uids, starts, counts = np.unique(df[user].to_numpy(), return_index=True, return_counts=True)
@@ -115,7 +126,7 @@ def build_curves(df, grid, k=K, user="u", rank="rank", score="score", flag="flag
         if u in safe_groups:
             b, e = safe_groups[u]
             args += [sarr["rank"][b:e], sarr["flag"][b:e], sarr["rel"][b:e]]
-        for f, v in zip(out, list_curves(*args)):
+        for f, v in zip(out, list_curves(*args, refill=refill)):
             out[f].append(v)
         kept_users.append(u)
     G = len(grid)

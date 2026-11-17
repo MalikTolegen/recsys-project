@@ -28,6 +28,24 @@ def test_remove_loss_matches_brute_force():
             assert size[g] == len(served)
 
 
+def test_no_refill_matches_brute_force_and_is_monotone():
+    """R10: top k by the ranker first, then filter without refilling; the loss never rises."""
+    rng = np.random.default_rng(3)
+    for _ in range(50):
+        n = rng.integers(5, 40)
+        rank, score = rng.random(n), np.round(rng.normal(size=n), 1)
+        flag, rel = (rng.random(n) < 0.3).astype(float), rng.random(n)
+        grid = np.array([-np.inf, -0.5, 0.0, 0.5, np.inf])
+        loss, size, ndcg, *_ = list_curves(rank, score, flag, rel, grid, refill=False)
+        top = np.argsort(-rank, kind="stable")[:K]
+        for g, lam in enumerate(grid):
+            served = [j for j in top if score[j] >= lam]                # top-k by ranker, then filter
+            assert np.isclose(loss[g], flag[served].sum() / K)
+            assert size[g] == len(served)
+        assert (np.diff(loss) <= 1e-15).all()
+        assert np.allclose(loss, monotonize(loss[None])[0])
+
+
 def test_monotonize_is_smallest_non_increasing_envelope():
     rng = np.random.default_rng(1)
     L = rng.random((30, 12))

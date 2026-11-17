@@ -100,6 +100,12 @@ Owners are assigned in the roadmap table.
 - **Cost.** No training. Curves rebuild in minutes.
 - **Done when.** One table (methods × datasets), one finding, and a "recommended pipeline" paragraph.
 - **Feeds.** Planned experiment 1 of the progress report; the positive result of the final report.
+- **Outcome (done 2026-11-17, F31-F32).** First half confirmed: no refill gives plain CRC 0.90α and nDCG
+  0.721 on Yambda rec at 50% (against 0.676) with an exact guarantee. The hypothesis is rejected: it is
+  above α in 24% of weeks, like aggregate monotonization. The pre-registered recipe rule picks refill +
+  recency CRC. **For the final report:** present the recipe as a choice by promise (mean only: no refill
+  + plain CRC; no visible weekly misses: refill + recency CRC + retraining; per week: LTT). Details in
+  [`r10_no_refill/README.md`](r10_no_refill/README.md).
 
 ### R11. Seeds, one canonical rebuild, and intervals
 

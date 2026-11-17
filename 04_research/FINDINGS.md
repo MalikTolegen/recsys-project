@@ -254,3 +254,24 @@ Yambda rec, retraining every 4 weeks (C) raises nDCG from 0.727 / 0.676 / 0.527 
 weighting adds (+0.009 at 50%, F7). The mean risk (0.63-0.67α) and the share of weeks above α (0% on rec,
 0-8% on organic in every arm) do not change. C's worst week is higher at 50% (0.95α against 0.77α).
 Evidence: `04_research/r9_model_ageing/outputs/weekly_summary.csv`.
+
+## R10: no refill (`04_research/r10_no_refill/`)
+
+Setup: weekly redeployment as F7, same lists and scores. "No refill" takes the ranker's top 20 first and
+then drops items below the threshold without moving lower-ranked items up, so the loss is monotone by
+construction. Numbers at 50% reduction (realized risk / α, share of windows above α, nDCG@20).
+
+**F31. No refill recovers CRC's monotonization margin with an exact guarantee and no cost at the best
+threshold.** Plain CRC goes from 0.64α / 0.676 to 0.90α / 0.721 on Yambda rec (organic 0.492 to 0.553,
+KuaiRand 0.312 to 0.416), the same utility as aggregate monotonization (0.718, F13), but with plain CRC's
+finite-sample guarantee instead of an asymptotic one. The oracle is as good or better without refill (0.729
+against 0.726 on Yambda rec, 0.532 against 0.457 on KuaiRand).
+Evidence: `04_research/r10_no_refill/outputs/compare_summary.csv`, `fig_no_refill.png`.
+
+**F32. Without the wasted margin, CRC's mean-only promise shows in single weeks, so the recommended recipe
+depends on the promise.** No-refill CRC is above α in 24% of Yambda rec weeks (12% organic, 3% KuaiRand);
+with recency weights 28 / 24 / 17%. Learn-then-Test barely gains from no refill (0.699 against 0.695).
+A selection rule fixed before evaluation (finite-sample methods with no tuning window above α, highest
+tuning nDCG) picks refill + recency CRC (F7). For a mean-only promise, no refill + plain CRC gives
++0.045 to +0.104 nDCG.
+Evidence: same files, `outputs/recipe.txt`.
