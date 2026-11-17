@@ -21,7 +21,7 @@ and which recalibration method keeps it with the least loss in utility?
 | R6 | High-probability baseline (RCPS / Learn-then-Test) for "share of windows above α" | 2 (raised after R2) | done | | `04_research/r6_high_probability/` |
 | R7 | Data-driven window size instead of a fixed 4 weeks | 5 | done | | `04_research/r7_adaptive_window/` |
 | R8 | Recalibrate on alarm (risk monitoring) instead of every week | 3 (raised after R3) | done |  | `04_research/r8_alarm/` |
-| R9 | Is the ageing harm model the cause of the drift penalty? (never-ageing and refreshed models on Yambda) | 1 | planned | | `04_research/r9_model_ageing/` |
+| R9 | Is the ageing harm model the cause of the drift penalty? (never-ageing and refreshed models on Yambda) | 1 | done (F29-F30) | | `04_research/r9_model_ageing/` |
 | R10 | Filter without refill (monotone by construction) and one recommended recipe | 1 | planned | | `04_research/r10_no_refill/` |
 | R11 | Model seeds, one canonical rebuild, intervals on every table | 1 | planned | | `04_research/r11_seeds/` |
 | R12 | Pipeline mismatch (F4) on Yambda | 2 | planned | | `04_research/r12_mismatch_yambda/` |

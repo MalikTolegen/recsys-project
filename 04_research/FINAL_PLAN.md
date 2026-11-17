@@ -67,6 +67,13 @@ Owners are assigned in the roadmap table.
 - **Done when.** A figure like `fig_temporal.png` with three arms, a short table at h = 1 and h = 12, and
   one new finding.
 - **Feeds.** Results section on calibration age; the "ageing model" sentences in abstract and summary.
+- **Outcome (done 2026-11-17, F29-F30).** The second outcome, partly: with a model that never ages the
+  12-week penalty on Yambda rec falls from +7.9 / +10.5 / +15.7% to +5.7 / +6.9 / +7.1% of α but stays
+  above 0. The ageing model is a partial cause; the rest is drift in what the filter lets through.
+  Arm C: retraining every 4 weeks adds +0.013 to +0.066 nDCG under weekly recalibration with unchanged
+  validity. **For the final report:** replace "the ageing harm model is the likely cause" (progress
+  report, slide 13) with "a partial cause", and add F30 as a practical recommendation. Details in
+  [`r9_model_ageing/README.md`](r9_model_ageing/README.md).
 
 ### R10. A filter that needs no monotonization, and one recommended recipe
 

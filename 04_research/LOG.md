@@ -3,6 +3,18 @@
 Dated entries, newest first. One entry per meeting, decision, finished experiment or paper read: what
 happened, what we decided, what changed in [`ROADMAP.md`](ROADMAP.md) or [`FINDINGS.md`](FINDINGS.md).
 
+## 2026-11-17: R9 done (model ageing)
+
+- Trained two new harm-model arms on Yambda (`r9_model_ageing/`): B never ages (cross-fitted on a random
+  split of all weeks) and C retrained every 4 weeks. Checked that the new curve code reproduces
+  `03_temporal_drift/08`'s curves exactly from the old scores.
+- **Revised F5** (see F29): the ageing model explains a quarter to a half of the 12-week penalty on
+  Yambda rec; the rest remains with a model that never ages. The progress report and slide 13 say
+  "the ageing harm model is the likely cause"; the final report must say "a partial cause".
+- F30: retraining every 4 weeks adds +0.013 to +0.066 nDCG under weekly recalibration with no change in
+  validity, more than recency weighting.
+- Open: what drives the remaining penalty (score distribution of later candidates?).
+
 ## 2026-11-15: project review, final-phase plan
 
 - Reviewed the proposal, F1-F28 and the roadmap against the final deadline (28 November).

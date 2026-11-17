@@ -30,6 +30,8 @@ Evidence: `02_replication_detoni2025/outputs/mismatch_summary.csv`, `fig_mismatc
 above a same-time reference is +0.4 to +0.9% of α for 1-week-old thresholds (not significant) and +7.9 /
 +10.5 / +15.7% for 12-week-old ones (25 / 50 / 75% reduction; all CIs above 0). The frozen model's AUC falls
 from 0.898 to 0.816 over the same period. KuaiRand shows no penalty (its model was trained on a random split).
+*(Revised 2026-11-17 by F29: the ageing model explains only part of this penalty; the KuaiRand contrast
+does not isolate the model.)*
 Evidence: `03_temporal_drift/outputs/temporal_summary.csv`, `fig_temporal.png`, `yambda_model_weekly_auc.csv`.
 
 **F6. The average promise still holds, because CRC is conservative.** Realized risk stays 26-40% below α;
@@ -229,3 +231,26 @@ longest window in 88-100% of weeks, so it behaves like pooling every past week: 
 Yambda rec and 28% on Yambda organic, against 0% and 4% for recency CRC). Same cause as F14 and F18: the
 drift that matters is far below the noise of a week's risk estimate.
 Evidence: `04_research/r7_adaptive_window/outputs/window_summary.csv`.
+
+## R9: model ageing (`04_research/r9_model_ageing/`)
+
+Setup: same Yambda lists, ranker and pipeline as F5; only the harm model changes. A = frozen after week 12
+(the existing model); B = never ages (cross-fitted on a random pair-level split of all 43 weeks, as the
+KuaiRand model); C = retrained every 4 weeks on all earlier weeks. One seed per arm.
+
+**F29. The ageing harm model explains only part of the drift penalty.** With a model that never ages (B),
+the 12-week penalty on Yambda rec is +5.7 / +6.9 / +7.1% of α (25 / 50 / 75% reduction; all CIs above 0),
+against +7.9 / +10.5 / +15.7% for the frozen model; on organic at 50%, +11.1% against +16.1%. B's weekly
+AUC stays at 0.90-0.92 while A's falls to 0.82. The remaining drift is in what the filter lets through, not
+in overall harm or user mix: the unfiltered harm rate is flat (0.92% to 0.88%) and heavy dislikers stay
+24-25% of lists, yet one threshold fixed from weeks 13-17 rises from 0.67α to 0.80α with B (0.65α to 0.95α
+with A). Within the same age, the harm-rate shift still predicts B's penalty (Spearman 0.44). This revises
+F5: KuaiRand's missing penalty is not explained by its fresh model alone.
+Evidence: `04_research/r9_model_ageing/outputs/penalty_summary.csv`, `auc_weekly.csv`, `fig_model_ageing.png`.
+
+**F30. Retraining the harm model buys utility; recalibration keeps validity.** Under weekly plain CRC on
+Yambda rec, retraining every 4 weeks (C) raises nDCG from 0.727 / 0.676 / 0.527 to 0.740 / 0.703 / 0.593
+(25 / 50 / 75%), close to the never-ageing reference (0.741 / 0.708 / 0.616) and more than recency
+weighting adds (+0.009 at 50%, F7). The mean risk (0.63-0.67α) and the share of weeks above α (0% on rec,
+0-8% on organic in every arm) do not change. C's worst week is higher at 50% (0.95α against 0.77α).
+Evidence: `04_research/r9_model_ageing/outputs/weekly_summary.csv`.
