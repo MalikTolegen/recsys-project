@@ -152,6 +152,13 @@ Owners are assigned in the roadmap table.
   training run.
 - **Done when.** A two-row table next to the KuaiRand one, and F4 extended or qualified.
 - **Feeds.** Reproduction and audit section.
+- **Outcome (done 2026-11-18, F34-F35).** The mechanism exists in the journal code, but on Yambda its
+  ordering part makes calibration more conservative (1.32x), because our harm model ranks users rather
+  than items within a user (within-user AUC 0.52). Replace's labelling part still causes misses, which
+  w = 1.2 does not fix. **For the final report:** keep "mostly a pipeline mismatch" for KuaiRand; for
+  Yambda say the replacement-labelling bug causes Replace's misses and the ordering effect depends on
+  the harm model. Add F35 to the discussion. Details in
+  [`r12_mismatch_yambda/README.md`](r12_mismatch_yambda/README.md).
 
 ### R13. How do the results change with sample size?
 

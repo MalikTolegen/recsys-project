@@ -24,7 +24,7 @@ and which recalibration method keeps it with the least loss in utility?
 | R9 | Is the ageing harm model the cause of the drift penalty? (never-ageing and refreshed models on Yambda) | 1 | done (F29-F30) | | `04_research/r9_model_ageing/` |
 | R10 | Filter without refill (monotone by construction) and one recommended recipe | 1 | done (F31-F32) | | `04_research/r10_no_refill/` |
 | R11 | Model seeds, one canonical rebuild, intervals on every table | 1 | done (F33) | | `04_research/r11_seeds/` |
-| R12 | Pipeline mismatch (F4) on Yambda | 2 | planned | | `04_research/r12_mismatch_yambda/` |
+| R12 | Pipeline mismatch (F4) on Yambda | 2 | done (F34-F35) | | `04_research/r12_mismatch_yambda/` |
 | R13 | Results against sample size (subsampled lists) | 3 | planned | | `04_research/r13_sample_size/` |
 
 **Final phase (15-28 November).** R1-R8 are done. R9-R13 deepen the existing results before the final

@@ -23,6 +23,8 @@ Evidence: `02_replication_detoni2025/outputs/summary.csv`, `fig_reproduction.png
 served lists, so calibration sees 0.89× the test risk. Built like deployment, Replace misses 1 of 24
 targets instead of 9.
 Evidence: `02_replication_detoni2025/outputs/mismatch_summary.csv`, `fig_mismatch.png`.
+*(Qualified 2026-11-18 by F34: shown on KuaiRand. On Yambda, with our harm model, the ordering part of
+the mismatch makes calibration more conservative; only Replace's labelling part causes misses there.)*
 
 ## Temporal drift (`03_temporal_drift/`)
 
@@ -299,3 +301,29 @@ canonical 0% has a 95% Wilson interval of [0, 13]%. F29-F30 hold in every seed: 
 all of them (ageing accounts for about a fifth of it at 25% and half at 75%), and retraining every 4 weeks
 raises nDCG in every seed (+0.009 to +0.071).
 Evidence: `04_research/r11_seeds/outputs/*_seeds.csv`, `report_tables.md`.
+
+## R12: pipeline mismatch on Yambda (`04_research/r12_mismatch_yambda/`)
+
+Setup: the journal (TORS) code builds calibration as the RecSys code does (lists ranked by the harm score,
+replacements counted as unflagged, risk multiplied by w), checked in `external/risk-controlling-recommender-
+systems`. Rebuilt on our Yambda sample with our canonical NCF scores (the authors' Yambda scores are not
+released): weeks 13-42 pooled per user, 10 random 70/30 test/calibration splits stratified on the flag.
+
+**F34. On Yambda the mismatch exists but its ordering part pushes the other way; only Replace's labelling
+part causes misses.** Calibration lists ranked by the harm score are riskier than served lists (calibration /
+test risk 1.32 on rec, against 1.09 built as served; organic 1.08 for both), so Remove with the released
+construction misses no target on rec (organic: 1, by 1.5 pp). Counting replacements as unflagged makes
+Replace miss reachable targets (rec: 4 of about 7, worst 12.6 pp; organic: all of about 2, worst 16 pp); the
+journal's w = 1.2 removes none of them and w = 2 half on rec. Built as served with monotone CRC, nothing
+reachable is missed. Without monotonization, calibration built as served misses 4 Remove targets on rec (by
+at most 1.6 pp). F4's claim holds for KuaiRand; on Yambda the direction of the ordering effect depends on the
+harm model.
+Evidence: `04_research/r12_mismatch_yambda/outputs/mismatch_summary.csv`, `fig_mismatch_yambda.png`.
+
+**F35. Our NCF harm model mostly ranks users, not items within a user.** Its flag AUC is 0.87 over all
+Yambda rec pairs (weeks 13-42) but 0.52 within one user's candidates (organic: 0.79 and 0.53); the ranker
+is slightly better within a user (0.54). A user's top 20 by harm score is close to a random 20 of their
+candidates (0.81% flagged against 0.68% for the ranker's top 20). This is why F34's ordering effect points
+the other way from KuaiRand, and why one global threshold filters heavy dislikers' lists much harder than
+others' (F21).
+Evidence: `04_research/r12_mismatch_yambda/outputs/within_user.csv`.

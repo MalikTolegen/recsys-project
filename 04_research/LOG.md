@@ -3,6 +3,17 @@
 Dated entries, newest first. One entry per meeting, decision, finished experiment or paper read: what
 happened, what we decided, what changed in [`ROADMAP.md`](ROADMAP.md) or [`FINDINGS.md`](FINDINGS.md).
 
+## 2026-11-18: R12 done (pipeline mismatch on Yambda)
+
+- Checked the journal (TORS) code: it builds calibration lists exactly like the RecSys code (harm-score
+  ranking, unflagged replacements) and multiplies the risk by w.
+- Rebuilt the mismatch on Yambda with our NCF scores (`r12_mismatch_yambda/`). **Unexpected:** ranking by
+  the harm score gives riskier calibration lists (1.32x on rec), the opposite of KuaiRand (0.89x). Cause:
+  our harm model separates users, not items within a user (within-user AUC 0.52, F35).
+- **Qualified F4** (see F34): on Yambda only Replace's labelling bug causes misses, and w = 1.2 does not fix
+  them. The progress report and slide 12 say the papers' shift is "mostly a bug"; the final report should
+  say this is shown on KuaiRand and, on Yambda, for Replace.
+
 ## 2026-11-18: R11 done (seeds and canonical build)
 
 - Retraining seed 2026 on the laptop reproduces the existing model bit for bit; it is the canonical build.
