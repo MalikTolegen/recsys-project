@@ -327,3 +327,20 @@ candidates (0.81% flagged against 0.68% for the ranker's top 20). This is why F3
 the other way from KuaiRand, and why one global threshold filters heavy dislikers' lists much harder than
 others' (F21).
 Evidence: `04_research/r12_mismatch_yambda/outputs/within_user.csv`.
+
+## R13: sample size (`04_research/r13_sample_size/`)
+
+Setup: Yambda rec, canonical model, weekly redeployment as F7; each calibration week subsampled to n lists
+(5 draws), served weeks evaluated on all lists, α fixed. n = 250, 500, 1,000, 1,900 and full (~2,400).
+
+**F36. With more lists the finite-sample cushion vanishes but monotonization does not, so at platform
+scale CRC's waste is mostly monotonization and drift is no longer hidden.** At 50% reduction the
+finite-sample part of plain CRC's margin falls exactly as B/(n+1) (0.89α at 250 lists, 0.10α at full size;
+0.002α at 100,000 lists by the formula), while per-list monotonization grows from 0.02α to 0.27α and is the
+largest part from about 1,000 lists on. Recency weighting's gain over plain CRC shrinks from +0.26 nDCG
+(250 lists) to +0.01 (full). Learn-then-Test certifies nothing below its floor log(1/δ)/α ≈ 514 lists and
+beats plain CRC from about 1,900 lists (0.685 against 0.672). The 12-week drift penalty grows with n
+(+0.4% of α at 250 lists, +9.2% at 1,000, +10.5% at full size), because with few lists the cushion already
+empties the lists. Extrapolated: at platform scale the filter without refill (F31) and per-week methods
+(F16) gain in value, and recency weighting loses it.
+Evidence: `04_research/r13_sample_size/outputs/size_summary.csv`, `drift_summary.csv`, `fig_sample_size.png`.

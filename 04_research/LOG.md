@@ -3,6 +3,13 @@
 Dated entries, newest first. One entry per meeting, decision, finished experiment or paper read: what
 happened, what we decided, what changed in [`ROADMAP.md`](ROADMAP.md) or [`FINDINGS.md`](FINDINGS.md).
 
+## 2026-11-18: R13 done (sample size); R9-R13 complete
+
+- Subsampled Yambda rec calibration weeks to 250-1,900 lists (`r13_sample_size/`). The finite-sample term
+  matches B/(n+1) exactly; monotonization grows with n instead of staying flat (hypothesis rejected);
+  recency's gain shrinks; LTT overtakes CRC past its floor; the drift penalty grows with n (F36).
+- **All final-phase directions R9-R13 are done**, ahead of the 23 November freeze. Next: the final report.
+
 ## 2026-11-18: R12 done (pipeline mismatch on Yambda)
 
 - Checked the journal (TORS) code: it builds calibration lists exactly like the RecSys code (harm-score

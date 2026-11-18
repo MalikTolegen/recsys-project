@@ -179,6 +179,12 @@ Owners are assigned in the roadmap table.
 - **Cost.** No training.
 - **Done when.** One figure (quantities against n) and one finding.
 - **Feeds.** Conservativeness section and Limitations.
+- **Outcome (done 2026-11-18, F36).** Confirmed: the finite-sample part follows B/(n+1) exactly, recency's
+  gain shrinks with n, LTT overtakes CRC past its floor. Rejected: monotonization does not stay flat, it
+  grows to about 0.27α and dominates from about 1,000 lists on. New: the drift penalty grows with n.
+  **For the final report:** a short "what changes at platform scale" paragraph (no refill and per-week
+  methods matter more, recency weighting less, drift is no longer absorbed), marked as extrapolation.
+  Details in [`r13_sample_size/README.md`](r13_sample_size/README.md).
 
 ## 3. Schedule
 
