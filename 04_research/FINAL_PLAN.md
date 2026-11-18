@@ -127,6 +127,11 @@ Owners are assigned in the roadmap table.
 - **Done when.** Every table in the final report has seed spreads, and no number comes from an older model.
 - **Feeds.** All results tables. **This must finish before writing starts**, because it moves most numbers
   slightly.
+- **Outcome (done 2026-11-18, F33).** Seed 2026 retrains bit for bit on the laptop, so the existing numbers
+  are the canonical build; only R5 and R8 changed (F19: 20% instead of 32%). Seeds 1-4 confirm every
+  conclusion. **For the final report:** take every Yambda number from
+  [`r11_seeds/outputs/report_tables.md`](r11_seeds/outputs/report_tables.md) (canonical value with seed
+  mean ± sd), and give Wilson intervals for shares of weeks above α.
 
 ### R12. Does the pipeline mismatch also appear on Yambda?
 

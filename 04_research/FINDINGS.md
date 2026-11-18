@@ -128,7 +128,8 @@ Evidence: same files.
 Setup: weekly redeployment as in F7, Remove only. Every recalibration uses recency CRC (R1); the methods
 differ only in *when* they recalibrate. Numbers come from a rebuilt Yambda model, which differs slightly
 from the one behind F7 (recency CRC on Yambda-rec at 50%: nDCG 0.687 here, 0.685 in F7; KuaiRand is
-identical). Compare R8 rows with each other.
+identical). Compare R8 rows with each other. *(2026-11-18: rerun on the canonical build, see F33 and
+`r11_seeds/outputs/alarm_seeds.csv`; only F19's 32% changes beyond one week.)*
 
 **F18. When you recalibrate does not change the risk-utility trade-off.** Every schedule (weekly,
 every 2 or 4 weeks, never, on alarm) lies on the curve traced by weekly recency CRC at scaled targets:
@@ -140,8 +141,9 @@ Evidence: `04_research/r8_alarm/outputs/alarm_summary.csv` (`ndcg_vs_ref`), `fig
 **F19. Recalibrating every 4 weeks is as safe as every week.** With 17-24% of the recalibrations it gives
 the same share of weeks above α as weekly recency CRC on every dataset and target (Yambda-rec 0% at 25, 50
 and 75%; Yambda-organic 4-8%; KuaiRand 2%), because CRC's margin (realized risk 0.65-0.75α) absorbs a
-month of drift. Never recalibrating breaks the promise only on Yambda-rec at 75%: above α in 32% of weeks,
-all from week 33 on, 15 weeks after calibration.
+month of drift. Never recalibrating breaks the promise only on Yambda-rec at 75%: above α in 20% of weeks
+(weeks 33, 38, 39, 41, 42), from 15 weeks after calibration on. *(Revised 2026-11-18: 32% on the earlier
+rebuild; 20% on the canonical build, 29 ± 6% over five seeds, F33.)*
 Evidence: same files, `fig_alarm_timeline.png`.
 
 **F20. Drift alarms do not beat a fixed schedule.** The harm-rate alarm (F15's signal) never fires on
@@ -187,7 +189,8 @@ m flagged items of 20 (m = 0: any; 1: two or more; 2: three or more). The tail p
 lists ≤ β_m = (1 - ρ) × the unfiltered share in the first window, obtained with CRC on the 0/1 loss
 1{bad at m}. Numbers below at 50% reduction. R5 was run on Lourenco's machine, whose rebuilt Yambda model
 differs slightly from the one behind F1-F22 (mean promise on Yambda-rec at 50%: nDCG 0.687 here, 0.685 in
-F22; KuaiRand is identical).
+F22; KuaiRand is identical). *(2026-11-18: rerun on the canonical build, see F33 and
+`r11_seeds/outputs/tail_seeds.csv`; nDCG moves by at most 0.026, e.g. tail m = 0 gives 0.592, not 0.600.)*
 
 **F24. The mean promise does not halve the number of users who see any disliked item.** With the mean
 promise, the share of lists with at least one flagged item is 1.18β on Yambda-rec and above β in every week
@@ -275,3 +278,24 @@ A selection rule fixed before evaluation (finite-sample methods with no tuning w
 tuning nDCG) picks refill + recency CRC (F7). For a mean-only promise, no refill + plain CRC gives
 +0.045 to +0.104 nDCG.
 Evidence: same files, `outputs/recipe.txt`.
+
+## R11: seeds and canonical build (`04_research/r11_seeds/`)
+
+Setup: the Yambda recommender (harm model and ranker) retrained with five seeds (2026 = the existing,
+"canonical" model, and 1-4); every Yambda analysis rerun on each seed. KuaiRand has no seed. Numbers are
+"canonical (mean ± sd over seeds)".
+
+**F33. Every conclusion holds in all five seeds; seed spreads are small on Yambda rec, larger on organic,
+and the share of weeks above α is the least stable number.** Retraining seed 2026 on the laptop reproduces
+the existing model bit for bit, so F1-F32 use one canonical build (R5 and R8 were rerun on it). On Yambda
+rec the nDCG of CRC methods varies by sd ≤ 0.006 (recency CRC at 50%: 0.685, 0.687 ± 0.005), the drift
+penalty at 12 weeks by 0.9-1.6 points (50%: +10.5, +9.4 ± 0.9% of α) and the margin parts by ≤ 0.02α.
+On organic nDCG varies more (sd 0.013-0.02), and the canonical model, which has the best week-12
+validation AUC of the five (0.817 against 0.807-0.815), sits 0.01-0.02 above the mean. Shares of weeks above
+α move by up to 7-9 points: Rolling Risk Control 20% (28 ± 7%), no-refill CRC 24% (18 ± 5%), never
+recalibrating at 75% 20% (29 ± 6%), heavy dislikers under one threshold 76% (82 ± 12%). With 25 served weeks a
+canonical 0% has a 95% Wilson interval of [0, 13]%. F29-F30 hold in every seed: the never-ageing model's
+12-week penalty is smaller than the frozen model's in all 15 seed-target pairs on rec and still above 0 in
+all of them (ageing accounts for about a fifth of it at 25% and half at 75%), and retraining every 4 weeks
+raises nDCG in every seed (+0.009 to +0.071).
+Evidence: `04_research/r11_seeds/outputs/*_seeds.csv`, `report_tables.md`.

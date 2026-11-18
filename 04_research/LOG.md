@@ -3,6 +3,19 @@
 Dated entries, newest first. One entry per meeting, decision, finished experiment or paper read: what
 happened, what we decided, what changed in [`ROADMAP.md`](ROADMAP.md) or [`FINDINGS.md`](FINDINGS.md).
 
+## 2026-11-18: R11 done (seeds and canonical build)
+
+- Retraining seed 2026 on the laptop reproduces the existing model bit for bit; it is the canonical build.
+  Rerunning every Yambda analysis on it reproduces 09, 10, R2, R4, R6, R9 and R10 exactly. R5 and R8,
+  first run on other machines, change slightly; **F19 revised** (never recalibrating at 75%: 20% of weeks
+  above α, not 32%).
+- Trained seeds 1-4 and reran everything (`r11_seeds/run_all.sh`, ~45 min per seed). The overnight run
+  stopped at seed 2 when the laptop slept; resumed the next morning.
+- F33: every conclusion holds in all five seeds. Final-report tables with spreads are in
+  `r11_seeds/outputs/report_tables.md`.
+- **Decided:** the final report quotes the canonical seed and the seed spread, e.g. "0.685 (0.687 ± 0.005
+  over 5 seeds)", and gives Wilson intervals for shares of weeks above α.
+
 ## 2026-11-17: R10 done (no refill)
 
 - Added `refill=False` to `tcrc.crc.list_curves` / `build_curves` with a unit test (13 tests pass).
