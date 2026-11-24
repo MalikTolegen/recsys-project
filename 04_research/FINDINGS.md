@@ -344,3 +344,43 @@ beats plain CRC from about 1,900 lists (0.685 against 0.672). The 12-week drift 
 empties the lists. Extrapolated: at platform scale the filter without refill (F31) and per-week methods
 (F16) gain in value, and recency weighting loses it.
 Evidence: `04_research/r13_sample_size/outputs/size_summary.csv`, `drift_summary.csv`, `fig_sample_size.png`.
+
+## R14: review checks (`04_research/r14_review_checks/`)
+
+**F37. The stratified sample makes the problem look easier than it is for the real user mix.** Our Yambda
+sample has 25% of users in each reporting group; in the eligible population 69% never dislike and 5.9% are
+heavy dislikers. Reweighting each list by its group (weights fixed in advance; unweighted it reproduces F5,
+F7 and F12 exactly) keeps the direction of every conclusion but makes all of them harder: on Yambda rec at
+50%, α falls from 0.0045 to 0.0015, the finite-sample part of the margin rises from 0.10α to 0.29α, plain CRC
+gives 0.55α with 8% of weeks above α and nDCG 0.586 (oracle 0.684), recency CRC 0.67α with 16% of weeks
+above α and 0.631, and the 12-week drift penalty is +17 / +15 / +11% of α at 25 / 50 / 75% (sample: +7.9 /
++10.5 / +15.7). On organic at 50% the population α (0.0008) is below CRC's finite-sample term, and plain CRC
+removes almost everything (nDCG 0.05). Every number in F1-F36 describes the stratified sample.
+Evidence: `04_research/r14_review_checks/outputs/group_population.csv`, `population_summary.csv`,
+`population_penalty_margin.csv`.
+
+**F38. The direction of the ordering bug is predicted by how well the harm score ranks items within a
+user.** The authors' KuaiRand LightGCL score is weak overall (AUC 0.586) but almost all of its skill is
+within users (0.572, against 0.521 for the ranker), so each user's top 20 by harm score is safer than by
+the ranker (0.18% against 0.23% flagged) and released calibration sees less risk (0.89x, F4). Our Yambda NCF
+score is the opposite (0.866 overall, 0.518 within users; F35), and released calibration sees more (1.32x,
+F34).
+Evidence: `04_research/r14_review_checks/outputs/kuairand_within_user.csv`.
+
+**F39. The drift-penalty intervals hold when neighbouring weeks are allowed to be correlated.** A
+moving-block bootstrap over calibration weeks (blocks of 4 and 8) gives intervals close to the original
+i.i.d. ones (Yambda rec, 12 weeks, 50%: [+7.1, +14.3] against [+6.1, +14.8]), because the penalties of
+neighbouring calibration weeks are hardly correlated (lag-1 autocorrelation -0.3 to +0.2 on rec). Every
+interval that excluded 0 still does, including R9's never-ageing model (F29).
+Evidence: `04_research/r14_review_checks/outputs/block_bootstrap.csv`.
+
+**F40. A margin budget, margin divided by drift per week, predicts when a never-recalibrated threshold's
+mean risk reaches α.** With the margin measured on the first 4 served weeks and the drift slope from the
+separate paired design, it predicts no crossing within 25 weeks at 25% and 50% on Yambda rec (none observed)
+and 15-26 weeks at 75% (observed trend: 17-22 weeks; rank agreement Spearman 0.94 over the 11 cases that
+cross within 60 weeks). It is slightly late because the frozen threshold drifts about 1.5x faster than the
+half-size measurement (consistent with F36), and single weeks break earlier (6-16 weeks) because weekly risk
+fluctuates by about 0.1α. It links F5, F12, F19 and F36: drift spends CRC's margin, and as the finite-sample
+part vanishes at scale the budget shrinks (extrapolated mean break at 75%: about 7-11 weeks). On organic the
+drift slope is too small and noisy for the model to say much.
+Evidence: `04_research/r14_review_checks/outputs/margin_budget.csv`.

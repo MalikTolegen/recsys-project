@@ -3,6 +3,25 @@
 Dated entries, newest first. One entry per meeting, decision, finished experiment or paper read: what
 happened, what we decided, what changed in [`ROADMAP.md`](ROADMAP.md) or [`FINDINGS.md`](FINDINGS.md).
 
+## 2026-11-18: project review and R14 checks
+
+- Reviewed the whole project as a professor would. Main concerns: the stratified user sample, warm items and
+  existing users only (drift is a lower bound), lists built from logged exposures, full feedback assumed,
+  correlated weeks in the intervals, the harm model ranking users (F35), and no single mechanism or
+  central claim.
+- Ran the four cheap checks as R14 (`r14_review_checks/`):
+  - **F37:** for the real user mix (69% never dislike) every conclusion keeps its direction but gets harder:
+    α is 3x smaller, weekly misses appear for recency CRC (16% of weeks), the drift penalty is larger at
+    25-50%. The final report must say F1-F36 describe the stratified sample.
+  - **F38:** KuaiRand's harm score ranks items within users (0.57) and ours does not (0.52), which predicts
+    the opposite directions of the ordering bug (F4 vs F34).
+  - **F39:** block-bootstrap intervals barely change; neighbouring weeks are hardly correlated.
+  - **F40:** margin divided by drift per week predicts when a frozen threshold's mean risk reaches α on
+    Yambda rec.
+- Still to state in the report as limitations (not run): new items and users excluded, lists built from
+  logged exposures, full feedback, the dislike-to-listen matching, KuaiRand-Harm's selection of users who
+  flag during the month.
+
 ## 2026-11-18: R13 done (sample size); R9-R13 complete
 
 - Subsampled Yambda rec calibration weeks to 250-1,900 lists (`r13_sample_size/`). The finite-sample term

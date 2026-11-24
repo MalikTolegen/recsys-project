@@ -186,6 +186,27 @@ Owners are assigned in the roadmap table.
   methods matter more, recency weighting less, drift is no longer absorbed), marked as extrapolation.
   Details in [`r13_sample_size/README.md`](r13_sample_size/README.md).
 
+### R14. Review checks (added 2026-11-18, done, F37-F40)
+
+A professor-style review of the whole project raised concerns that cheap analyses could settle before
+the report. Results and what they change are in [`r14_review_checks/README.md`](r14_review_checks/README.md):
+population weights (F37: every conclusion holds in direction, all get harder for the real user mix),
+KuaiRand's within-user AUC (F38: explains the opposite bug directions), block bootstrap (F39: intervals
+hold), margin budget (F40: one mechanism linking drift, margin and breaks).
+
+**For the final report, from the review:**
+- One central claim in the abstract: CRC's guarantee survives drift on average because of a margin of
+  about a third of α (finite sample + monotonization), not because of robustness; drift spends that
+  margin (F40), and at platform scale or for the real user mix (F36, F37) there is less of it.
+- A revisions paragraph: what the progress report claimed versus the final evidence (F4, F5, F19).
+- Mark each claim as guaranteed (theory), measured, or extrapolated.
+- Effect sizes in user terms next to % of α (e.g. at the 50% target on Yambda rec, α = 0.45% of items, so
+  +10% of α is 0.009 extra disliked songs per 20-song list: one per about 110 lists; for the population mix,
+  α = 0.15%, one per about 330 lists).
+- Limitations led by external validity: stratified sample (with F37's table), warm items and existing users
+  only (drift is a lower bound), lists built from logged exposures, full feedback assumed (censoring), the
+  dislike-to-listen matching, KuaiRand-Harm's selection on future flags.
+
 ## 3. Schedule
 
 | Dates | Work |

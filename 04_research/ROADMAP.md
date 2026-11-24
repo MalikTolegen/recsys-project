@@ -26,6 +26,7 @@ and which recalibration method keeps it with the least loss in utility?
 | R11 | Model seeds, one canonical rebuild, intervals on every table | 1 | done (F33) | | `04_research/r11_seeds/` |
 | R12 | Pipeline mismatch (F4) on Yambda | 2 | done (F34-F35) | | `04_research/r12_mismatch_yambda/` |
 | R13 | Results against sample size (subsampled lists) | 3 | done (F36) | | `04_research/r13_sample_size/` |
+| R14 | Review checks: population weights, KuaiRand within-user AUC, block bootstrap, margin budget | 1 | done (F37-F40) | | `04_research/r14_review_checks/` |
 
 **Final phase (15-28 November).** R1-R8 are done. R9-R13 deepen the existing results before the final
 report; no new methods are added. Motivation, design, steps, schedule (experiment freeze on 23 November)
