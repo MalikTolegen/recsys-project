@@ -1,0 +1,18 @@
+\begin{table*}[t]
+  \caption{Tail promises (Yambda, 50\%, canonical seed). A list is bad at $m$ if it has more than $m$ flagged
+  items of 20; $\beta_m = (1-\rho)\times$ the unfiltered share of bad lists. Cells: share of lists bad at $m = 0$
+  $/\beta_0$ $\cdot$ bad at $m = 1$ $/\beta_1$ $\cdot$ mean risk$/\alpha$ $\cdot$ nDCG@20.}
+  \label{tab:tails}
+  \centering
+  \small
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    Promise & Yambda rec & Yambda organic \\
+    \midrule
+    Mean promise & 1.20\,$\cdot$\,0.65\,$\cdot$\,0.68\,$\cdot$\,0.685 & 0.79\,$\cdot$\,0.56\,$\cdot$\,0.64\,$\cdot$\,0.550 \\
+    Tail promise, $m = 0$ & 0.73\,$\cdot$\,0.35\,$\cdot$\,0.40\,$\cdot$\,0.592 & 0.76\,$\cdot$\,0.52\,$\cdot$\,0.62\,$\cdot$\,0.548 \\
+    Tail promise, $m = 1$ & 1.23\,$\cdot$\,0.67\,$\cdot$\,0.70\,$\cdot$\,0.689 & 0.97\,$\cdot$\,0.72\,$\cdot$\,0.81\,$\cdot$\,0.597 \\
+    Tail promise, $m = 2$ & 1.47\,$\cdot$\,0.92\,$\cdot$\,0.91\,$\cdot$\,0.717 & 0.89\,$\cdot$\,0.65\,$\cdot$\,0.74\,$\cdot$\,0.575 \\
+    \bottomrule
+  \end{tabular}
+\end{table*}

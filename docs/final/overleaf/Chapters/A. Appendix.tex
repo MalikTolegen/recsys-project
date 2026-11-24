@@ -1,0 +1,62 @@
+\section{Reproducibility}
+\label{app:repro}
+
+All results come from the repository \url{https://github.com/MalikTolegen/recsys-project}. The tables of Sec.~\ref{sec:results} are generated from the committed result files by \texttt{docs/final/make\_tables.py}; no number in them is typed by hand.
+
+\begin{table}[h]
+  \caption{Where each result is produced. Findings F1--F40 are listed with their evidence in \texttt{04\_research/FINDINGS.md}.}
+  \label{tab:repro}
+  \centering
+  \small
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    Result & Script / output \\
+    \midrule
+    Tab.~\ref{tab:audit}, Fig.~\ref{fig:mismatch} & \texttt{02\_replication\_detoni2025/}, \texttt{04\_research/r12\_mismatch\_yambda/}, \texttt{r14\_review\_checks/02} \\
+    Tab.~\ref{tab:age}, Fig.~\ref{fig:age} & \texttt{03\_temporal\_drift/09\_temporal\_validity.py}, \texttt{04\_research/r9\_model\_ageing/} \\
+    Tab.~\ref{tab:weekly}, Fig.~\ref{fig:riskutility} & \texttt{03\_temporal\_drift/10\_corrections.py} \\
+    Tab.~\ref{tab:margin} & \texttt{04\_research/r2\_conservativeness/} \\
+    Tab.~\ref{tab:recipe} & \texttt{04\_research/r10\_no\_refill/} \\
+    Tab.~\ref{tab:size}, Fig.~\ref{fig:size} & \texttt{04\_research/r13\_sample\_size/} \\
+    Tab.~\ref{tab:budget}, Tab.~\ref{tab:population} & \texttt{04\_research/r14\_review\_checks/} \\
+    Seed spreads & \texttt{04\_research/r11\_seeds/} \\
+    Tab.~\ref{tab:groups}, \ref{tab:tails}, \ref{tab:schedules} & \texttt{04\_research/r4\_group\_guarantees/}, \texttt{r5\_tail\_guarantees/}, \texttt{r8\_alarm/} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The data steps are deterministic: two full rebuilds give byte-identical training data. Retraining the canonical model (seed 2026) on the same machine reproduces its scores bit for bit. Unit tests for the CRC code are in \texttt{tests/}.
+
+\section{Additional results}
+\label{app:extra}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.85\textwidth]{media/fig_corrections.png}
+  \caption{Risk--utility trade-off of the recalibration methods under weekly redeployment (crc: plain CRC on the last window; tors\_w: inflation constants; lagged: learned inflation; recency: recency-weighted CRC; rrc: Rolling Risk Control). The shaded region breaks the mean promise.}
+  \label{fig:riskutility}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{media/fig_sample_size.png}
+  \caption{Against the number of calibration lists per week (Yambda rec, 50\%, 5 subsamples): parts of plain CRC's margin with the formula $B/(n+1)$ (dashed); nDCG@20 and share of served weeks above $\alpha$ per method; drift penalty at ages 1--12.}
+  \label{fig:size}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.75\textwidth]{media/fig_mismatch_yambda.png}
+  \caption{The released calibration construction rebuilt on random Yambda splits with our NCF scores. Hatched: reductions Replace cannot reach with any threshold, because re-shown ``safe'' items are flagged too.}
+  \label{fig:mismatch-yambda}
+\end{figure}
+
+\input{Chapters/tables/groups}
+\input{Chapters/tables/tails}
+\input{Chapters/tables/schedules}
+
+\paragraph{Correlated weeks.}
+Neighbouring calibration weeks are hardly correlated in their drift penalty (lag-1 autocorrelation $-0.3$ to $+0.2$ on Yambda rec), and a moving-block bootstrap with blocks of 4 or 8 weeks gives intervals close to the i.i.d. ones (Yambda rec, 12 weeks, 50\%: [$+7.1$, $+14.3$] against [$+6.1$, $+14.8$]). Every interval that excludes 0 in Tab.~\ref{tab:age} still does.
+
+\paragraph{The Replace strategy on Yambda.}
+Re-shown ``safe'' tracks are disliked at 0.45\% against 0.89\% for new candidates on Yambda rec, so a list made only of safe items keeps half the unfiltered risk: Replace can reach at most a 50\% reduction on rec and 27\% on organic, with any threshold. Our Yambda results therefore use Remove.

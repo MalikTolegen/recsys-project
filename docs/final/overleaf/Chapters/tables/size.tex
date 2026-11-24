@@ -1,0 +1,19 @@
+\begin{table}[t]
+  \caption{Calibration lists per week (Yambda rec, 50\%, mean over 5 subsamples). Margin parts in units of
+  $\alpha$; nDCG@20 under weekly redeployment (no refill: \% of weeks above $\alpha$).}
+  \label{tab:size}
+  \centering
+  \small
+  \setlength{\tabcolsep}{2.5pt}
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    Lists & Finite & Monot. & CRC & Recency & No refill & LTT \\
+    \midrule
+    250 & 0.89 & 0.02 & 0.325 & 0.587 & 0.385 (0\%) & 0.000 \\
+    500 & 0.44 & 0.15 & 0.584 & 0.649 & 0.651 (2\%) & 0.000 \\
+    1,000 & 0.22 & 0.23 & 0.651 & 0.674 & 0.706 (10\%) & 0.610 \\
+    1,900 & 0.12 & 0.26 & 0.672 & 0.683 & 0.719 (22\%) & 0.685 \\
+    2,396 (all) & 0.09 & 0.27 & 0.676 & 0.685 & 0.721 (24\%) & 0.695 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

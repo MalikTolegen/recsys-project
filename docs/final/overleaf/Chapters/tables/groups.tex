@@ -1,0 +1,18 @@
+\begin{table*}[t]
+  \caption{Per-group promises, Yambda rec, 50\% (canonical seed). Cells: mean risk$/\alpha$ $\cdot$ \% of weeks
+  above $\alpha$ within each reporting group (prefix flag rate: never 0\%, rare $\le 0.3\%$, regular
+  $\le 1\%$, heavy $> 1\%$).}
+  \label{tab:groups}
+  \centering
+  \small
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    Method & Never & Rare & Regular & Heavy & All & nDCG@20 \\
+    \midrule
+    One threshold (recency CRC) & 0.29\,$\cdot$\,0 & 0.33\,$\cdot$\,0 & 0.87\,$\cdot$\,16 & 1.21\,$\cdot$\,76 & 0.68\,$\cdot$\,0 & 0.685 \\
+    Own threshold per group & 0.29\,$\cdot$\,0 & 0.33\,$\cdot$\,0 & 0.60\,$\cdot$\,4 & 0.65\,$\cdot$\,4 & 0.47\,$\cdot$\,0 & 0.610 \\
+    Strictest group threshold for all & 0.28\,$\cdot$\,0 & 0.30\,$\cdot$\,0 & 0.54\,$\cdot$\,0 & 0.17\,$\cdot$\,0 & 0.33\,$\cdot$\,0 & 0.546 \\
+    Per-group oracle & 0.29\,$\cdot$\,0 & 0.33\,$\cdot$\,0 & 0.84\,$\cdot$\,0 & 0.96\,$\cdot$\,0 & 0.61\,$\cdot$\,0 & 0.669 \\
+    \bottomrule
+  \end{tabular}
+\end{table*}

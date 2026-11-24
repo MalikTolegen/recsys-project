@@ -1,0 +1,109 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Reproduction and audit of the reference method}
+\label{sec:res-audit}
+
+\begin{table}[t]
+  \caption{Audit of the released pipeline on random splits (no real shift). Cal./test: ratio of unfiltered calibration to test risk. Missed: targets whose mean test risk exceeds $\alpha$ (of 24; Replace on Yambda: of the targets any threshold can reach). Yambda uses our NCF scores, since the authors' are not released.}
+  \label{tab:audit}
+  \centering
+  \small
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    Setting, calibration & Cal./test & Remove & Replace \\
+    \midrule
+    KuaiRand, released & 0.89 & 0 & 9 \\
+    KuaiRand, built as served & 1.07 & 0 & 1 \\
+    Yambda rec, released & 1.32 & 0 & 4 of $\sim$7 \\
+    Yambda rec, released, $w = 1.2$ & 1.32 & 0 & 4 of $\sim$7 \\
+    Yambda rec, built as served & 1.09 & 0 & 0 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{media/fig_mismatch.png}
+  \caption{Realized against desired reduction on the authors' random KuaiRand splits. With calibration built as in the released code (blue), Replace falls short of mid-range targets (shaded); built like serving and monotonized (orange), every target except $\alpha = 0$ is met.}
+  \label{fig:mismatch}
+\end{figure}
+
+Rerunning the authors' code for LightGCL with Remove reproduces all 250 released points (10 splits $\times$ 25 targets) exactly. Two problems appear. First, the published risk curves are min--max rescaled per run: on raw risk, Replace with LightGCL misses 9 of 24 targets on average (worst gap 4.3 percentage points) and GFormer 7, of which the plots show 8 and 3. Second, the released code builds calibration lists differently from served lists: they are ranked by the harm score instead of the recommender, and replacement items count as unflagged only during calibration. On KuaiRand, calibration therefore sees 0.89 times the test risk on a random split where no real shift exists. Built like serving, the ratio is 1.07 and Replace misses only the $\alpha = 0$ target, which CRC cannot certify because $B/(n+1) > 0$ (Tab.~\ref{tab:audit}, Fig.~\ref{fig:mismatch}). The released nDCG formula is also misaligned (the correct value differs by $-0.061$ to $+0.173$ per point).
+
+The journal code used for Yambda builds calibration lists the same way and multiplies the risk by $w$. Rebuilding its construction on Yambda with our scores reverses the first effect: calibration lists ranked by the harm score are \emph{riskier} than served lists (1.32$\times$), so Remove misses nothing. The direction is predicted by how well the harm score ranks items \emph{within} a user. The authors' KuaiRand score is weak overall (AUC 0.586) but almost all of its skill is within users (0.572, against 0.521 for the ranker), so a user's top 20 by harm score is safer than by the ranker (0.18\% against 0.23\% flagged). Our Yambda score is the opposite: strong across users (0.866) but near random within a user (0.518, against 0.544 for the ranker), so its top 20 is close to a random 20 of the user's candidates. The second effect does not depend on the model: counting replacements as unflagged makes Replace miss reachable targets on Yambda by up to 12.6 points (16 on organic), and $w = 1.2$ removes none of these misses. Built like serving with monotonized CRC, no reachable target is missed on either dataset. All our experiments build calibration lists exactly like served lists.
+
+\subsection{A threshold's validity erodes with its age}
+\label{sec:res-age}
+
+\input{Chapters/tables/age}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{media/fig_model_ageing.png}
+  \caption{Left, centre: drift penalty $\Delta(h)$ (Eq.~\ref{eq:penalty}) at 50\% reduction for the frozen harm model and for a model that never ages, 95\% bootstrap bands. Right: weekly flag AUC of the harm model in production for the frozen, never-ageing and 4-weekly retrained models.}
+  \label{fig:age}
+\end{figure*}
+
+On Yambda the drift penalty grows steadily with age (Tab.~\ref{tab:age}, Fig.~\ref{fig:age}). A one-week-old threshold matches a fresh one ($+0.4$ to $+0.9\%$ of $\alpha$ on rec, all intervals include 0). A twelve-week-old one adds $+7.9$, $+10.5$ and $+15.7\%$ of $\alpha$ at 25, 50 and 75\% reduction, and organic traffic behaves the same way ($+16.1\%$ at 50\%). Across five model seeds the 12-week penalty at 50\% is $+9.4 \pm 0.9\%$. The mean promise still holds: on Yambda rec at 50\%, the realized risk of a threshold rises from $0.65\alpha$ at one week to $0.73\alpha$ at twelve. On KuaiRand, old thresholds instead become stricter (penalty $-17.2\%$ [$-22.4$, $-12.1$] at $h = 4$ windows).
+
+\paragraph{Model ageing is only part of the cause.}
+Over the same period the frozen harm model's weekly AUC falls from 0.898 to 0.816. To test whether this ageing causes the penalty, we train a harm model that never ages: cross-fitted on a random pair-level split of all 43 weeks, as the KuaiRand model was, so that every evaluated pair is scored out of sample by a model that has seen half of the same week. Its AUC stays at 0.90--0.92. Its 12-week penalty is smaller, $+5.7$, $+6.9$ and $+7.1\%$ of $\alpha$ on rec, but clearly above zero; this holds in all 15 seed--target pairs. Model ageing thus accounts for about a fifth of the penalty at 25\% and about half at 75\%. The rest is drift in what the filter lets through, not in overall harm or user mix: the unfiltered harm rate on rec is flat (0.92\% to 0.88\%), heavy dislikers stay 24--25\% of lists, yet one threshold kept fixed from weeks 13--17 rises from $0.67\alpha$ to $0.80\alpha$ with the never-ageing model ($0.65\alpha$ to $0.95\alpha$ with the frozen one). KuaiRand's missing penalty is therefore not explained by its fresh model alone.
+
+\subsection{Weekly recalibration}
+\label{sec:res-weekly}
+
+\input{Chapters/tables/weekly}
+
+\paragraph{No inflation is needed.}
+Every CRC variant keeps the mean promise under weekly redeployment (Tab.~\ref{tab:weekly}). The papers' $w = 2$ keeps risk near $0.3\alpha$, safety the promise does not ask for, at a cost of 0.11--0.13 nDCG. A learned inflation stays near 1 ($\hat w = 1.02$--$1.10$ at 25--50\%).
+
+\paragraph{Recency weighting gives the best utility among guaranteed methods.}
+Recency-weighted CRC improves nDCG over plain CRC on every dataset and target; the gain is largest where data are scarce ($+0.058$ on organic, $+0.049$ on KuaiRand, $+0.009$ on Yambda rec at 50\%). Pooling more weeks with flatter weights trades validity for utility, as the non-exchangeable bound predicts: with flat weights over all past weeks, 16\% of Yambda rec weeks exceed $\alpha$ at 75\%. A data-driven window~\citep{han2024drift} detects drift in at most 8\% of weeks and behaves like pooling everything.
+
+\paragraph{Online control keeps only the long-run average.}
+Rolling Risk Control exceeds $\alpha$ in 20\% of Yambda rec weeks at 50\% ($28 \pm 7\%$ over seeds) and 85\% of KuaiRand windows, and on Yambda rec it has lower nDCG than plain CRC at higher risk. Even plain CRC misses 8\% of organic weeks: CRC bounds the mean over calibration draws, not every week.
+
+\paragraph{Retraining buys utility, recalibration keeps validity.}
+Retraining the harm model every four weeks (on all earlier weeks, never on the calibration or served week) does not change validity under weekly recalibration (mean risk $0.63$--$0.67\alpha$, 0\% of rec weeks above $\alpha$) but raises nDCG from 0.676 to 0.703 at 50\% and from 0.527 to 0.593 at 75\%, close to the never-ageing model (0.708, 0.616), and in every seed. This is a larger gain than recency weighting gives.
+
+\paragraph{Per-week guarantees and recalibration schedules.}
+Learn-then-Test on the raw loss ($\delta = 0.1$) gives 0.74$\alpha$, no week above $\alpha$ and nDCG 0.695 on Yambda rec at 50\%, more than plain CRC, but it needs at least $\log(1/\delta)/\alpha$ lists (about 510 here, 1{,}800 on KuaiRand) and serves nearly empty lists on organic and KuaiRand. Recalibrating recency CRC every four weeks is as safe as every week; never recalibrating breaks the promise in 20\% of weeks at 75\% ($29 \pm 6\%$ over seeds), all from week 33 on. Drift alarms based on the harm rate or on anytime-valid risk monitoring do not beat a fixed schedule, because the drift that matters is far below the noise of one week (Tab.~\ref{tab:schedules} in the appendix).
+
+\subsection{Where CRC's margin goes, and how drift spends it}
+\label{sec:res-margin}
+
+\input{Chapters/tables/margin}
+
+\paragraph{The margin is monotonization and the finite-sample term.}
+Plain CRC lands at $0.52$--$0.64\alpha$, while the oracle reaches $0.98\alpha$ with more utility. On Yambda rec, three quarters of the margin is per-list monotonization (Tab.~\ref{tab:margin}): only 4.9\% of lists have a non-monotone loss curve, but harm is so rare that these lists raise the monotonized mean risk by about half. On organic and KuaiRand, the finite-sample term $B/(n+1)$ dominates because $\alpha$ is tiny next to $B = 1$. The threshold grid costs 1--2\% of $\alpha$, and the shift between calibration and served week is small.
+
+\input{Chapters/tables/recipe}
+
+\paragraph{A filter without refill recovers the margin.}
+Under the no-refill rule, the loss is monotone, and plain CRC moves from $0.64\alpha$ to $0.90\alpha$ on Yambda rec with nDCG 0.721 instead of 0.676 (organic: 0.553 against 0.492; KuaiRand: 0.416 against 0.312; Tab.~\ref{tab:recipe}). This matches monotonizing the mean risk instead of each list (0.718), which has only an asymptotic guarantee, while no refill keeps CRC's finite-sample guarantee. The rule costs nothing at the best threshold: the oracle is as good or better without refill (0.729 against 0.726; 0.532 against 0.457 on KuaiRand). But once the margin is gone, CRC's mean-only promise shows in single weeks: no-refill CRC is above $\alpha$ in 24\% of Yambda rec weeks. The 0\% of weeks above $\alpha$ under refill came from wasted margin, not from a per-week guarantee.
+
+\input{Chapters/tables/size}
+
+\paragraph{With more lists the cushion vanishes, monotonization does not.}
+Subsampling each calibration week to $n$ lists (Tab.~\ref{tab:size}, Fig.~\ref{fig:size} in the appendix) shows that the finite-sample part follows $B/(n+1)$ exactly, from $0.89\alpha$ at 250 lists to $0.09\alpha$ at full size, and would be $0.002\alpha$ at $10^5$ lists. Per-list monotonization grows instead, from $0.02\alpha$ to $0.27\alpha$: with few lists, the cushion already forces a threshold that empties most lists. Recency weighting's gain shrinks with $n$ ($+0.26$ to $+0.01$ nDCG), Learn-then-Test certifies nothing below its floor and beats plain CRC from about 1{,}900 lists, and the 12-week drift penalty grows with $n$ ($+0.4$ to $+10.5\%$ of $\alpha$).
+
+\paragraph{Drift spends the margin.}
+\label{sec:res-budget}
+\input{Chapters/tables/budget}
+The budget model~\eqref{eq:budget} links these results. We measure the initial margin $m_0$ on the first four served weeks of a threshold that is never recalibrated, and the drift rate $d$ from the separate paired design of Sec.~\ref{sec:res-age}, and predict when the threshold's mean risk reaches $\alpha$ (Tab.~\ref{tab:budget}). On Yambda rec it predicts no crossing within the 25 served weeks at 25\% and 50\% (none observed), and 15--26 weeks at 75\%, against 17--22 weeks for a line fitted to the served risk; where both cross within 60 weeks, the orders agree (Spearman 0.94, 11 cases). The prediction is slightly late because a full-size threshold drifts about 1.5 times faster than the half-size measurement, as the dependence on $n$ above implies. Single weeks break earlier (after 6--16 weeks) because weekly risk fluctuates by about $0.1\alpha$. On organic the drift rate is too small and noisy for the model to say much.
+
+\subsection{Robustness: seeds and the real user mix}
+\label{sec:res-robust}
+
+\input{Chapters/tables/population}
+
+\paragraph{Seeds.}
+Every conclusion holds in all five model seeds. On Yambda rec, nDCG varies by at most 0.006 (sd) across seeds for CRC methods, the 12-week drift penalty by 0.9--1.6 points of $\alpha$ and the margin parts by at most $0.02\alpha$. Organic varies more (nDCG sd 0.013--0.02), and the canonical model has the best validation AUC of the five, so its organic utility is 0.01--0.02 above the seed mean. Shares of weeks above $\alpha$ are the least stable numbers and move by up to 7--9 points.
+
+\paragraph{The real user mix.}
+All numbers so far describe the stratified sample, in which a quarter of users are heavy dislikers. Reweighting every list by its group's population share (weights fixed in advance, as in weighted conformal methods with known weights~\citep{tibshirani2019covariate}) keeps the direction of every conclusion but makes each one harder (Tab.~\ref{tab:population}). Harm is three times rarer ($\alpha = 0.0015$ at 50\%), the finite-sample part of the margin triples, the gap to the oracle doubles, the 12-week drift penalty is larger at 25--50\%, and weeks above $\alpha$ appear even for recency CRC (16\%). On organic, the population $\alpha$ at 50\% is below CRC's finite-sample term and plain CRC removes almost everything.
+
+\paragraph{Groups and tails.}
+The mean promise hides users. Under one recency-CRC threshold, heavy dislikers get $1.21\alpha$ and are above $\alpha$ in 76\% of weeks; a threshold per group fixes this at a cost of 0.075 nDCG, but needs enough lists per group (Appendix, Tab.~\ref{tab:groups}). Part of this is the harm model: since it mostly separates users, one global threshold acts like a per-user dial. Tail promises (``at most a share $\beta$ of lists have more than $m$ flagged items'') avoid the per-group data problem; the mean promise leaves $1.20\beta$ of lists with any flagged item (Tab.~\ref{tab:tails}).

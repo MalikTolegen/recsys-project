@@ -1,0 +1,23 @@
+\begin{table*}[t]
+  \caption{Weekly redeployment (Remove). Cells: mean realized risk$/\alpha$ $\cdot$ \% of served windows above
+  $\alpha$ $\cdot$ nDCG@20, with the standard deviation of nDCG over five model seeds as a subscript (Yambda;
+  KuaiRand uses fixed scores). Yambda: 25 served weeks; KuaiRand: 6 windows $\times$ 10 splits.}
+  \label{tab:weekly}
+  \centering
+  \small
+  \setlength{\tabcolsep}{4.5pt}
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    Method & Yambda rec, 50\% & Yambda rec, 75\% & Yambda organic, 50\% & KuaiRand, 50\% \\
+    \midrule
+    CRC, last week & 0.64\,$\cdot$\,0\,$\cdot$\,0.676$_{\pm.006}$ & 0.60\,$\cdot$\,0\,$\cdot$\,0.527$_{\pm.014}$ & 0.52\,$\cdot$\,8\,$\cdot$\,0.492$_{\pm.016}$ & 0.57\,$\cdot$\,2\,$\cdot$\,0.312 \\
+    Inflated CRC, $w = 1.2$ & 0.53\,$\cdot$\,0\,$\cdot$\,0.646$_{\pm.008}$ & 0.51\,$\cdot$\,0\,$\cdot$\,0.491$_{\pm.013}$ & 0.45\,$\cdot$\,4\,$\cdot$\,0.452$_{\pm.016}$ & 0.48\,$\cdot$\,0\,$\cdot$\,0.279 \\
+    Inflated CRC, $w = 2$ & 0.33\,$\cdot$\,0\,$\cdot$\,0.550$_{\pm.012}$ & 0.33\,$\cdot$\,0\,$\cdot$\,0.394$_{\pm.014}$ & 0.28\,$\cdot$\,0\,$\cdot$\,0.364$_{\pm.014}$ & 0.29\,$\cdot$\,0\,$\cdot$\,0.201 \\
+    Learned inflation & 0.63\,$\cdot$\,0\,$\cdot$\,0.671$_{\pm.006}$ & 0.58\,$\cdot$\,0\,$\cdot$\,0.518$_{\pm.015}$ & 0.48\,$\cdot$\,8\,$\cdot$\,0.473$_{\pm.017}$ & 0.53\,$\cdot$\,3\,$\cdot$\,0.299 \\
+    Recency-weighted CRC & 0.68\,$\cdot$\,0\,$\cdot$\,0.685$_{\pm.005}$ & 0.67\,$\cdot$\,0\,$\cdot$\,0.553$_{\pm.013}$ & 0.64\,$\cdot$\,8\,$\cdot$\,0.550$_{\pm.013}$ & 0.70\,$\cdot$\,2\,$\cdot$\,0.361 \\
+    Rolling Risk Control & 0.91\,$\cdot$\,20\,$\cdot$\,0.602$_{\pm.009}$ & 1.00\,$\cdot$\,44\,$\cdot$\,0.593$_{\pm.017}$ & 0.92\,$\cdot$\,24\,$\cdot$\,0.585$_{\pm.013}$ & 1.13\,$\cdot$\,85\,$\cdot$\,0.474 \\
+    \midrule
+    Oracle (served labels) & 0.98\,$\cdot$\,0\,$\cdot$\,0.726$_{\pm.001}$ & 0.99\,$\cdot$\,0\,$\cdot$\,0.629$_{\pm.005}$ & 0.97\,$\cdot$\,0\,$\cdot$\,0.633$_{\pm.008}$ & 0.98\,$\cdot$\,0\,$\cdot$\,0.457 \\
+    \bottomrule
+  \end{tabular}
+\end{table*}

@@ -1,0 +1,23 @@
+\begin{table*}[t]
+  \caption{Drift penalty $\Delta(h)$ (Eq.~\ref{eq:penalty}) in \% of $\alpha$ with 95\% bootstrap intervals, for
+  the frozen harm model (A, trained on weeks 0--12) and a model that never ages (B, cross-fitted on a random
+  split of all weeks). Same lists, ranker and pipeline; only the harm model differs.}
+  \label{tab:age}
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}llcccc@{}}
+    \toprule
+    & & \multicolumn{2}{c}{A: frozen after week 12} & \multicolumn{2}{c}{B: never ages} \\
+    \cmidrule(lr){3-4}\cmidrule(lr){5-6}
+    Yambda & Target & $h = 1$ & $h = 12$ & $h = 1$ & $h = 12$ \\
+    \midrule
+    rec & 25\% & +0.9 [-1.2, 3.0] & +7.9 [5.0, 10.5] & +0.6 [-1.4, 2.7] & +5.7 [3.3, 7.9] \\
+    rec & 50\% & +0.6 [-1.5, 2.7] & +10.5 [6.3, 14.5] & +0.2 [-1.8, 2.3] & +6.9 [4.3, 9.6] \\
+    rec & 75\% & +0.4 [-3.3, 4.2] & +15.7 [8.5, 22.7] & +0.1 [-3.3, 3.8] & +7.1 [1.9, 12.4] \\
+    organic & 25\% & +1.1 [-4.8, 7.5] & +10.1 [4.2, 16.5] & +1.5 [-3.9, 7.3] & +4.0 [-2.4, 10.7] \\
+    organic & 50\% & +2.4 [-2.1, 7.3] & +16.1 [9.0, 23.6] & +0.8 [-2.4, 4.3] & +11.1 [5.2, 17.5] \\
+    organic & 75\% & +0.2 [0.0, 0.6] & +2.5 [0.0, 5.4] & +0.5 [0.0, 1.3] & +1.9 [0.0, 5.0] \\
+    \bottomrule
+  \end{tabular}
+\end{table*}

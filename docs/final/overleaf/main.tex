@@ -1,0 +1,52 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage{graphicx}
+
+\input{Preamble}
+\input{Settings}
+
+\begin{document}
+\twocolumn[
+  \hrule height 1pt
+  \vskip 0.2in
+  \begin{center}
+    {\Large\bfseries Does ``Provably Safe'' Recommendation Survive Time?\\
+     Conformal Risk Control under Temporal Drift\par}
+  \end{center}
+  \vskip 0.1in
+  \hrule height 1pt
+  \vskip 0.2in
+  \begin{center}\bfseries
+    \mbox{Lourenco Zigue}\quad
+    \mbox{Metin Mert Tuta\c{s}}\quad
+    \mbox{Clara Arroyo Estevez}\quad
+    \mbox{Malik Tolegen}\quad
+    \mbox{Hsing Yi Teng}
+  \end{center}
+  \vskip 0.05in
+  \begin{center}
+    {\small KAIST, Daejeon, Republic of Korea \quad $\cdot$ \quad Final report, DS.50035 Recommender System and Graph Machine Learning, Fall 2026\par}
+  \end{center}
+  \vskip 0.2in
+]
+
+\pagenumbering{arabic}
+
+\input{Chapters/0. Abstract}
+\input{Chapters/1. Introduction}
+\input{Chapters/2. Related work}
+\input{Chapters/3. Method}
+\input{Chapters/4. Experimental setup}
+\input{Chapters/5. Results}
+\input{Chapters/6. Discussion}
+\input{Chapters/7. Conclusion}
+\input{Chapters/8. Members contribution}
+
+\bibliographystyle{plainnat}
+\bibliography{bib}
+
+\newpage
+\appendix
+\onecolumn
+\input{Chapters/A. Appendix}
+
+\end{document}
