@@ -47,9 +47,44 @@ times rarer and recency-weighted CRC is above α in 16% of weeks instead of none
 [`report_tables.md`](04_research/r11_seeds/outputs/report_tables.md), and all numbered findings in
 [`FINDINGS.md`](04_research/FINDINGS.md).
 
+## Quick reproduction (about 1 minute, no dataset download)
+
+[`reproduce/`](reproduce/) holds the per-list results of our models on Yambda (77,648 lists, 11.5 MB). The script
+below calibrates every threshold again, week by week, with the same code as the full pipeline, and compares
+the results with the numbers in the report.
+
+```bash
+git clone https://github.com/MalikTolegen/recsys-project.git
+cd recsys-project
+pip install numpy pandas
+python reproduce/reproduce.py
+```
+
+Expected output (recomputed value, then the value in the report in brackets):
+
+```
+Method                              Risk / alpha    Weeks above %   nDCG@20
+CRC on the last week                0.64 (0.64)     0 (0)           0.676 (0.676)
+Recency-weighted CRC, last 4 weeks  0.68 (0.68)     0 (0)           0.685 (0.685)
+CRC with inflation w = 2            0.33 (0.33)     0 (0)           0.550 (0.550)
+Rolling Risk Control                0.91 (0.91)     20 (20)         0.602 (0.602)
+CRC without refill                  0.90 (0.90)     24 (24)         0.721 (0.721)
+Oracle                              0.98 (0.98)     0 (0)           0.726 (0.726)
+
+Drift penalty of a 12-week-old threshold, % of alpha
+25% reduction                       7.9 (7.9)
+50% reduction                       10.5 (10.5)
+75% reduction                       15.7 (15.7)
+
+21 of 21 numbers match the report.
+```
+
+This check starts from saved model outputs. To rebuild those from the raw data, follow the sections below.
+
 ## Repository structure
 
 ```
+├── reproduce/                   quick check of the headline results
 ├── 01_data/                     download the datasets and the original authors' code, data analysis
 ├── 02_replication_detoni2025/   rerun and audit of De Toni et al. (RecSys 2025) on KuaiRand
 ├── 03_temporal_drift/           models, temporal validity of thresholds, recalibration methods
@@ -89,13 +124,20 @@ python 01_data/03_get_authors_repos.py
 python 01_data/04_build_kuairand_harm_splits.py
 ```
 
-## Reproducing the results
+## Reproducing everything from the raw data
 
 Run the main pipeline first (about 1 hour). It builds the weekly windows, trains the models and evaluates
 every recalibration method. The other experiments reuse its output.
 
 ```bash
 bash 03_temporal_drift/run_all.sh
+```
+
+The audit of the reference method on KuaiRand does not need Yambda. After `03_get_authors_repos.py` and
+`04_build_kuairand_harm_splits.py` it takes about 4 minutes:
+
+```bash
+python 02_replication_detoni2025/04_pipeline_mismatch.py
 ```
 
 | Result in the report | Code |

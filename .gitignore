@@ -5,6 +5,7 @@ external/
 # Large or regenerable stage artefacts
 02_replication_detoni2025/outputs/logs/
 *.npz
+!reproduce/yambda_rec_curves.npz
 *.parquet
 *.pickle
 

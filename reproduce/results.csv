@@ -1,0 +1,22 @@
+result,metric,recomputed,report,match
+CRC on the last week,risk / alpha,0.644488,0.640000,True
+CRC on the last week,"weeks above alpha, %",0.000000,0.000000,True
+CRC on the last week,nDCG@20,0.675685,0.676000,True
+"Recency-weighted CRC, last 4 weeks",risk / alpha,0.679443,0.680000,True
+"Recency-weighted CRC, last 4 weeks","weeks above alpha, %",0.000000,0.000000,True
+"Recency-weighted CRC, last 4 weeks",nDCG@20,0.684558,0.685000,True
+CRC with inflation w = 2,risk / alpha,0.332012,0.330000,True
+CRC with inflation w = 2,"weeks above alpha, %",0.000000,0.000000,True
+CRC with inflation w = 2,nDCG@20,0.550027,0.550000,True
+Rolling Risk Control,risk / alpha,0.913272,0.910000,True
+Rolling Risk Control,"weeks above alpha, %",20.000000,20.000000,True
+Rolling Risk Control,nDCG@20,0.601513,0.602000,True
+CRC without refill,risk / alpha,0.904995,0.900000,True
+CRC without refill,"weeks above alpha, %",24.000000,24.000000,True
+CRC without refill,nDCG@20,0.721223,0.721000,True
+Oracle,risk / alpha,0.981834,0.980000,True
+Oracle,"weeks above alpha, %",0.000000,0.000000,True
+Oracle,nDCG@20,0.726243,0.726000,True
+"drift penalty, 25% reduction",% of alpha,7.921430,7.900000,True
+"drift penalty, 50% reduction",% of alpha,10.523563,10.500000,True
+"drift penalty, 75% reduction",% of alpha,15.660192,15.700000,True
