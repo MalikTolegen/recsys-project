@@ -3,6 +3,8 @@
 The model classes are imported unchanged from external/risk-controlling-recommender-systems;
 only device handling is adapted so they run on a CPU-only torch build (the released
 train_func calls `.cuda(...)` on every batch).
+
+License: GPL-3.0, as the released code (github.com/geektoni/risk-controlling-recommender-systems).
 """
 import sys
 

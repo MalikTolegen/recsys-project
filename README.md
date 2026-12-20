@@ -135,3 +135,9 @@ compare results from the same build.
 This project builds on the code and precomputed scores released by De Toni et al. and on the Yambda and
 KuaiRand datasets. Please cite the original papers when you use them; they are listed in
 [`docs/references.md`](docs/references.md).
+
+## License
+
+Our code is released under the [MIT License](LICENSE), except [`src/tcrc/models.py`](src/tcrc/models.py), which
+adapts code by De Toni et al. and stays under their GPL-3.0 license. Their repositories (downloaded to
+`external/`) and the datasets keep their own licenses.
