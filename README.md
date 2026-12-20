@@ -1,6 +1,6 @@
 # Does "Provably Safe" Recommendation Survive Time? Conformal Risk Control under Temporal Drift
 
-Lourenco Zigue, Metin Mert Tutaş, Clara Arroyo Estevez, Malik Tolegen, Hsing Yi Teng (KAIST)
+Malik Tolegen, Lourenco Zigue, Metin Mert Tutaş, Clara Arroyo Estevez, Hsing Yi Teng (KAIST)
 
 Code and results for the final report of Team 7, DS.50035 Recommender System and Graph Machine Learning,
 Fall 2026.
@@ -166,7 +166,7 @@ compare results from the same build.
 ```bibtex
 @misc{team7_2026_temporalcrc,
   title  = {Does "Provably Safe" Recommendation Survive Time? Conformal Risk Control under Temporal Drift},
-  author = {Zigue, Lourenco and Tuta{\c{s}}, Metin Mert and Arroyo Estevez, Clara and Tolegen, Malik and Teng, Hsing Yi},
+  author = {Tolegen, Malik and Zigue, Lourenco and Tuta{\c{s}}, Metin Mert and Arroyo Estevez, Clara and Teng, Hsing Yi},
   year   = {2026},
   note   = {Final report, DS.50035 Recommender System and Graph Machine Learning, KAIST}
 }
