@@ -8,7 +8,7 @@ external/
 *.parquet
 *.pickle
 
-# Papers (copyrighted PDFs): keep locally, link in docs/references.md
+# Papers (copyrighted PDFs, not redistributed)
 docs/papers/
 
 # Python / environments
@@ -18,6 +18,7 @@ __pycache__/
 *.py[cod]
 *.egg-info/
 .pytest_cache/
+.benchmarks/
 .ipynb_checkpoints/
 
 # LaTeX build files

@@ -1,12 +1,9 @@
 # R9: is the ageing harm model the cause of the drift penalty?
 
 **Question.** On Yambda a threshold's drift penalty grows with its age (F5) while the frozen harm model
-loses accuracy (AUC 0.898 to 0.816). The progress report and slides called the ageing model "the likely
-cause", based only on KuaiRand, whose model was trained on a random split and shows no penalty. KuaiRand
+loses accuracy (AUC 0.898 to 0.816). KuaiRand, whose model was trained on a random split, shows no
+penalty, which suggests that the ageing model is the cause. But KuaiRand
 differs from Yambda in many other ways, so this run changes one thing on the same data: the harm model.
-
-**Status.** Done 2026-11-17: F29-F30 in `FINDINGS.md`. **It revises the explanation in F5**: the ageing
-model is a partial cause, not the cause.
 
 ## Run
 
@@ -67,7 +64,7 @@ At one week both arms are near 0 (rec: +0.1 to +0.9%).
   share of heavy dislikers among lists is constant (24-25%). Yet one threshold calibrated on weeks 13-17
   and kept fixed goes from 0.67α to 0.80α in weeks 38-42 even with B's model (A: 0.65α to 0.95α). Within
   the same age, the shift in unfiltered harm rate between calibration and served week still predicts B's
-  penalty (mean Spearman 0.44; A: 0.34), as in F15.
+  penalty (mean Spearman 0.44; A: 0.34).
 - **The KuaiRand contrast did not isolate the model.** KuaiRand's absence of penalty is not explained by
   its fresh model alone; its data simply drift differently over one month.
 

@@ -77,13 +77,4 @@ the per-list rule.
 3. **The 0% of weeks above α in F7 was a side effect of the wasted margin, not a property of CRC.** CRC
    promises risk ≤ α on average over calibration draws. Once the margin is spent, that promise shows: one
    week in six is above α on Yambda-rec, one in three with recency pooling. A per-week promise needs a
-   high-probability method (R6), which moves R6 up the roadmap.
-
-## Open
-
-- A monotone-by-construction serving rule, for example filtering without backfill, would keep the
-  finite-sample guarantee without the monotonization cost, at some utility cost from shorter lists. That
-  needs new curves from `03_temporal_drift/08`.
-- Read the two 2026 papers on CRC with non-monotone losses ([2602.20151](https://arxiv.org/abs/2602.20151),
-  stability-based; [2604.01502](https://arxiv.org/abs/2604.01502), finite-grid). They may give the aggregate
-  rule a finite-sample bound. A √(log m / n)-type excess is useless here, since it is larger than α itself.
+   high-probability method (R6).

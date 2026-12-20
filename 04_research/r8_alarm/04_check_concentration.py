@@ -1,4 +1,4 @@
-"""R8 check: is harm concentrated in a few lists (users)? That is why the risk alarm is slow (LOG 2026-11-04).
+"""R8 check: is harm concentrated in a few lists (users)? That is why the risk alarm is slow.
 
 For every dataset, over the served evaluation windows, on the unfiltered lists (threshold index 0):
   harm_rate        mean list loss (share of flagged items)

@@ -65,7 +65,7 @@ penalty is realized risk above a same-time, equal-size reference, in % of α (95
 | 75% reduction | +0.4% [-3.3, 4.2] | **+15.7%** [8.5, 22.7] | 83% |
 
 - **Yambda organic** behaves the same way (+16.1% [9.0, 23.6] at 12 weeks, 50% reduction).
-- **KuaiRand** shows no penalty, because its model was trained on a random split.
+- **KuaiRand** goes the other way: old thresholds become stricter (-17.2% [-22.4, -12.1] after four windows, 50% reduction). Its model never ages, but that alone does not explain the sign (`04_research/r9_model_ageing/`).
 - **The average promise still holds:** realized risk stays 26-40% below α, because CRC is conservative. The penalty eats into that safety margin rather than breaking the promise on average.
 
 **Recalibrating every week** (`corrections_summary.csv`, `fig_corrections.png`), 50% reduction. Each cell

@@ -1,4 +1,4 @@
-# Open issue: Replace cannot reach 50% and 75% reductions on Yambda
+# Replace cannot reach 50% and 75% reductions on Yambda
 
 **Question.** In `03_temporal_drift/outputs/corrections_summary.csv`, Replace on Yambda misses the 50%
 and 75% targets for every method, even the oracle (realized risk 1.0-3.2α). Why?

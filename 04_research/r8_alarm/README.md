@@ -2,12 +2,7 @@
 
 **Question.** Weekly recency-weighted CRC keeps the promise with the best utility (F7), but it
 recalibrates every week. Can a drift alarm decide *when* to recalibrate, with fewer recalibrations and
-no loss in validity or utility? This is the "adaptive method that corrects for measured drift" of the
-proposal. F15 says the harm-rate shift predicts the drift penalty, so it is the natural signal.
-
-**Status.** First real run on 2026-11-04 (see LOG): the first risk alarm never fired, so it was
-replaced by a week-level change detector and a matched-risk reference was added. Second run done the
-same day: F18-F20 in `FINDINGS.md`, report text below.
+no loss in validity or utility?
 
 ## Run
 
@@ -44,24 +39,7 @@ a recalibration), `mean_age` (weeks since the threshold in use was calibrated) a
 minus the weekly curve's nDCG at the same mean risk; above 0 means better lists than weekly
 recalibration at equal risk, about 0 means the schedule only spent margin).
 
-## What to look for
-
-1. **Does any alarm match `weekly_recency`** (mean risk / α, share of weeks above α, nDCG) with a much lower
-   `recal_rate`? If yes, that is the result: recalibration can be event-driven.
-2. **Alarm vs fixed schedule at the same budget.** If `every_m4` does as well as an alarm with a similar
-   `recal_rate`, the alarm adds nothing beyond "recalibrate sometimes".
-3. **`frozen`** gives the cost of never recalibrating; F5 suggests it stays below α on average but loses
-   margin over time.
-4. **Harm vs risk alarm.** The harm alarm needs no threshold and is cheap; the risk alarm targets the promise
-   itself and has a false-alarm guarantee.
-
-## Open
-
-- Recalibrating only on alarm means fewer, older thresholds, so validity rests on the alarm. A formal
-  per-deployment statement (alarm + CRC) is not worked out yet.
-- In a real deployment the risk alarm only sees flags on served items (censoring, see the proposal).
-
-## Results (`outputs/`, run of 2026-11-04)
+## Results (`outputs/`)
 
 50% reduction; each cell is mean realized risk / α · weeks above α · nDCG@20 · weeks recalibrated.
 
@@ -74,45 +52,8 @@ recalibration at equal risk, about 0 means the schedule only spent margin).
 | never (frozen) | 0.75 · 0% · 0.701 · 0% | 0.65 · 4% · 0.547 · 0% | 0.63 · 0% · 0.335 · 0% |
 
 At 50% no schedule breaks the promise on Yambda rec, so the risk alarm correctly stays quiet. The one
-setting where waiting breaks it is Yambda rec at 75% (frozen above α in 32% of weeks; every 4 weeks 0%;
+setting where waiting breaks it is Yambda rec at 75% (frozen above α in 32% of weeks here, 20% on the main build used in the report; every 4 weeks 0%;
 risk alarm k = 0.8 16%, firing at the end of week 38). See `fig_alarm_timeline.png`.
-
-## Text for the report (draft)
-
-**When should the filter be recalibrated?** Weekly recalibration keeps the promise, but it changes the
-filter every week. We asked whether it is enough to recalibrate only when an alarm signals that something
-has changed. We compared recalibrating every week, every 2 or 4 weeks, never, and on two alarms: one that
-watches the unfiltered dislike rate and one that watches the harm the filter actually lets through. The
-second is an e-detector [Shin et al.], a sequential test that raises a false alarm with probability at
-most 0.1 over the whole evaluation period. Every recalibration uses the same recency weighted CRC, so the
-methods differ only in their timing.
-
-**Timing does not change the trade-off.** Plotted as list quality against realized risk, every schedule
-falls on the curve traced by weekly recalibration (nDCG within 0.013 of it at the same risk). A schedule
-that keeps better lists only does so by letting more harm through. Never recalibrating, for example,
-raises nDCG on Yambda rec from 0.687 to 0.701 at 50% reduction, but its risk climbs from 0.64α to 0.99α
-over 25 weeks.
-
-**A monthly schedule is enough.** Recalibrating every 4 weeks gave the same share of weeks above α as
-every week on both datasets and all three targets, with a quarter of the recalibrations. CRC's safety
-margin (realized risk at 0.65 to 0.75α) absorbs about a month of drift. Never recalibrating broke the
-promise in only one setting, Yambda rec at 75% reduction, and only after 15 weeks (Figure X).
-
-**Alarms react too late.** The dislike rate alarm did not fire on Yambda rec even while the frozen filter
-broke the promise: the overall dislike rate stays stable while the harm model ages, so this signal misses
-the drift that matters. The risk alarm fired once, after three weeks above α. The reason is how rare and
-concentrated harm is. Only 7% of Yambda rec lists contain any dislike, and the 1% most affected lists hold
-half of all dislikes, so a week of about 2,400 lists carries as much information as about 340 independent
-ones. In simulations with less concentrated harm than this, detecting a 25% rise in risk already took up
-to 6 weeks, whatever the test's tuning. A single week holds too little information for an alarm to beat a
-fixed schedule. In practice we therefore recommend
-recalibrating on a fixed schedule of about a month and using monitoring only as a backstop.
-
-**Figure alarm timeline.** Weekly realized risk relative to the promised level α (red line) on Yambda rec at 75%
-reduction. Never recalibrating (grey) crosses the line from week 36. The risk alarm (red) fires only after
-three weeks above it (triangle). Recalibrating every 4 weeks (green) or every week (blue) stays below the
-line throughout.
-
 
 ## Addendum: schedules for the per-week method (LTT)
 

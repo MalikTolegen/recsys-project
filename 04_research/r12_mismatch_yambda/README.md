@@ -5,10 +5,6 @@ test risk, and that building them like served lists removes the misses the paper
 inflation. The journal version introduces those inflation constants on Yambda. Does the same mechanism
 appear there?
 
-**Status.** Done 2026-11-18: F34-F35 in `FINDINGS.md`. **It qualifies F4:** the mismatch exists in the
-journal code, but on Yambda (with our harm model) its ordering part makes calibration *more* conservative,
-not less. Only the Replace part, counting replacements as unflagged, causes misses there.
-
 ## Run
 
 ```bash

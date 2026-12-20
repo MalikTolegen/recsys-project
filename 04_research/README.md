@@ -1,30 +1,22 @@
-# 04_research: the class project's own research
+# 04_research: follow-up experiments
 
-Space for the research beyond the data-science groundwork in `01_data/`, `02_replication_detoni2025/`
-and `03_temporal_drift/`, e.g. the adaptive recalibration method of the proposal
-(`docs/proposal/proposal.tex`).
+Each folder answers one question about the results of `03_temporal_drift/` and has its own README (question,
+how to run, results) and `outputs/`. Run `03_temporal_drift/run_all.sh` first. [`FINDINGS.md`](FINDINGS.md)
+lists all results as F1, F2, ... with the files that back them. R3 and R7 were side experiments that are not
+part of the report, so their numbers are missing here.
 
-## Tracking files: start here
-
-| File | What it holds | When to update it |
-|---|---|---|
-| [`ROADMAP.md`](ROADMAP.md) | The research question, every direction (R1, R2, ...) with priority, status and owner | When a direction is added, starts, finishes or is dropped |
-| [`FINAL_PLAN.md`](FINAL_PLAN.md) | The plan for 15-28 November: directions R9-R13 with motivation and steps, the schedule, and what is deferred to future work (D1-D5) | When the plan or the schedule changes |
-| [`FINDINGS.md`](FINDINGS.md) | Established results (F1, F2, ...) with the outputs that back them | When an experiment gives a result worth citing |
-| [`LOG.md`](LOG.md) | Dated diary: meetings, decisions, experiments, papers read | After every work session that changes something |
-| [`literature.md`](literature.md) | Notes per paper: what it says, what it means for us, read status | After reading a paper |
-
-Cite findings as F1, F2, ... and directions as R1, R2, ... in commits, the report and slides, so everything
-can be traced back here.
-
-## Conventions
-
-- One subfolder per direction, named after its roadmap ID, e.g. `04_research/r2_conservativeness/`, with
-  its own short `README.md` (question, how to run, result in one paragraph).
-- Reuse the shared code in `src/tcrc/` (CRC, curves, data access, paths) instead of copying it. If you
-  need a new reusable function, add it there with a test in `tests/`.
-- Read inputs from `data/processed/` (built by `03_temporal_drift/01-08`) and write results to the
-  subfolder's own `outputs/`. Never write into `data/raw/` or `external/`.
-- Keep committed outputs small (CSV summaries, PNG figures). Large arrays (`.npz`, `.parquet`) are
-  git-ignored on purpose.
-- Use notebooks for exploration if you like, but move anything others need to rerun into a script.
+| Folder | Question |
+|---|---|
+| [`r1_nonexchangeable_crc`](r1_nonexchangeable_crc/) | What does the theory of non-exchangeable CRC say about recency weights, and which weights work best? |
+| [`r2_conservativeness`](r2_conservativeness/) | Why is the realized risk so far below α? |
+| [`r4_group_guarantees`](r4_group_guarantees/) | Does the promise hold for every group of users? |
+| [`r5_tail_guarantees`](r5_tail_guarantees/) | What does it cost to promise the share of bad lists instead of the mean risk? |
+| [`r6_high_probability`](r6_high_probability/) | Can the filter promise each single week, not only the average? |
+| [`r8_alarm`](r8_alarm/) | How often should the filter be recalibrated, and do alarms help? |
+| [`r9_model_ageing`](r9_model_ageing/) | Is the ageing harm model the cause of the drift penalty? |
+| [`r10_no_refill`](r10_no_refill/) | What changes if the filter does not refill the lists? |
+| [`r11_seeds`](r11_seeds/) | Do the conclusions hold for five model seeds? |
+| [`r12_mismatch_yambda`](r12_mismatch_yambda/) | Does the pipeline mismatch found on KuaiRand also appear on Yambda? |
+| [`r13_sample_size`](r13_sample_size/) | How do the results change with the number of calibration lists? |
+| [`r14_review_checks`](r14_review_checks/) | What changes with the real user mix, and can margin and drift rate predict a broken promise? |
+| [`replace_floor`](replace_floor/) | Why can Replace not reach strict targets on Yambda? |

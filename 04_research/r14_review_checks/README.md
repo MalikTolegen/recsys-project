@@ -1,11 +1,8 @@
-# R14: checks requested by the project review
+# R14: population weights, within-user ranking, correlated weeks and the margin budget
 
-**Why.** A professor-style review of the whole project (2026-11-18) raised four concerns that cheap
-analyses can settle before the final report: the stratified user sample, the explanation of the opposite
-mismatch directions (F34-F35), correlated weeks in the drift-penalty intervals, and the lack of one
-mechanism linking drift, margin and breaks. No new training.
-
-**Status.** Done 2026-11-18: F37-F40 in `FINDINGS.md`.
+Four checks on the main results: how they change for the real user mix, why the pipeline mismatch points in
+opposite directions on the two datasets (F34-F35), whether correlated weeks affect the drift-penalty
+intervals, and whether margin and drift rate together predict when a threshold breaks. No new training.
 
 ## Run
 
@@ -48,13 +45,13 @@ and F12 exactly.
 On organic, the population α at 50% is 0.0008, below CRC's finite-sample term, so plain CRC removes
 almost everything (nDCG 0.05 against 0.55 for the oracle).
 
-- The **direction** of every conclusion holds: the mean promise holds, recency beats plain CRC in nDCG, no
-  refill gives the best utility with more weekly misses, the drift penalty grows with age.
-- The **magnitudes** change, and all in the harder direction: harm is 3× rarer, the finite-sample term
-  triples relative to α, the gap to the oracle doubles (0.10 nDCG), the drift penalty is larger at 25-50%,
-  and weekly misses appear even for recency CRC (16% of weeks).
-- The stratified sample made the problem look easier. Every number in F1-F36 describes the stratified
-  sample; the final report must say so and give this table.
+- **What stays:** the mean promise holds, recency beats plain CRC in nDCG, no refill gives the best utility
+  with more weekly misses, and the drift penalty grows with age.
+- **What gets harder at 50%:** harm is 3× rarer, the finite-sample term triples relative to α, the gap to the
+  oracle doubles (0.10 nDCG), and weekly misses appear even for recency CRC (16% of weeks).
+- **What changes direction:** the finite-sample term overtakes monotonization, and the drift penalty falls at
+  75% (it rises at 25-50%).
+- All other numbers in this repository describe the stratified sample.
 
 ## 2. KuaiRand's harm score ranks items within a user (F38)
 
@@ -84,28 +81,29 @@ The original intervals stand.
 ## 4. A margin budget predicts when a frozen threshold breaks (F40)
 
 `04_margin_budget.py` tests one mechanism behind F5, F12 and F19: a threshold starts with margin m0 and
-drift adds d per week, so its mean risk reaches α after about m0 / d weeks. m0 and d are measured
-separately from the outcome (m0 from the first 4 served weeks, d from the paired drift-penalty design),
-then compared with R8's never-recalibrated threshold, 5 seeds × 2 traffic types × 3 targets.
+drift adds d per week, so its mean risk reaches α after about m0 / d weeks. d comes from the paired
+drift-penalty design and m0 from the first 4 served weeks of the same run, so the prediction is only partly
+independent of the outcome. It is compared with R8's never-recalibrated threshold, 5 seeds × 2 traffic types × 3 targets.
 
 | Yambda rec, 75% | Margin m0 | Drift d (α / week) | Predicted crossing (weeks) | Observed crossing (fitted) | First week above α |
 |---|---|---|---|---|---|
 | seed 2026 | 0.33 | 0.013 | 25 | 22 | 16 |
 | seed 1 | 0.25 | 0.014 | 19 | 18 | 6 |
-| seed 2 | 0.34 | 0.013 | 26 | 22 | 6 |
+| seed 2 | 0.33 | 0.013 | 25 | 22 | 6 |
 | seed 3 | 0.32 | 0.013 | 24 | 21 | 12 |
 | seed 4 | 0.23 | 0.016 | 15 | 17 | 12 |
 
 - **On Yambda rec it works.** At 25% and 50% the model predicts no crossing within the 25 served weeks, and
-  none is observed in the fitted trend. At 75% it predicts 15-26 weeks against 17-22 observed. Where both
-  cross within 60 weeks, predicted and observed crossings agree in rank (Spearman 0.94, 11 cases).
+  none is observed in the fitted trend. At 75% it predicts 15-25 weeks against 17-22 observed.
+  Predicted and fitted crossings agree in rank over all 15 cases (Spearman 0.94); ten of them lie beyond the
+  served weeks and come from extending the fitted line.
 - **It is slightly late**, because the frozen threshold's risk rises about 1.5× faster than the drift
   penalty measured with half-week calibration sets, consistent with F36 (the penalty grows with
   calibration size).
 - **Single weeks break earlier than the mean** (first week above α after 6-16 weeks at 75%), because
   weekly risk fluctuates by about 0.1α. The budget predicts the mean break; noise brings single breaks
   forward.
-- **On organic it says little:** the drift slope there is small and noisy, and the occasional weeks above α
+- **On organic it fails** (Spearman -0.31 over 15 cases): the drift slope there is small and noisy, and the occasional weeks above α
   come from noise, not from a trend.
 
 **What it explains.** The margin is the budget that drift spends. With the stratified sample at 75%,

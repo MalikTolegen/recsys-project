@@ -62,10 +62,3 @@ reaches 26%.
 3. **Pooling past weeks restores the utility but breaks the per-week promise under drift.** LTT on 4
    equally weighted weeks is above α in 16-20% of Yambda weeks at δ = 0.1. A high-probability method that
    corrects for drift (weighted or online) is the missing piece.
-
-## Open
-
-- A recency-weighted LTT: is there a betting test for weighted, non-exchangeable data with a per-week
-  guarantee? This would combine R1's pooling with this promise.
-- Anytime-valid, online versions (Xu et al., NeurIPS 2024, in `docs/references.md`) fit weekly
-  redeployment, and R8.

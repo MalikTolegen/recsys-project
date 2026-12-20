@@ -1,7 +1,7 @@
 """R10: refill vs no refill under weekly redeployment, and one recommended recipe.
 
 Serving rules (same lists, scores and grid; 03_temporal_drift/08 and 01_build_curves.py here):
-  refill     filter, then the ranker's top 20 of what is left (the Remove strategy so far)
+  refill     filter, then the ranker's top 20 of what is left (the Remove strategy)
   norefill   the ranker's top 20 first, then filter; nothing moves up (monotone by construction)
 
 Calibration methods (calibrate on data up to window t, serve t+1, as 03_temporal_drift/10):

@@ -1,10 +1,8 @@
 # R13: how do the results change with sample size?
 
 **Question.** Our weeks have about 2,400 lists; a platform has millions. Which findings depend on the
-sample size, and which would remain at platform scale? A run on all users (D2) needs more memory than the
+sample size, and which would remain at platform scale? A run on all users needs more memory than the
 laptop has, so we measure the trend from below and extrapolate with the formulas where they are exact.
-
-**Status.** Done 2026-11-18: F36 in `FINDINGS.md`.
 
 ## Run
 
@@ -86,7 +84,6 @@ The rest is extrapolated from the trend and should be read as such:
 
 ## Limits
 
-- Subsampling one sample of 10,000 users; a real platform's users and items also differ (D2 in
-  `FINAL_PLAN.md` is the direct test).
+- Subsampling one sample of 10,000 users; a real platform's users and items also differ.
 - Yambda rec only. One canonical seed.
 - The drift penalty below 1,000 lists is noisy (sd 1-3 points over draws).

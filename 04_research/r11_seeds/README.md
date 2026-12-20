@@ -4,9 +4,6 @@
 R11, every Yambda number came from one trained model, and R5 and R8 were run on rebuilds from other
 machines that differ slightly.
 
-**Status.** Done 2026-11-18: F33 in `FINDINGS.md`. Every conclusion holds in all five seeds. F19 revised
-(see below). The final report's Yambda numbers come from `outputs/report_tables.md`.
-
 ## Run
 
 ```bash
@@ -20,7 +17,7 @@ python 04_research/r11_seeds/05_report_tables.py
 | 2 | `02_evaluate_seed.py SEED` | Calls the unchanged `evaluate()` / `summarize()` of 09, 10, R2, R4, R5, R6, R8 and R10 on that seed's curves |
 | 3 | `03_r9_seed.py SEED C` | R9's arms B (never ages) and C (retrained every 4 weeks) with the seed and the seed's ranker |
 | 4 | `04_aggregate.py` | Per analysis: mean, sd, min, max over seeds; 95% Wilson interval over weeks for the canonical seed |
-| 5 | `05_report_tables.py` | `outputs/report_tables.md`: the headline tables of the final report as "canonical (mean ± sd)" |
+| 5 | `05_report_tables.py` | `outputs/report_tables.md`: the headline tables as "canonical (mean ± sd)" |
 
 Scores, curves and row files go to `data/processed/yambda/seeds/s<SEED>/` (git-ignored). Per-seed
 summaries and logs are in `outputs/seed_<SEED>/`; the combined tables are `outputs/<analysis>_seeds.csv`.
@@ -29,7 +26,7 @@ Seeds: **2026** (the existing model, called canonical below) and **1, 2, 3, 4**.
 model initialisation and the batch order (and arm B's fold split in step 3). Data, sample, lists and
 everything else are fixed. KuaiRand uses the authors' fixed scores and has no seed.
 
-## Canonical build (checked 2026-11-17)
+## Canonical build
 
 All final numbers come from one machine: the 4-core laptop that built F1-F4, F5-F7, F9-F17, F21-F22 and
 F27-F32. Retraining seed 2026 there reproduces the existing model **bit for bit** (largest score
@@ -44,7 +41,7 @@ machines and change slightly on the canonical build:
 - **R8 schedules** (F18-F20): **never recalibrating at 75% on Yambda rec is above α in 20% of weeks, not
   32%**; the other schedules move by at most one week (4 points) and 0.005 nDCG.
 
-The final report should use the canonical numbers (seed 2026 column of `outputs/*_seeds.csv`).
+The report uses the canonical numbers (seed 2026 column of `outputs/*_seeds.csv`).
 
 ## Results
 
@@ -81,7 +78,8 @@ over 5 seeds)". Selected rows, Yambda rec at 50% reduction unless stated:
 
 ## Limits
 
-- Five seeds of one architecture (NCF); a second architecture is future work (D1 in `FINAL_PLAN.md`).
+- Five seeds of one architecture (NCF); a second architecture is future work.
+- Not rerun per seed: the weighting sweep (R1), R12, R13 and the population reweighting (R14).
 - The R8 addendum on LTT schedules (F23, `r8_alarm/05_ltt_schedules.py`) was not rerun per seed.
 - Seeds change initialisation and batch order only; the 10,000-user sample is fixed (`06_yambda_sample.py`,
   seed 2026).

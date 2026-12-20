@@ -6,9 +6,6 @@ removes items *inside* the fixed top 20 and does not refill, a stricter threshol
 the loss is monotone, and CRC needs no monotonization. Does that recover the utility, and which recipe
 should a platform use?
 
-**Status.** Done 2026-11-17: F31-F32 in `FINDINGS.md`. The plan's hypothesis (no refill keeps every week
-below α better than aggregate monotonization) is **rejected**.
-
 ## Run
 
 ```bash
@@ -30,7 +27,7 @@ Same lists, scores, ranker and threshold grid as `03_temporal_drift/08`; only th
 
 | Rule | Served list at threshold λ |
 |---|---|
-| refill (Remove so far) | filter, then the ranker's top 20 of what is left |
+| refill (Remove) | filter, then the ranker's top 20 of what is left |
 | no refill | the ranker's top 20 first, then drop the items below λ; nothing moves up |
 
 Calibration methods under weekly redeployment, as `03_temporal_drift/10` (served: Yambda weeks 18-42,

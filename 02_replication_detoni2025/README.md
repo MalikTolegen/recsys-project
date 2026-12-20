@@ -25,12 +25,12 @@ python 02_replication_detoni2025/04_pipeline_mismatch.py
 `01_run_authors_experiment.sh` reads `RUNS`, `MODELS`, `METHODS`, `CORES` and `PYTHON` from the environment.
 For example, `RUNS=1 MODELS=lightgcl METHODS=remove` is a ~8-minute smoke test.
 
-## Results so far (`outputs/`)
+## Results (`outputs/`)
 
 **1. Exact reproduction.** Rerunning the authors' code for LightGCL + Remove (10 runs × 25 targets) gives
 **250 of 250 points identical** to their committed results: threshold, risk, nDCG, Recall and list size
-all differ by exactly 0 (`rerun_vs_authors.csv`). The other 7 configurations have not been rerun yet.
-They are cheap to add with the script above.
+all differ by exactly 0 (`rerun_vs_authors.csv`). The other 7 configurations were not rerun;
+the script above can run them.
 
 **2. The published risk plots are rescaled** (`summary.csv`, `fig_reproduction.png`). The authors'
 plotting code min-max rescales each run's measured risk before plotting "empirical reduction". On their own
@@ -52,7 +52,7 @@ Re-implementing their nDCG formula reproduces their published nDCG to within 5e-
 *filtered* predictions with the *unfiltered* ratings, so the published nDCG is misaligned. The correct
 value differs by **−0.061 to +0.173** (per-run mean +0.019 to +0.038).
 
-**4. Their reported shift is mostly a pipeline mismatch** (`mismatch_summary.csv`, `fig_mismatch.png`). In the
+**4. On KuaiRand, the calibration-test shift is mostly a pipeline mismatch** (`mismatch_summary.csv`, `fig_mismatch.png`). In the
 released code, calibration lists are ranked by the harm score while served lists are ranked by the NCF
 ranker, and replaced items count as unflagged only during calibration. On their own *random* splits
 (exchangeable by construction):

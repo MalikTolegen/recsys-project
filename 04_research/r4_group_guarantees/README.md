@@ -8,8 +8,6 @@ users, and what does it cost in list quality to make it hold for every group?
 50% reduction) the heavy dislikers (`>1` %) get 1.21α on average and are above α in 76% of weeks, while
 the mean over all lists is 0.68α with no week above α.
 
-**Status.** Run on the real curves on 2026-11-05 (results below, F21-F22).
-
 ## Run
 
 ```bash
@@ -40,17 +38,7 @@ The per-group thresholds use `tcrc.crc.crc_index_by_group` (unit test in `tests/
 `group_summary.csv` has one row per (dataset, ρ, method, group), with group `all` for every list of the
 week, plus `empty_lists` (share of lists the filter empties) and `worst_group_share_above_alpha`.
 
-## What to look for
-
-1. **The problem:** under `single`, the heavy group's share of weeks above α (expected: most weeks).
-2. **The fix:** under `group_own` and `group_max`, every group's share of weeks above α. Each group has
-   about a quarter of the lists, so the thresholds are more cautious; check whether drift hits them harder.
-3. **The cost:** nDCG per group and for all users. Expected: `group_own` costs little overall (light users
-   gain, heavy users lose), `group_max` costs every group a lot.
-4. **The heavy group's lists:** `empty_lists` and nDCG against `oracle_group` show how much protecting them
-   costs them.
-
-## Results (`outputs/`, run of 2026-11-05)
+## Results (`outputs/`)
 
 Served Yambda weeks 18-42; each cell is mean realized risk / α · weeks above α · nDCG@20
 (`group_summary.csv`).
@@ -88,19 +76,3 @@ Served Yambda weeks 18-42; each cell is mean realized risk / α · weeks above �
    Yambda organic (about 250-380 lists per group and week). There, per-group CRC filters almost everything,
    even for users who never dislike (nDCG 0.688 → 0.176), and fails completely at 75%. This is the same
    sample-size floor as F17.
-
-## Text for the report (draft)
-
-> One threshold for everyone keeps the promise on average, but not for the users who dislike most: on
-> Yambda rec, heavy dislikers see 1.21α and exceed the promise in 76% of weeks. Calibrating one threshold
-> per user group (CRC paper, Prop. 5) restores the promise for every group at a cost of 0.075 nDCG@20,
-> borne by the heavy and regular groups. Per-group promises split the calibration data, so they need
-> enough lists per group: with about 300 lists per group and week (Yambda organic) CRC's finite-sample
-> term alone is close to α, and the per-group filter removes almost everything.
-
-## Open
-
-- Pool more weeks per group (R1) or use LTT (R6) where groups are large enough, to shrink the finite-sample
-  term.
-- A promise per group is also a fairness statement: report it next to the overall promise in the final
-  results table.

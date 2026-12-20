@@ -10,15 +10,14 @@ Methods
   weekly_recency   recency CRC every week (F7 main method; recalibrates 100% of weeks)
   frozen           recency CRC once at the start, never again (the cost of not recalibrating)
   every_m{2,4}     recency CRC every m weeks (a fixed schedule with the same budget as an alarm)
-  alarm_harm_c{c}  harm-rate monitor (F15): recalibrate when the unfiltered harm rate of window t
+  alarm_harm_c{c}  harm-rate monitor: recalibrate when the unfiltered harm rate of window t
                    differs from that of the windows the threshold was calibrated on by more than a
                    relative c, in either direction. Label-based, one number per week, no test.
   alarm_risk_k{k}  risk monitor: a week-level change detector (tcrc.highprob.RiskDetector, a
                    Shiryaev-Roberts e-detector) on the served lists' realized losses at the deployed
                    threshold; recalibrate when it rejects H: risk <= k * alpha. It restarts its bet
                    every week, so a recent rise is not diluted by older safe weeks (the first
-                   version pooled all weeks since the last recalibration and never fired; LOG
-                   2026-11-04). Under H, P(any false alarm over the evaluation horizon) <= 0.1.
+                   version pooled all weeks since the last recalibration and never fired). Under H, P(any false alarm over the evaluation horizon) <= 0.1.
                    k < 1 fires before the promise is broken, while margin is left.
 Matched-risk reference
   ref_s{s}         recency CRC every week, calibrated to s * alpha (s in REF_SCALES). These points
@@ -29,7 +28,7 @@ All schedules start at the same deployment (recency CRC at the end of the last t
 c and k are fixed before looking at the evaluation weeks (sensitivity, not tuning; see R1).
 
 Evaluation windows as in 03/10: Yambda served weeks 18-42, KuaiRand served windows 2-7.
-Remove strategy only (Replace has the open issue in the roadmap).
+Remove strategy only (Replace cannot reach strict targets on Yambda, see replace_floor/).
 
 usage: python 04_research/r8_alarm/01_alarm_recalibration.py   (~3 min)
 Writes outputs/alarm_{rows,summary}.csv

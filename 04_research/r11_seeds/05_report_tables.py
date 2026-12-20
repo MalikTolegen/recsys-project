@@ -1,4 +1,4 @@
-"""R11 step 5: headline tables of the final report with seed spreads (Yambda; KuaiRand has no seed).
+"""R11 step 5: headline tables with seed spreads (Yambda; KuaiRand has no seed).
 
 Each cell is "canonical (mean ± sd over seeds)", where canonical is seed 2026, the model behind F1-F32.
 Shares of weeks above alpha also get the canonical seed's 95% Wilson interval over weeks.

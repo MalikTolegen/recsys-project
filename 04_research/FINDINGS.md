@@ -1,8 +1,8 @@
 # Findings
 
-What we have established so far, one numbered entry each, so the report and slides can cite them as F1,
-F2, ... Each entry links to the output that backs it. Add new findings at the end; never renumber. If a
-finding is later revised, edit it and say so in [`LOG.md`](LOG.md).
+Results of the project, one numbered entry each, with the files that back them. The slides cite them as F1,
+F2, ... F14, F15 and F28 belonged to two side experiments that are not part of the report and are left out.
+Unless stated otherwise, Yambda numbers describe the stratified user sample (see F37).
 
 ## Replication of De Toni et al. (`02_replication_detoni2025/`)
 
@@ -23,7 +23,7 @@ Evidence: `02_replication_detoni2025/outputs/summary.csv`, `fig_reproduction.png
 served lists, so calibration sees 0.89× the test risk. Built like deployment, Replace misses 1 of 24
 targets instead of 9.
 Evidence: `02_replication_detoni2025/outputs/mismatch_summary.csv`, `fig_mismatch.png`.
-*(Qualified 2026-11-18 by F34: shown on KuaiRand. On Yambda, with our harm model, the ordering part of
+*(Shown on KuaiRand; see F34. On Yambda, with our harm model, the ordering part of
 the mismatch makes calibration more conservative; only Replace's labelling part causes misses there.)*
 
 ## Temporal drift (`03_temporal_drift/`)
@@ -31,13 +31,12 @@ the mismatch makes calibration more conservative; only Replace's labelling part 
 **F5. A threshold's validity erodes with its age.** On Yambda recommendation-driven lists, realized risk
 above a same-time reference is +0.4 to +0.9% of α for 1-week-old thresholds (not significant) and +7.9 /
 +10.5 / +15.7% for 12-week-old ones (25 / 50 / 75% reduction; all CIs above 0). The frozen model's AUC falls
-from 0.898 to 0.816 over the same period. KuaiRand shows no penalty (its model was trained on a random split).
-*(Revised 2026-11-17 by F29: the ageing model explains only part of this penalty; the KuaiRand contrast
-does not isolate the model.)*
+from 0.898 to 0.816 over the same period. The ageing model explains only part of this penalty (F29). On KuaiRand
+old thresholds become stricter instead (-17.2% of α after four 4-day windows at 50%).
 Evidence: `03_temporal_drift/outputs/temporal_summary.csv`, `fig_temporal.png`, `yambda_model_weekly_auc.csv`.
 
 **F6. The average promise still holds, because CRC is conservative.** Realized risk stays 26-40% below α;
-the drift penalty eats into that margin. Why the margin is so large is open (see R2 in the roadmap).
+the drift penalty eats into that margin. F12 shows where the margin comes from.
 Evidence: `03_temporal_drift/outputs/temporal_summary.csv`.
 
 **F7. Weekly recalibration needs no inflation; recency weighting is best.** At 50% reduction (realized
@@ -55,13 +54,12 @@ A learned inflation stays at w ≈ 1.03-1.10. Rolling Risk Control is above α i
 datasets and targets.
 Evidence: `03_temporal_drift/outputs/corrections_summary.csv`, `fig_corrections.png`.
 
-## Literature (see [`literature.md`](literature.md))
+## Relation to known methods
 
 **F8. Our recency-weighted CRC is a known method with a known guarantee.** It is a special case of
 non-exchangeable CRC (ICLR 2024), whose bound explains why recency helps. We must cite it.
 
-**F9. Finite samples explain part of our conservativeness, not all of it.** *(Revised 2026-10-31 and
-2026-11-01, see LOG.)* Harm is rare, so α is tiny against B = 1, and CRC's B/(n+1) term is about 10% of α
+**F9. Finite samples explain part of our conservativeness, not all of it.** Harm is rare, so α is tiny against B = 1, and CRC's B/(n+1) term is about 10% of α
 on Yambda-rec and 37% on Yambda-organic and KuaiRand for one window of lists (50% reduction, averaged over
 served windows). On Yambda-rec most of the remaining gap is per-list monotonization (F12).
 Evidence: `04_research/r2_conservativeness/outputs/gap_summary.csv`.
@@ -96,20 +94,6 @@ below α in every weekly and exchangeable test (worst 0.96α). The 0% of weeks a
 wasted margin, so a per-week promise needs a high-probability method (R6).
 Evidence: `04_research/r2_conservativeness/outputs/mono_summary.csv`.
 
-## R3: drift proxy (`04_research/r3_drift_proxy/`)
-
-**F14. The TV drift bound explains the mechanism but cannot measure the penalty.** A classifier finds no
-distance between Yambda weeks (TV lower bound ≈ 0 up to 12 weeks apart), although the penalty grows with
-age. Harm is rare, so a 5% penalty needs only TV ≈ 0.0002, far below what weekly samples resolve. On
-KuaiRand the classifier finds large distances (0.04-0.13) but there is no penalty; the bound B · TV is
-37-108α.
-Evidence: `04_research/r3_drift_proxy/outputs/distance_rows.csv`, `correlation_summary.csv`, `fig_drift_proxy.png`.
-
-**F15. Drift in the harm rate itself predicts the penalty beyond age.** On Yambda, the shift in unfiltered
-harm rate between calibration and served week correlates with the penalty within the same age (Spearman
-0.32 on rec and 0.45 on organic at 50%; 0.51 / 0.66 at 25%). Generic distances do not (−0.09 to 0.15).
-Evidence: same files.
-
 ## R6: high-probability guarantees (`04_research/r6_high_probability/`)
 
 **F16. With enough lists, a per-week guarantee costs less than CRC's per-list monotonization.** On
@@ -130,8 +114,8 @@ Evidence: same files.
 Setup: weekly redeployment as in F7, Remove only. Every recalibration uses recency CRC (R1); the methods
 differ only in *when* they recalibrate. Numbers come from a rebuilt Yambda model, which differs slightly
 from the one behind F7 (recency CRC on Yambda-rec at 50%: nDCG 0.687 here, 0.685 in F7; KuaiRand is
-identical). Compare R8 rows with each other. *(2026-11-18: rerun on the canonical build, see F33 and
-`r11_seeds/outputs/alarm_seeds.csv`; only F19's 32% changes beyond one week.)*
+identical). Compare R8 rows with each other. The rerun on the main
+build is in `r11_seeds/outputs/alarm_seeds.csv` (F33).
 
 **F18. When you recalibrate does not change the risk-utility trade-off.** Every schedule (weekly,
 every 2 or 4 weeks, never, on alarm) lies on the curve traced by weekly recency CRC at scaled targets:
@@ -144,11 +128,11 @@ Evidence: `04_research/r8_alarm/outputs/alarm_summary.csv` (`ndcg_vs_ref`), `fig
 the same share of weeks above α as weekly recency CRC on every dataset and target (Yambda-rec 0% at 25, 50
 and 75%; Yambda-organic 4-8%; KuaiRand 2%), because CRC's margin (realized risk 0.65-0.75α) absorbs a
 month of drift. Never recalibrating breaks the promise only on Yambda-rec at 75%: above α in 20% of weeks
-(weeks 33, 38, 39, 41, 42), from 15 weeks after calibration on. *(Revised 2026-11-18: 32% on the earlier
-rebuild; 20% on the canonical build, 29 ± 6% over five seeds, F33.)*
+(weeks 33, 38, 39, 41, 42), from 15 weeks after calibration on. Over five seeds the share is 29 ± 6%
+(F33).
 Evidence: same files, `fig_alarm_timeline.png`.
 
-**F20. Drift alarms do not beat a fixed schedule.** The harm-rate alarm (F15's signal) never fires on
+**F20. Drift alarms do not beat a fixed schedule.** The harm-rate alarm never fires on
 Yambda-rec at c ≥ 0.2, not even while the frozen threshold breaks α: the unfiltered harm rate stays flat
 while the model ages. The risk alarm, an e-detector on the served risk (false alarm over the horizon ≤ 0.1),
 fires once, on Yambda-rec at 75% with k = 0.8, after three weeks above α (weeks 36-38); risk then falls to
@@ -159,7 +143,7 @@ only 7.1% of Yambda-rec lists (3.4-3.7% on Yambda-organic and KuaiRand) contain 
 1% most affected lists hold 52-64% of all flags. The dispersion E[N^2]/E[N] of flags per list is 7.1 on
 Yambda-rec (5.9 organic, 3.9 KuaiRand; 1 if flags were independent), so a week of about 2,400 lists is
 worth about 340 independent ones for detecting a change, more concentrated than any simulated case.
-Evidence: `alarm_rows.csv`, `fig_alarm_timeline.png`, `concentration.csv`, LOG 2026-11-04.
+Evidence: `alarm_rows.csv`, `fig_alarm_timeline.png`, `concentration.csv`.
 
 ## R4: per-group guarantees (`04_research/r4_group_guarantees/`)
 
@@ -189,10 +173,11 @@ Evidence: `04_research/r8_alarm/outputs/ltt_schedule_summary.csv`.
 Setup: weekly recency CRC as in F7, Remove, all three datasets. A list is "bad at m" when it has more than
 m flagged items of 20 (m = 0: any; 1: two or more; 2: three or more). The tail promise is share of bad
 lists ≤ β_m = (1 - ρ) × the unfiltered share in the first window, obtained with CRC on the 0/1 loss
-1{bad at m}. Numbers below at 50% reduction. R5 was run on Lourenco's machine, whose rebuilt Yambda model
+1{bad at m}. Numbers below at 50% reduction. R5 was run on another machine, whose rebuilt Yambda model
 differs slightly from the one behind F1-F22 (mean promise on Yambda-rec at 50%: nDCG 0.687 here, 0.685 in
-F22; KuaiRand is identical). *(2026-11-18: rerun on the canonical build, see F33 and
-`r11_seeds/outputs/tail_seeds.csv`; nDCG moves by at most 0.026, e.g. tail m = 0 gives 0.592, not 0.600.)*
+F22; KuaiRand is identical). The report uses the
+rerun on the main build (`r11_seeds/outputs/tail_seeds.csv`); nDCG moves by at most 0.026, e.g. tail m = 0
+gives 0.592 instead of 0.600.
 
 **F24. The mean promise does not halve the number of users who see any disliked item.** With the mean
 promise, the share of lists with at least one flagged item is 1.18β on Yambda-rec and above β in every week
@@ -217,7 +202,7 @@ CRC (F22). The promise holds on average (0.69 / 0.76 / 0.80β at m = 1), but β 
 weeks. CRC promises the average over weeks (compare F13, F17).
 Evidence: `tail_summary.csv` (`margin_over_beta_m1`, `empty_lists`), `tail_rows.csv`.
 
-## Open issue: the Replace floor (`04_research/replace_floor/`)
+## The Replace floor (`04_research/replace_floor/`)
 
 **F27. On Yambda, Replace's "safe" items are not safe, which caps its reduction.** Re-shown safe tracks are
 disliked at 0.45% against 0.89% for new candidates on Yambda rec (0.36% against 0.40% on organic). A list
@@ -226,16 +211,6 @@ Yambda rec and 27% on organic, with any threshold, the oracle included. On KuaiR
 almost never flagged (99% reachable). Replace results on Yambda at 50% and 75% are infeasible by
 construction, not calibration failures.
 Evidence: `04_research/replace_floor/outputs/replace_floor.csv`.
-
-## R7: adaptive window (`04_research/r7_adaptive_window/`)
-
-**F28. A data-driven window does not beat a fixed one, because it cannot see the drift.** An adaptive
-rolling window (adapted from Han, Huang & Wang, 2024) finds drift bias in at most 8% of weeks and picks the
-longest window in 88-100% of weeks, so it behaves like pooling every past week: highest nDCG (Yambda rec
-50%: 0.698 against 0.685 for recency CRC) but more weeks above α where drift matters (75% reduction: 12% on
-Yambda rec and 28% on Yambda organic, against 0% and 4% for recency CRC). Same cause as F14 and F18: the
-drift that matters is far below the noise of a week's risk estimate.
-Evidence: `04_research/r7_adaptive_window/outputs/window_summary.csv`.
 
 ## R9: model ageing (`04_research/r9_model_ageing/`)
 
@@ -347,14 +322,14 @@ Evidence: `04_research/r13_sample_size/outputs/size_summary.csv`, `drift_summary
 
 ## R14: review checks (`04_research/r14_review_checks/`)
 
-**F37. The stratified sample makes the problem look easier than it is for the real user mix.** Our Yambda
+**F37. At 50% reduction, the real user mix is harder than the stratified sample.** Our Yambda
 sample has 25% of users in each reporting group; in the eligible population 69% never dislike and 5.9% are
 heavy dislikers. Reweighting each list by its group (weights fixed in advance; unweighted it reproduces F5,
-F7 and F12 exactly) keeps the direction of every conclusion but makes all of them harder: on Yambda rec at
+F7 and F12 exactly) changes the picture: on Yambda rec at
 50%, α falls from 0.0045 to 0.0015, the finite-sample part of the margin rises from 0.10α to 0.29α, plain CRC
 gives 0.55α with 8% of weeks above α and nDCG 0.586 (oracle 0.684), recency CRC 0.67α with 16% of weeks
 above α and 0.631, and the 12-week drift penalty is +17 / +15 / +11% of α at 25 / 50 / 75% (sample: +7.9 /
-+10.5 / +15.7). On organic at 50% the population α (0.0008) is below CRC's finite-sample term, and plain CRC
++10.5 / +15.7, so it falls at 75%). The finite-sample term overtakes monotonization (0.19α). On organic at 50% the population α (0.0008) is below CRC's finite-sample term, and plain CRC
 removes almost everything (nDCG 0.05). Every number in F1-F36 describes the stratified sample.
 Evidence: `04_research/r14_review_checks/outputs/group_population.csv`, `population_summary.csv`,
 `population_penalty_margin.csv`.
@@ -377,10 +352,10 @@ Evidence: `04_research/r14_review_checks/outputs/block_bootstrap.csv`.
 **F40. A margin budget, margin divided by drift per week, predicts when a never-recalibrated threshold's
 mean risk reaches α.** With the margin measured on the first 4 served weeks and the drift slope from the
 separate paired design, it predicts no crossing within 25 weeks at 25% and 50% on Yambda rec (none observed)
-and 15-26 weeks at 75% (observed trend: 17-22 weeks; rank agreement Spearman 0.94 over the 11 cases that
-cross within 60 weeks). It is slightly late because the frozen threshold drifts about 1.5x faster than the
+and 15-25 weeks at 75% (observed trend: 17-22 weeks; rank agreement Spearman 0.94 over all 15
+rec cases, ten of which cross only in the fitted line beyond the served weeks). It is slightly late because the frozen threshold drifts about 1.5x faster than the
 half-size measurement (consistent with F36), and single weeks break earlier (6-16 weeks) because weekly risk
 fluctuates by about 0.1α. It links F5, F12, F19 and F36: drift spends CRC's margin, and as the finite-sample
 part vanishes at scale the budget shrinks (extrapolated mean break at 75%: about 7-11 weeks). On organic the
-drift slope is too small and noisy for the model to say much.
+model fails (Spearman -0.31), because the drift slope is small and noisy.
 Evidence: `04_research/r14_review_checks/outputs/margin_budget.csv`.

@@ -79,22 +79,3 @@ used, ρ = weight per window of age.
 4. **Our F7 scheme (4 windows, ρ = 0.5) is a sound middle choice.** 4-8 windows with ρ = 0.75 gain
    another +0.003 to +0.018 nDCG with the same week-level misses. Since those were picked after seeing the
    evaluation weeks, we keep ρ = 0.5 as the main method and report the sweep as a sensitivity analysis.
-
-## 3. Text for the report (draft)
-
-> We recalibrate weekly with non-exchangeable CRC (Farinhas et al., 2024), weighting each calibration list
-> by ρ^a, where a is its age in weeks (ρ = 0.5, last 4 weeks; fixed in advance). The method guarantees
-> E[L] ≤ α + B Σᵢ w̃ᵢ d_TV(Z, Zⁱ) for any data, so weight on stale weeks costs validity in proportion to
-> their distance from the served week, while pooling reduces the conservative B/(N_w + 1) term of CRC.
-> Because harm is rare, that term is 10-37% of α for one week of lists. Pooling therefore raises
-> utility, and with geometric weights the gain comes with few or no extra violations. Flat weights over all past
-> weeks break the promise in up to 16% of weeks under drift (Yambda), as the bound predicts.
-
-## Open
-
-- The bound is qualitative until the distances are estimated (R3).
-- On Yambda-rec the realized risk (0.64α) is still far below what the finite-sample term explains
-  (≥ 0.81α under the i.i.d., no-jumps conditions of Thm. 2 of the CRC paper). R2 traces the rest to
-  per-list monotonization.
-- Tune ρ on the tuning windows (Yambda 14-17) instead of fixing it, to make a data-driven choice
-  legitimate.
