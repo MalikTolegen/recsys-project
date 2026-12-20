@@ -1,4 +1,0 @@
-\section{Conclusion}
-\label{sec:conclusion}
-
-A risk-controlling recommender calibrated on past weeks keeps its average promise on future weeks, but it does so by spending a safety margin that exists mainly because harm is rare: per-list monotonization and the finite-sample correction. Drift consumes that margin at a predictable rate, the ageing harm model explains only part of the drift, and weekly recalibration without inflation keeps the promise. Removing the wasted margin, calibrating on more data, or serving the real user mix leaves less room for drift, so per-week guarantees and recalibration schedules matter more in deployment than in our main results. Measuring drift against a same-time reference of equal size, and building calibration lists exactly like served lists, are preconditions for any such evaluation.
